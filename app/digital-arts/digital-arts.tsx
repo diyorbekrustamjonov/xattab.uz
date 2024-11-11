@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 export const imgs = Array.from({ length: images }, (_, index) => ({
     id: index,
-    src: `/images/digital-arts/${index}.png`
+    src: `/images/digital-arts/${index + 1}.png`
 }));
 
 export default function DigitalArts() {

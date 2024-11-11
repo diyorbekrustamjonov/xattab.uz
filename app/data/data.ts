@@ -123,7 +123,7 @@ export const socialLinks = [
         icon: BiLogoYoutube,
     },
     {
-        id: 5,
+        id: 6,
         name: "Telegram",
         url: "https://t.me/Rustamjonov_Diyorbek",
         icon: BiLogoTelegram,
