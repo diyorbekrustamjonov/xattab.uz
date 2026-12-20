@@ -1072,55 +1072,54 @@ main {
   align-self: center;
 }
 
-.made-title,
-.made-origin {
+.about .made-title {
   display: flex;
   align-items: center;
   gap: 10px;
   color: var(--cobalt);
   font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  font-weight: 650;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
-.made-title::before,
-.made-origin::before {
-  width: 8px;
-  height: 8px;
-  background: var(--cobalt);
-  rotate: 45deg;
+.about .made-title::before {
+  width: 16px;
+  height: 16px;
+  background: url("/ikat-mark.svg") center / contain no-repeat;
   content: "";
 }
 
 .made dl {
-  margin-block: 18px 22px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: 28px 24px;
+  margin-block: 20px;
 }
 
 .made dl > div {
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
-  align-items: baseline;
-  gap: 20px;
-  padding-block: 22px 20px;
-  background: url("/ikat-line.svg") 0 0 / auto 12px repeat-x;
-}
-
-.made dl > div:last-child {
-  box-shadow: 0 1px 0 var(--rule);
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
 }
 
 .made dt {
-  font-size: clamp(44px, 4.6vw, 68px);
+  font-size: clamp(40px, 3.8vw, 56px);
   font-weight: 700;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.04em;
   line-height: 1;
+  white-space: nowrap;
 }
 
 .made dd {
+  margin-top: 10px;
   color: var(--grey);
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.4;
+}
+
+.about .made-origin {
+  color: var(--grey);
+  font-size: 14px;
 }
 
 /* Contact: the page ends and the cloth behind it comes back. */
@@ -1207,8 +1206,10 @@ main {
 
 .contact li a {
   position: relative;
-  display: block;
-  padding: 16px 44px 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 44px 14px 14px;
   border: 1px solid rgb(255 255 255 / 0.14);
   border-radius: 18px;
   background: rgb(255 255 255 / 0.06);
@@ -1225,18 +1226,30 @@ main {
 
 .contact li a::after {
   position: absolute;
-  top: 16px;
+  top: 14px;
   right: 18px;
   color: rgb(230 240 255 / 0.5);
   content: "↗";
 }
 
-.contact li a span {
+.contact li a small {
   display: block;
-  margin-bottom: 4px;
+  margin-bottom: 3px;
   color: rgb(230 240 255 / 0.6);
   font-size: 13px;
   font-weight: 500;
+}
+
+/* The mark of each contact, a small tile in the colours of the service. */
+.contact-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--mark);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
 }
 
 .contact li a:hover {
@@ -1256,6 +1269,10 @@ main {
 @media (max-width: 900px) {
   .contact .reach {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .contact li a {
+    padding-right: 34px;
+    font-size: 15px;
   }
   .contact ul {
     display: flex;
@@ -1384,6 +1401,17 @@ main {
   }
   .contact .button {
     margin-top: 10px;
+  }
+}
+
+/* The narrowest phones: the email needs the room of the arrow. */
+@media (max-width: 400px) {
+  .contact li a {
+    padding-right: 14px;
+    font-size: 14px;
+  }
+  .contact li a::after {
+    display: none;
   }
 }
 

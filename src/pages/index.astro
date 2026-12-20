@@ -5,6 +5,7 @@ import "../styles/global.css";
 import { Image } from "astro:assets";
 import portrait from "../assets/portrait-cut.webp";
 import Case from "../components/Case.astro";
+import ContactIcon from "../components/ContactIcon.astro";
 import Label from "../components/Label.astro";
 import Logo from "../components/Logo.astro";
 import { about, anchor, community, contacts, earlier, jobs, period, profile, projects, span } from "../data/site";
@@ -227,8 +228,11 @@ const person = {
                 others.map((contact) => (
                   <li>
                     <a href={contact.url} target="_blank" rel="noopener">
-                      <span>{contact.name}</span>
-                      {contact.handle}
+                      <ContactIcon name={contact.name} />
+                      <span>
+                        <small>{contact.name}</small>
+                        {contact.handle}
+                      </span>
                     </a>
                   </li>
                 ))

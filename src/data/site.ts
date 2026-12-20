@@ -312,8 +312,8 @@ export const about = {
   label: {
     title: "Made of",
     parts: [
-      ["4 yrs", "of payments at Payme"],
-      ["3,188", "GitHub contributions in the last 12 months"],
+      ["4", "years of payments at Payme"],
+      ["3,188", "GitHub contributions in a year"],
       ["3", "languages: Uzbek, Russian, English"],
     ],
     care: ["TypeScript, Go, NestJS, PostgreSQL, MongoDB", "Redis, Kafka, Docker, Kubernetes, Linux"],
