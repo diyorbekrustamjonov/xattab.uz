@@ -937,7 +937,7 @@ main {
   font-weight: 500;
 }
 
-/* A case's own figures, read from its data, and how it grew from its first month. */
+/* A case's own figures, read from its data. */
 .numbers {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr));
@@ -961,61 +961,6 @@ main {
   letter-spacing: -0.03em;
   line-height: 1.05;
   white-space: nowrap;
-}
-
-.growth {
-  margin-top: 26px;
-}
-
-.growth ol {
-  display: flex;
-  gap: 8px;
-  height: 132px;
-}
-
-.growth li {
-  display: grid;
-  flex: 1;
-  grid-template-rows: minmax(0, 1fr) auto;
-  gap: 6px;
-}
-
-/* The bars stand in a track of the full height, so their heights are true to the counts. */
-.growth .track {
-  display: flex;
-  align-items: end;
-  padding-top: 20px;
-}
-
-.growth .bar {
-  position: relative;
-  width: 100%;
-  height: var(--h);
-  border-radius: 6px 6px 2px 2px;
-  background: linear-gradient(var(--sky), var(--cobalt));
-}
-
-.growth .value {
-  position: absolute;
-  bottom: calc(100% + 4px);
-  left: 50%;
-  translate: -50% 0;
-  color: var(--ink);
-  font-size: 12px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.growth .month {
-  color: var(--grey);
-  font-size: 12px;
-  text-align: center;
-}
-
-.growth figcaption {
-  margin-top: 10px;
-  color: var(--grey);
-  font-size: 13px;
 }
 
 .links {

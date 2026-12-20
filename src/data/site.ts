@@ -89,8 +89,6 @@ export interface Project {
   logo?: ImageMetadata;
   /** Figures from the product's own data, with the day they were read. */
   numbers?: { figure: string; what: string }[];
-  /** A count a month from the start, drawn as bars. */
-  growth?: { title: string; months: [string, number][] };
 }
 
 export interface Entry {
@@ -155,17 +153,6 @@ export const projects: Project[] = [
       { figure: "16,848", what: "paying customers" },
       { figure: "160,367", what: "users in the bot" },
     ],
-    growth: {
-      title: "Orders delivered a month, from the first one in June 2026",
-      months: [
-        ["Jun", 97],
-        ["Jul", 3326],
-        ["Aug", 5565],
-        ["Sep", 7057],
-        ["Oct", 10173],
-        ["Nov", 9887],
-      ],
-    },
     facts: [
       ["Role", "Designed and built end to end, from zero"],
       ["Live since", "June 2026"],

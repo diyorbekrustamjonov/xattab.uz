@@ -9,8 +9,6 @@ interface Props {
 }
 const { project } = Astro.props;
 const tint = await topTint(project.phone);
-const peak = Math.max(...(project.growth?.months.map(([, n]) => n) ?? [1]));
-const compact = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 });
 ---
 
 <article class="case" id={anchor(project.name)}>
@@ -33,25 +31,6 @@ const compact = new Intl.NumberFormat("en-US", { notation: "compact", maximumFra
             </li>
           ))}
         </ul>
-      )
-    }
-    {
-      project.growth && (
-        <figure class="growth">
-          <ol>
-            {project.growth.months.map(([month, n]) => (
-              <li style={`--h: ${Math.max(2, (n / peak) * 100)}%`}>
-                <span class="track">
-                  <span class="bar">
-                    <span class="value">{compact.format(n)}</span>
-                  </span>
-                </span>
-                <span class="month">{month}</span>
-              </li>
-            ))}
-          </ol>
-          <figcaption>{project.growth.title}</figcaption>
-        </figure>
       )
     }
     <dl>
