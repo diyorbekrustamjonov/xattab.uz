@@ -1,0 +1,23 @@
+---
+import { about } from "../data/site";
+
+const { label } = about;
+---
+
+<div class="label">
+  <h3>{label.title}</h3>
+  <dl>
+    {
+      label.parts.map(([amount, what]) => (
+        <div>
+          <dt>{amount}</dt>
+          <dd>{what}</dd>
+        </div>
+      ))
+    }
+  </dl>
+  <ul>
+    {label.care.map((line) => <li>{line}</li>)}
+  </ul>
+  <p>{label.origin}</p>
+</div>

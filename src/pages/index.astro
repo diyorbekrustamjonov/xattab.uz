@@ -1,0 +1,155 @@
+---
+import "@fontsource-variable/inter";
+import "@fontsource-variable/space-grotesk";
+import "../styles/global.css";
+import { Image } from "astro:assets";
+import portrait from "../assets/portrait.jpg";
+import Case from "../components/Case.astro";
+import Label from "../components/Label.astro";
+import { about, community, contacts, earlier, jobs, profile, projects } from "../data/site";
+
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  jobTitle: "Backend and DevOps engineer",
+  url: Astro.site,
+  address: { "@type": "PostalAddress", addressLocality: "Tashkent", addressCountry: "UZ" },
+  sameAs: contacts.filter((c) => c.url.startsWith("https")).map((c) => c.url),
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{profile.title}</title>
+    <meta name="description" content={profile.description} />
+    <link rel="canonical" href={Astro.site} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#030202" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:url" content={Astro.site} />
+    <meta property="og:title" content={profile.title} />
+    <meta property="og:description" content={profile.line} />
+    <meta property="og:image" content={new URL("/og.jpg", Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />
+  </head>
+  <body>
+    <canvas id="cloth" aria-hidden="true"></canvas>
+
+    <header class="nav">
+      <a class="mark" href="#top">xattab</a>
+      <nav aria-label="Sections">
+        <a href="#experience">Experience</a>
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a class="keep" href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="top" class="opening">
+        <div class="beat first" data-on>
+          <h1>{profile.name}</h1>
+          <p>{profile.line}</p>
+          <a class="button" href="#work">See the work</a>
+        </div>
+        <div class="beat second" data-on>
+          <Image src={portrait} alt={`Portrait of ${profile.name}`} width={640} height={640} />
+          <div>
+            <p>{profile.now}</p>
+            <h2>{profile.also}</h2>
+          </div>
+        </div>
+      </section>
+
+      <div id="page" class="page">
+        <section id="experience" class="wrap">
+          <h2>Experience</h2>
+          <ol class="jobs">
+            {
+              jobs.map((job) => (
+                <li>
+                  <p class="when">{job.when}</p>
+                  <h3>
+                    {job.company}
+                    <small>{job.role}</small>
+                  </h3>
+                  <p>{job.text}</p>
+                </li>
+              ))
+            }
+          </ol>
+        </section>
+
+        <section id="work" class="wrap">
+          <h2>Live now</h2>
+          {projects.map((project) => <Case project={project} />)}
+        </section>
+
+        <section id="earlier" class="wrap">
+          <h2>Also built</h2>
+          <ul class="index">
+            {
+              earlier.map((entry) => (
+                <li>
+                  <h3>
+                    {entry.url ? (
+                      <a href={entry.url} target="_blank" rel="noopener">
+                        {entry.name}
+                      </a>
+                    ) : (
+                      entry.name
+                    )}
+                  </h3>
+                  <p>{entry.text}</p>
+                  <p class="when">{entry.when}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+
+        <section id="community" class="wrap">
+          <h2>Community</h2>
+          <Case project={community} />
+        </section>
+
+        <section id="about" class="wrap about">
+          <div>
+            <h2>About</h2>
+            {about.text.map((text) => <p>{text}</p>)}
+          </div>
+          <Label />
+        </section>
+      </div>
+
+      <section id="contact" class="contact">
+        <div class="wrap">
+          <h2>Write to me</h2>
+          <ul>
+            {
+              contacts.map((contact) => (
+                <li>
+                  <a href={contact.url} target="_blank" rel="noopener">
+                    <span>{contact.name}</span>
+                    {contact.handle}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      import { hang } from "../cloth/page";
+
+      hang();
+    </script>
+  </body>
+</html>

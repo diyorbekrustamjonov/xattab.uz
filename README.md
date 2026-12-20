@@ -1,58 +1,20 @@
-<div align="center">
-<a href="https://xattab.uz"><img src="./public/logo.png" width="60px"></a>
-</div>
+# xattab.uz
 
-<div align="center">
-<h1>xattab.uz</h1>
-<p>My personal portfolio website</p>
-</div>
+Personal site of Diyorbek Rustamjonov: experience, live projects, contacts.
 
-# Tech Stack
-
-- [NextJS][nextjs] - UI framework
-- [Vercel][vercel] - Hosting and Deployment
-- [TailwindCSS][tailwind] / CSS - Styling and UI
-- [Next Themes][nexttheme]: Color Theme
-- [React Refractor][reactrefractor]: Syntax Highlighting
-
-## Project Overview
-
-| [Site][site]          |
-| --------------------- |
-| ![Site][site-preview] |
-
-## Run Project Locally
-
-Follow this guide to get this site runnning locally:
-
-### Clone Repository
-
-```js
-git clone https://github.com/diyorbekrustamjonov/xattab.uz.git
-
-cd xattab.uz
-
-npm install
-```
-
-## Build
+Astro, plain CSS and one WebGL shader. The page is static HTML; the ikat cloth (the name, the portrait and the farewell) is drawn behind it when the browser has WebGL.
 
 ```bash
-npm run build
-npm run start
+pnpm install
+pnpm dev     # http://localhost:4321
+pnpm check   # lint, types, build
 ```
 
-## Setup
+| Path                    | What is there                                           |
+| ----------------------- | ------------------------------------------------------- |
+| `src/data/site.ts`      | All texts, jobs, projects and contacts                  |
+| `src/pages/index.astro` | The page                                                |
+| `src/cloth/`            | The cloth: shader, textures, scroll                     |
+| `src/assets/work/`      | Screenshots of the projects, 1440x900 and 390x844 at 2x |
 
-Simply change variables at "app/data/data.ts", modify for yourself. For the pictures, everything is located at "public" folder.
-
-<!-- Link Refs -->
-
-[nextjs]: https://nextjs.org
-[vercel]: https://vercel.com
-[tailwind]: https://tailwindcss.com
-[nexttheme]: https://github.com/pacocoursey/next-themes
-[reactrefractor]: https://github.com/rexxars/react-refractor
-[site]: https://xattab.uz
-[site-preview]: ./public/site.png
-[localhost]: http://localhost:3000
+The cloth is based on the landing of [target.buzzi.uz](https://target.buzzi.uz).

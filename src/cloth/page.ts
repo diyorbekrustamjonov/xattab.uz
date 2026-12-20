@@ -1,0 +1,64 @@
+import { createCloth } from "./cloth";
+
+/** Screens of scroll between which the name turns into the portrait. */
+const TURN = [0.35, 1.35];
+/** Screens of scroll at which each text of the opening is shown. */
+const BEATS = [
+  [-1, 0.65],
+  [1.05, 3],
+];
+
+/** Puts the cloth behind the page. Without WebGL the page stays as plain HTML. */
+export function hang() {
+  const root = document.documentElement;
+  const canvas = document.querySelector<HTMLCanvasElement>("#cloth");
+  const opening = document.querySelector<HTMLElement>("#top");
+  const page = document.querySelector<HTMLElement>("#page");
+  if (!canvas || !opening || !page) return;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const cloth = createCloth(canvas, { name: ["Diyorbek", "Rustamjonov"], last: ["Salom"] }, still);
+  if (!cloth) return;
+  root.classList.add("woven");
+
+  const beats = [...opening.querySelectorAll<HTMLElement>(".beat")];
+  let ending = false;
+  const scroll = () => {
+    const h = canvas.clientHeight;
+    const { top, bottom } = page.getBoundingClientRect();
+    const y = window.scrollY / h;
+    for (const [i, beat] of beats.entries()) {
+      const on = y >= BEATS[i][0] && y < BEATS[i][1];
+      beat.toggleAttribute("data-on", on);
+      beat.inert = !on;
+    }
+    const end = bottom < h && top < 0;
+    if (end !== ending) {
+      ending = end;
+      if (end) cloth.weave(2);
+    }
+    if (!end) cloth.slide(Math.min(1, Math.max(0, (y - TURN[0]) / (TURN[1] - TURN[0]))));
+    cloth.run(!document.hidden && (top > 0 || bottom < h));
+  };
+  window.addEventListener("scroll", scroll, { passive: true });
+  document.addEventListener("visibilitychange", scroll);
+  const point = (e: PointerEvent) => cloth.point(e.clientX / canvas.clientWidth, 1 - e.clientY / canvas.clientHeight);
+  window.addEventListener("pointermove", point, { passive: true });
+  window.addEventListener("pointerdown", point, { passive: true });
+  canvas.addEventListener("webglcontextlost", () => {
+    root.classList.remove("woven");
+    for (const beat of beats) beat.inert = false;
+    window.removeEventListener("scroll", scroll);
+    document.removeEventListener("visibilitychange", scroll);
+    cloth.run(false);
+  });
+
+  let timer = 0;
+  new ResizeObserver(() => {
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => {
+      void cloth.dress();
+      scroll();
+    }, 120);
+  }).observe(canvas);
+  scroll();
+}
