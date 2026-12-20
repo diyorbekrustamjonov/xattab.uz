@@ -33,23 +33,24 @@ vec3 ikat(vec2 q){
   k = mix(k, IVORY, step(d, .30)); k = mix(k, SAFFRON, step(d, .262)); k = mix(k, RED, step(d, .165)); k = mix(k, IVORY, step(d, .065));
   return k;
 }
-/* A shape dyed like a motif: ringed in indigo, saffron and teal. The texture holds the distance to the shape. */
-vec3 motif(float s, vec2 q){
+/* A shape dyed like a motif: ringed in indigo, saffron and teal. The textures hold the distance to the shape.
+   The rings bleed freely; the shape itself is read at its own, calmer place so that it stays legible. */
+vec3 motif(float s, float letter, vec2 q){
   float d = (.5 - s) * 2. + .05 * (tri(q.y * 9.) - .5) * step(s, .49);
   vec3 k = mix(RED * .86, ikat(q * 1.15 + vec2(.46, .2)), step(.985, d));
   k = mix(k, INK, step(d, .80)); k = mix(k, TEAL, step(d, .70)); k = mix(k, INK, step(d, .47)); k = mix(k, SAFFRON, step(d, .39)); k = mix(k, INK, step(d, .20));
-  return mix(k, IVORY, step(d, 0.));
+  return mix(k, IVORY, step(.5, letter));
 }
 vec3 portrait(vec2 at, vec2 q){
   vec4 photo = texture2D(uPhoto, at);
-  return motif(min(texture2D(uShape, at).r, .499), q) * (1. - photo.a) + photo.rgb * vec3(1.08, 1.03, .97);
+  return motif(texture2D(uShape, at).r, 0., q * 1.5) * (1. - photo.a) + photo.rgb * vec3(1.08, 1.03, .97);
 }
-vec3 strip(float x, float v){
-  float k = floor(v), y = v - k;
+vec3 strip(float x, float v, float calm){
+  float k = floor(v), y = v - k, z = clamp(calm - k, 0., 1.);
   vec2 q = vec2((x - .5) * uRes.x, (y - .5) * uRes.y) / min(uRes.x, uRes.y);
-  if (k < .5) return motif(texture2D(uName, vec2(x, y)).r, q);
+  if (k < .5) return motif(texture2D(uName, vec2(x, y)).r, texture2D(uName, vec2(x, z)).r, q);
   if (k < 1.5) return portrait(vec2(x, y), q);
-  return motif(texture2D(uLast, vec2(x, y)).r, q);
+  return motif(texture2D(uLast, vec2(x, y)).r, texture2D(uLast, vec2(x, z)).r, q);
 }
 
 void main(){
@@ -73,9 +74,10 @@ void main(){
   float photo = smoothstep(.55, .95, at) * (1. - smoothstep(1.05, 1.45, at));
   float dyed = 1. - photo;
   /* the dye bleeds along the threads everywhere but on the face, which stays sharp */
-  float bleed = (own - .5) * (.003 + .030 * loose * dyed + .05 * moving) + (bunch - .5) * .030 * loose * dyed;
-  float v = (1. - w.y) * .95 + .025 + at + bleed;
-  vec3 col = strip(mix(w.x, cx, max(step(.02, moving), dyed)), clamp(v, 0., 2.999));
+  float drift = (own - .5) * (.003 + .05 * moving);
+  float bleed = ((own - .5) + (bunch - .5)) * .030 * loose * dyed;
+  float rest = (1. - w.y) * .95 + .025 + at + drift;
+  vec3 col = strip(mix(w.x, cx, max(step(.02, moving), dyed)), clamp(rest + bleed, 0., 2.999), rest + bleed * .3);
 
   float px = uRes.x / uThreads, th = fract(w.x * uThreads) - .5;
   /* a fine rib, the weft and a slow sheen */

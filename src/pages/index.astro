@@ -8,6 +8,8 @@ import Case from "../components/Case.astro";
 import Label from "../components/Label.astro";
 import { about, community, contacts, earlier, jobs, profile, projects } from "../data/site";
 
+const [telegram, ...others] = contacts;
+
 const person = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -38,15 +40,16 @@ const person = {
     <script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />
   </head>
   <body>
+    <a class="skip" href="#experience">Skip to content</a>
     <canvas id="cloth" aria-hidden="true"></canvas>
 
     <header class="nav">
       <a class="mark" href="#top">xattab</a>
       <nav aria-label="Sections">
-        <a href="#experience">Experience</a>
+        <a class="wide" href="#experience">Experience</a>
         <a href="#work">Work</a>
         <a href="#about">About</a>
-        <a class="keep" href="#contact">Contact</a>
+        <a href="#contact">Contact</a>
       </nav>
     </header>
 
@@ -130,9 +133,10 @@ const person = {
       <section id="contact" class="contact">
         <div class="wrap">
           <h2>Write to me</h2>
+          <a class="button" href={telegram.url} target="_blank" rel="noopener">Message on Telegram</a>
           <ul>
             {
-              contacts.map((contact) => (
+              others.map((contact) => (
                 <li>
                   <a href={contact.url} target="_blank" rel="noopener">
                     <span>{contact.name}</span>
@@ -147,9 +151,10 @@ const person = {
     </main>
 
     <script>
-      import { hang } from "../cloth/page";
+      import { follow, hang } from "../cloth/page";
 
       hang();
+      follow();
     </script>
   </body>
 </html>

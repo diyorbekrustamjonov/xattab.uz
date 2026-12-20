@@ -1,5 +1,7 @@
 const FONT = '"Space Grotesk Variable", sans-serif';
-const TRACKING = -0.045;
+/** Looser than print: the dye needs room between letters and between lines. */
+const TRACKING = -0.02;
+const LEADING = 1.04;
 /** Longest side of a distance field. The shader only needs soft distances, not sharp pixels. */
 const FIELD = 640;
 
@@ -95,16 +97,16 @@ function field(width: number, height: number, draw: (c: CanvasRenderingContext2D
 /** Lettering centred a little above the middle of the screen. */
 export function lettering(lines: string[], width: number, height: number) {
   return field(width, height, (c, w, h) => {
-    const middle = h > w ? 0.36 : 0.4;
+    const middle = h > w ? 0.36 : 0.43;
     c.textAlign = "center";
     c.fillStyle = "#fff";
     setFont(c, 100);
     const widest = Math.max(...lines.map((l) => c.measureText(l).width));
-    const size = Math.min(((w * (h > w ? 0.9 : 0.84)) / widest) * 100, (h * 0.66) / (lines.length * 0.9), h * 0.42);
+    const size = Math.min(((w * (h > w ? 0.9 : 0.84)) / widest) * 100, (h * 0.6) / (lines.length * LEADING), h * 0.42);
     setFont(c, size);
-    const top = h * middle - (lines.length * size * 0.9) / 2;
+    const top = h * middle - (lines.length * size * LEADING) / 2;
     lines.forEach((l, i) => {
-      c.fillText(l, w / 2 + (size * TRACKING) / 2, top + size * (0.76 + i * 0.9));
+      c.fillText(l, w / 2 + (size * TRACKING) / 2, top + size * (0.8 + i * LEADING));
     });
   });
 }

@@ -1,12 +1,32 @@
 import { createCloth } from "./cloth";
 
 /** Screens of scroll between which the name turns into the portrait. */
-const TURN = [0.35, 1.35];
+const TURN = [0.12, 0.9];
 /** Screens of scroll at which each text of the opening is shown. */
 const BEATS = [
-  [-1, 0.65],
-  [1.05, 3],
+  [-1, 0.35],
+  [0.7, 2.4],
 ];
+
+/** Marks the section on screen in the header. */
+export function follow() {
+  const links = new Map(
+    [...document.querySelectorAll<HTMLAnchorElement>(".nav nav a")].map((link) => [link.hash.slice(1), link]),
+  );
+  const seen = new IntersectionObserver(
+    (entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (isIntersecting) links.get(target.id)?.setAttribute("aria-current", "true");
+        else links.get(target.id)?.removeAttribute("aria-current");
+      }
+    },
+    { rootMargin: "-45% 0px -54%" },
+  );
+  for (const id of links.keys()) {
+    const section = document.getElementById(id);
+    if (section) seen.observe(section);
+  }
+}
 
 /** Puts the cloth behind the page. Without WebGL the page stays as plain HTML. */
 export function hang() {

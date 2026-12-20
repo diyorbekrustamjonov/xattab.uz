@@ -112,8 +112,32 @@ h2 {
   padding-block: 10px;
 }
 
-.nav nav a:hover {
-  color: var(--saffron);
+.nav nav a {
+  text-decoration: underline 2px transparent;
+  text-underline-offset: 7px;
+  transition: text-decoration-color 200ms var(--ease);
+}
+
+.nav nav a:hover,
+.nav nav a[aria-current] {
+  text-decoration-color: var(--saffron);
+}
+
+.skip {
+  position: fixed;
+  top: 12px;
+  left: var(--pad);
+  z-index: 4;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: #fff;
+  color: #000;
+  font-weight: 600;
+  translate: 0 -200%;
+}
+
+.skip:focus {
+  translate: 0 0;
 }
 
 /* Opening. Plain by default; `.woven` is set once the cloth can be drawn. */
@@ -186,7 +210,7 @@ h2 {
 }
 
 .woven .opening {
-  height: 300lvh;
+  height: 240lvh;
   padding: 0;
 }
 
@@ -240,6 +264,22 @@ h2 {
   position: relative;
   z-index: 2;
   background: var(--black);
+}
+
+/* The page ends in loose threads where it meets the cloth. */
+.woven .page::before,
+.woven .page::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 calc(100% - 4px);
+  height: 64px;
+  background: url("/fringe.svg") repeat-x;
+  pointer-events: none;
+}
+
+.woven .page::after {
+  inset: calc(100% - 4px) 0 auto;
+  scale: 1 -1;
 }
 
 .page section {
@@ -344,7 +384,10 @@ h2 {
 }
 
 .media {
+  display: block;
   position: relative;
+  color: inherit;
+  text-decoration: none;
   padding: 0 7% 7% 0;
 }
 
@@ -503,28 +546,32 @@ h2 {
   font-size: clamp(30px, 3.6vw, 56px);
 }
 
+.contact .button {
+  margin-top: 22px;
+}
+
 .contact ul {
   display: flex;
   flex-wrap: wrap;
   gap: 18px 44px;
-  margin-top: 22px;
+  margin-top: 28px;
 }
 
-.contact a {
+.contact li a {
   display: block;
   font-size: 17px;
   font-weight: 600;
   text-decoration: none;
 }
 
-.contact a span {
+.contact li a span {
   display: block;
   color: var(--ivory);
   font-size: 14px;
   font-weight: 400;
 }
 
-.contact a:hover {
+.contact li a:hover {
   color: var(--saffron);
 }
 
@@ -554,7 +601,7 @@ h2 {
     flex-direction: column;
     align-items: start;
   }
-  .nav nav a:not(.keep) {
+  .nav .wide {
     display: none;
   }
   .woven .beat {
@@ -588,8 +635,14 @@ h2 {
     gap: 8px 28px;
     margin-top: 10px;
   }
-  .contact a {
+  .contact li a {
     font-size: 14px;
+  }
+  .button {
+    padding: 11px 20px;
+  }
+  .contact .button {
+    margin-top: 10px;
   }
 }
 

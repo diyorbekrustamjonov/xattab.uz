@@ -33,24 +33,24 @@ const { project } = Astro.props;
       }
     </p>
   </div>
-  <div class="media">
-    <figure class="browser">
-      <div class="bar" aria-hidden="true">{project.host}</div>
+  <a class="media" href={project.links[0].url} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+    <div class="browser">
+      <div class="bar">{project.host}</div>
       <Image
         src={project.desktop}
-        alt={`${project.name} on a computer`}
+        alt=""
         widths={[640, 960, 1440]}
         sizes="(max-width: 900px) 92vw, 58vw"
         loading="lazy"
       />
-    </figure>
+    </div>
     <Image
       class="phone"
       src={project.phone}
-      alt={`${project.name} on a phone`}
+      alt=""
       widths={[240, 390, 560]}
       sizes="(max-width: 900px) 24vw, 14vw"
       loading="lazy"
     />
-  </div>
+  </a>
 </article>
