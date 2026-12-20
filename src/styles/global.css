@@ -4,13 +4,12 @@
   --sky: #4da6ff;
   --dim: #a3afc0;
   --line: rgb(160 200 255 / 0.16);
-  /* The white page, after TBC Salom: navy ink, grey second lines, pale tiles. */
+  /* The white page: black and white, with ikat for ornament. */
   --paper: #fff;
-  --ink: #130c2e;
-  --grey: #6e6c7d;
-  --rule: #e4e3ea;
-  --tile: #f3f3f6;
-  --blue: #1f74d6;
+  --ink: #0d0d0d;
+  --grey: #6b6b6b;
+  --rule: #e5e5e5;
+  --tile: #f4f4f4;
   --display: "Inter Variable", -apple-system, "Segoe UI", sans-serif;
   --text: "Inter Variable", -apple-system, "Segoe UI", sans-serif;
   --body: "Inter Variable", -apple-system, "Segoe UI", sans-serif;
@@ -119,7 +118,7 @@ h2 {
 }
 
 .nav[data-light] nav a:hover {
-  text-decoration-color: rgb(19 12 46 / 0.3);
+  text-decoration-color: rgb(13 13 13 / 0.3);
 }
 
 .nav[data-light] nav a[aria-current] {
@@ -313,7 +312,7 @@ h2 {
 }
 
 .page :focus-visible {
-  outline-color: var(--blue);
+  outline-color: var(--ink);
 }
 
 /* The page ends in loose threads where it meets the cloth. */
@@ -337,6 +336,23 @@ h2 {
   scroll-margin-top: 24px;
 }
 
+/* Between sections, a band of black and white ikat. */
+.page section + section::before {
+  display: block;
+  height: 40px;
+  margin: calc(var(--gap) * -0.5) 0 calc(var(--gap) * 0.5);
+  background: url("/ikat-band.svg") 0 50% / auto 40px repeat-x;
+  content: "";
+}
+
+.page section + section {
+  padding-top: var(--gap);
+}
+
+.about::before {
+  grid-column: 1 / -1;
+}
+
 .page section:last-child {
   padding-bottom: var(--gap);
 }
@@ -357,6 +373,18 @@ h2 {
 .head h2 {
   font-size: clamp(40px, 5.4vw, 80px);
   line-height: 1;
+}
+
+.head h2::before {
+  display: inline-block;
+  width: 0.42em;
+  height: 0.42em;
+  margin-right: 0.28em;
+  border: 0.07em solid var(--ink);
+  background: radial-gradient(circle, var(--ink) 0 22%, transparent 23%);
+  vertical-align: 0.14em;
+  rotate: 45deg;
+  content: "";
 }
 
 .head p {
@@ -391,7 +419,7 @@ h2 {
   display: flex;
   flex-direction: column;
   padding-top: 20px;
-  border-top: 1px solid #cfcdd8;
+  border-top: 1px solid #d4d4d4;
 }
 
 .jobs {
@@ -399,7 +427,9 @@ h2 {
 }
 
 .jobs > li {
-  border-top: 2px solid var(--ink);
+  padding-top: 26px;
+  border: 0;
+  background: url("/ikat-line.svg") 0 0 / auto 12px repeat-x;
 }
 
 .jobs.before {
@@ -407,7 +437,9 @@ h2 {
 }
 
 .jobs.before > li {
-  border-top: 1px solid #cfcdd8;
+  padding-top: 20px;
+  border-top: 1px solid #d4d4d4;
+  background: none;
 }
 
 .jobs .when {
@@ -423,8 +455,8 @@ h2 {
   gap: 7px;
   padding: 4px 10px;
   border-radius: 8px;
-  background: #e6f3fd;
-  color: #0e63b8;
+  background: var(--ink);
+  color: #fff;
   font-size: 12px;
   font-weight: 650;
   letter-spacing: 0.04em;
@@ -443,10 +475,10 @@ h2 {
 @keyframes beat {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgb(14 99 184 / 0.4);
+    box-shadow: 0 0 0 0 rgb(255 255 255 / 0.6);
   }
   50% {
-    box-shadow: 0 0 0 5px rgb(14 99 184 / 0);
+    box-shadow: 0 0 0 5px rgb(255 255 255 / 0);
   }
 }
 
@@ -507,7 +539,9 @@ h2 {
   aspect-ratio: 4 / 3;
   padding: 9% 9% 0;
   border-radius: 28px;
-  background: var(--tile);
+  background:
+    url("/ikat-band.svg") 0 calc(100% + 2px) / auto 40px repeat-x,
+    var(--tile);
   overflow: hidden;
   color: inherit;
   text-decoration: none;
@@ -517,12 +551,22 @@ h2 {
   overflow: hidden;
   border-radius: 12px;
   background: #fff;
-  box-shadow: 0 24px 60px rgb(19 12 46 / 0.14);
+  box-shadow: 0 24px 60px rgb(13 13 13 / 0.14);
   transition: translate 500ms var(--ease);
 }
 
 .browser img {
   width: 100%;
+}
+
+/* The screens stay black and white until the case is pointed at. */
+.media img {
+  filter: grayscale(1) contrast(1.04);
+  transition: filter 600ms var(--ease);
+}
+
+.case:hover .media img {
+  filter: none;
 }
 
 .bar {
@@ -540,7 +584,7 @@ h2 {
   width: 24%;
   border: 5px solid var(--ink);
   border-radius: 22px;
-  box-shadow: 0 24px 50px rgb(19 12 46 / 0.3);
+  box-shadow: 0 24px 50px rgb(13 13 13 / 0.3);
   transition: translate 500ms var(--ease);
 }
 
@@ -622,8 +666,13 @@ h2 {
 }
 
 .links a:hover {
-  background: var(--blue);
-  border-color: var(--blue);
+  background: #fff;
+  color: var(--ink);
+}
+
+.links a:first-child:hover {
+  background: #3a3a3a;
+  border-color: #3a3a3a;
   color: #fff;
 }
 
@@ -648,14 +697,29 @@ h2 {
   line-height: 1.15;
 }
 
+.index > li {
+  position: relative;
+}
+
+.index > li::before {
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  background: var(--ink);
+  rotate: 45deg;
+  content: "";
+}
+
 .index h3 a {
-  text-decoration-color: rgb(19 12 46 / 0.25);
+  text-decoration-color: rgb(13 13 13 / 0.25);
   text-decoration-thickness: 1px;
   text-underline-offset: 5px;
 }
 
 .index h3 a:hover {
-  color: var(--blue);
+  color: var(--ink);
 }
 
 .index .say {
@@ -708,18 +772,18 @@ h2 {
   font-weight: 550;
 }
 
-/* "Made of" as a TBC Salom card: adras stripes woven down the left side. */
+/* "Made of" as a black card with woven adras down its left side. */
 .card {
   display: grid;
-  grid-template-columns: 33% minmax(0, 1fr);
+  grid-template-columns: 36% minmax(0, 1fr);
   justify-self: center;
   width: min(100%, 460px);
   aspect-ratio: 1.586;
   border-radius: 22px;
-  background: #efede8;
+  background: #0b0b0b;
   box-shadow:
-    0 1px 0 rgb(255 255 255 / 0.8) inset,
-    0 34px 70px rgb(19 12 46 / 0.2);
+    0 0 0 1px rgb(255 255 255 / 0.06) inset,
+    0 34px 70px rgb(0 0 0 / 0.28);
   overflow: hidden;
   rotate: -4deg;
   transition: rotate 600ms var(--ease);
@@ -729,28 +793,17 @@ h2 {
   rotate: 0deg;
 }
 
-.stripes {
-  background: linear-gradient(
-    90deg,
-    #3fae6a 0 13%,
-    #86d197 13% 17%,
-    #0d4c4b 17% 31%,
-    #23306e 31% 34%,
-    #3f67d0 34% 37%,
-    #138686 37% 53%,
-    #e5487e 53% 57%,
-    #23c0cb 57% 80%,
-    #1d1b24 80% 83%,
-    #a3cf48 83% 90%,
-    #efede8 90%
-  );
+.adras {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .face {
   display: flex;
   flex-direction: column;
-  padding: 7% 7% 6% 5%;
-  color: var(--ink);
+  padding: 7% 7% 6% 7%;
+  color: #fff;
 }
 
 .top {
@@ -772,97 +825,46 @@ h2 {
     linear-gradient(
       90deg,
       transparent 32%,
-      rgb(0 0 0 / 0.16) 32% 34%,
+      rgb(0 0 0 / 0.22) 32% 34%,
       transparent 34% 66%,
-      rgb(0 0 0 / 0.16) 66% 68%,
+      rgb(0 0 0 / 0.22) 66% 68%,
       transparent 68%
     ),
-    linear-gradient(0deg, transparent 46%, rgb(0 0 0 / 0.16) 46% 54%, transparent 54%),
-    linear-gradient(135deg, #e8d7a6, #b9a06a 55%, #e2cf98);
+    linear-gradient(0deg, transparent 46%, rgb(0 0 0 / 0.22) 46% 54%, transparent 54%),
+    linear-gradient(135deg, #f2f2f2, #9d9d9d 55%, #e0e0e0);
 }
 
 .card dl {
   display: grid;
-  gap: 10px;
+  gap: 12px;
   margin-block: auto;
 }
 
 .card dl > div {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
 .card dt {
-  flex: 0 0 4.2em;
+  flex: 0 0 4.1em;
   font: 650 clamp(18px, 2vw, 22px) / 1 var(--text);
   letter-spacing: -0.03em;
 }
 
 .card dd {
-  color: var(--grey);
+  color: #a3a3a3;
   font-size: 12px;
   line-height: 1.25;
 }
 
 .card .face > p {
   align-self: end;
+  color: #d9d9d9;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-}
-
-/* Contact: the page ends and the cloth behind it comes back. */
-
-.contact {
-  position: relative;
-  z-index: 1;
-  padding-block: var(--gap) 44px;
-}
-
-.woven .contact {
-  display: flex;
-  align-items: end;
-  min-height: 100lvh;
-  background: linear-gradient(transparent 45%, rgb(2 4 9 / 0.82) 75%);
-}
-
-.contact .wrap {
-  width: 100%;
-}
-
-.contact h2 {
-  font-size: clamp(30px, 3.6vw, 56px);
-}
-
-.contact .button {
-  margin-top: 22px;
-}
-
-.contact ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px 44px;
-  margin-top: 28px;
-}
-
-.contact li a {
-  display: block;
-  font-size: 17px;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.contact li a span {
-  display: block;
-  color: var(--ivory);
-  font-size: 14px;
-  font-weight: 400;
-}
-
-.contact li a:hover {
-  color: var(--sky);
 }
 
 @media (max-width: 900px) {
