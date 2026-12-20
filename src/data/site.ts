@@ -245,7 +245,7 @@ export const projects: Project[] = [
     kind: "Telegram Stars and Premium, web shop and Partner API",
     text: "Stars and Premium for any Telegram account, paid in so'm or crypto and delivered automatically. Other shops sell through the same Partner API.",
     facts: [
-      ["Role", "Backend, web shop and infrastructure"],
+      ["Role", "Designed and built end to end, from zero"],
       ["Since", "2026"],
       ["Built with", "NestJS, Prisma, PostgreSQL, BullMQ, Next.js"],
     ],
