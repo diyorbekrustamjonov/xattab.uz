@@ -1,6 +1,7 @@
 import type { ImageMetadata } from "astro";
 import allsimLogo from "../assets/logos/allsim.webp";
 import buzziLogo from "../assets/logos/buzzi.webp";
+import globalPayLogo from "../assets/logos/global-pay.webp";
 import globalSolutionsLogo from "../assets/logos/global-solutions.webp";
 import ifragmentLogo from "../assets/logos/ifragment.webp";
 import myuzbekistanLogo from "../assets/logos/myuzbekistan.webp";
@@ -36,7 +37,7 @@ export interface Job {
   company: string;
   role: string;
   text: string;
-  /** Names of projects from `projects` built there. */
+  /** Names from `projects` (a case on this page) or from `earlier` with a link, built there. */
   work?: string[];
   logo?: ImageMetadata;
 }
@@ -92,13 +93,14 @@ export interface Entry {
   text: string;
   when: string;
   url?: string;
+  logo?: ImageMetadata;
 }
 
 export const profile = {
   name: "Diyorbek Rustamjonov",
   now: "At Payme since 2022",
   short: "Backend and DevOps engineer in Tashkent",
-  career: "Since 2019, five teams. Payme since 2022, with Buzzi and Global Solutions alongside it.",
+  career: "Seven years, five teams. At Payme since 2022, with Buzzi and Global Solutions alongside.",
   title: "Diyorbek Rustamjonov - Backend and DevOps engineer",
   description:
     "Backend and DevOps engineer in Tashkent. At Payme since 2022. Builds payment systems, Telegram products and the servers they run on: StarPay, AllSim, My Uzbekistan, SplitPay, TeleCorp.",
@@ -127,7 +129,7 @@ export const jobs: Job[] = [
     logo: globalSolutionsLogo,
     role: "Backend and DevOps Engineer",
     text: "My Uzbekistan, where people buy museum tickets, and merchant onboarding for Global Pay. Before that, the backend of Panorama Airways.",
-    work: ["My Uzbekistan"],
+    work: ["My Uzbekistan", "Global Pay"],
   },
   {
     from: "2022-03",
@@ -243,8 +245,9 @@ export const projects: Project[] = [
 
 export const earlier: Entry[] = [
   {
-    name: "Global Pay onboarding",
-    text: "Multi-step registration for companies that connect to the payment service, with an admin panel to review them.",
+    name: "Global Pay",
+    logo: globalPayLogo,
+    text: "Merchant onboarding for the payment service: multi-step registration for companies that connect to it, with an admin panel to review them.",
     when: "Global Solutions, since 2025",
     url: "https://globalpay.uz/en",
   },

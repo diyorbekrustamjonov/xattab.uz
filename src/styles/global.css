@@ -118,44 +118,72 @@ h2 {
   -webkit-backdrop-filter: blur(14px) saturate(1.6);
 }
 
+.nav[data-light] nav {
+  border-color: rgb(10 16 51 / 0.08);
+  background: rgb(10 16 51 / 0.04);
+}
+
+.nav[data-light] nav a {
+  color: var(--grey);
+}
+
 .nav[data-light] nav a:hover {
-  text-decoration-color: rgb(10 16 51 / 0.3);
+  background: rgb(10 16 51 / 0.06);
+  color: var(--ink);
 }
 
 .nav[data-light] nav a[aria-current] {
-  color: var(--ink);
-  text-decoration-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
 }
 
+/* The logo: the woven diamond and the name. */
 .mark {
-  font: 700 22px / 1 var(--display);
-  letter-spacing: -0.04em;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 700 21px / 1 var(--display);
+  letter-spacing: -0.03em;
 }
 
+.mark::before {
+  width: 26px;
+  height: 26px;
+  background: url("/ikat-mark.svg") center / contain no-repeat;
+  content: "";
+}
+
+/* The sections as one glass pill; the one in view is filled. */
 .nav nav {
   display: flex;
-  gap: clamp(18px, 2.2vw, 34px);
-  font-size: 15px;
-  font-weight: 500;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.07);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  font-size: 14px;
+  font-weight: 550;
 }
 
 .nav nav a {
-  padding-block: 10px;
-}
-
-.nav nav a {
-  text-decoration: underline 2px transparent;
-  text-underline-offset: 7px;
-  transition: text-decoration-color 200ms var(--ease);
+  padding: 9px 16px;
+  border-radius: 999px;
+  color: rgb(230 240 255 / 0.82);
+  transition:
+    background 200ms var(--ease),
+    color 200ms var(--ease);
 }
 
 .nav nav a:hover {
-  text-decoration-color: rgb(230 240 255 / 0.4);
+  background: rgb(255 255 255 / 0.1);
+  color: #fff;
 }
 
 .nav nav a[aria-current] {
-  color: #fff;
-  text-decoration-color: var(--sky);
+  background: #fff;
+  color: var(--ink);
 }
 
 .skip {
@@ -376,9 +404,9 @@ h2 {
   max-width: calc(1480px - 2 * var(--pad));
   margin: 0 auto;
   font-size: clamp(56px, min(8.6vw, 13lvh), 168px);
-  font-weight: 750;
-  letter-spacing: -0.05em;
-  line-height: 0.9;
+  font-weight: 720;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
 }
 
 .woven .first h1 span {
@@ -386,7 +414,12 @@ h2 {
 }
 
 .woven .first h1 span + span {
-  background: linear-gradient(90deg, #fff, var(--sky) 90%);
+  /* the clip stops at the line box: give the j its tail back */
+  width: max-content;
+  max-width: 100%;
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+  background: linear-gradient(90deg, #fff 20%, #9fd0ff);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -474,25 +507,39 @@ h2 {
   line-height: 1;
 }
 
+/* Above each heading: the woven diamond and the section's number. */
+main {
+  counter-reset: head;
+}
+
+.head {
+  counter-increment: head;
+}
+
 .head h2::before {
-  display: inline-block;
-  width: 0.42em;
-  height: 0.42em;
-  margin-right: 0.28em;
-  border: 0.07em solid var(--cobalt);
-  background: radial-gradient(circle, var(--sky) 0 24%, transparent 25%);
-  vertical-align: 0.14em;
-  rotate: 45deg;
-  content: "";
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  margin-bottom: 18px;
+  color: var(--cobalt);
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  line-height: 18px;
+  padding-left: 28px;
+  background: url("/ikat-mark.svg") 0 50% / 18px no-repeat;
+  content: counter(head, decimal-leading-zero);
 }
 
 .head p {
-  margin-top: 14px;
+  max-width: 34em;
+  margin-top: 18px;
   color: var(--grey);
-  font-size: clamp(20px, 2vw, 30px);
+  font-size: clamp(18px, 1.7vw, 24px);
   font-weight: 450;
-  letter-spacing: -0.02em;
-  line-height: 1.25;
+  letter-spacing: -0.015em;
+  line-height: 1.4;
 }
 
 .when {
@@ -942,6 +989,9 @@ h2 {
 
 /* Also built */
 .index h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   font-size: 22px;
   line-height: 1.15;
 }
@@ -1176,6 +1226,13 @@ h2 {
   }
   .nav .wide {
     display: none;
+  }
+  .nav nav a {
+    padding-inline: 12px;
+  }
+  .mark::before {
+    width: 22px;
+    height: 22px;
   }
   .woven .beat {
     padding-bottom: max(28px, env(safe-area-inset-bottom));

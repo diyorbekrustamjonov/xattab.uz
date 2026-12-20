@@ -12,12 +12,15 @@ import { about, anchor, community, contacts, earlier, jobs, period, profile, pro
 const [telegram, ...others] = contacts;
 const current = jobs.filter((job) => !job.to);
 const before = jobs.filter((job) => job.to);
-const project = (name: string) => {
+/** A piece of work named by a job: a case further down the page, or a product with its own site. */
+const piece = (name: string) => {
   const found = projects.find((p) => p.name === name);
-  if (!found) throw new Error(`No project named ${name}`);
-  return found;
+  if (found) return { href: `#${anchor(name)}`, logo: found.logo, away: false };
+  const entry = earlier.find((e) => e.name === name);
+  if (entry?.url) return { href: entry.url, logo: entry.logo, away: true };
+  throw new Error(`No project or linked entry named ${name}`);
 };
-for (const name of jobs.flatMap((job) => job.work ?? [])) project(name);
+for (const name of jobs.flatMap((job) => job.work ?? [])) piece(name);
 
 const person = {
   "@context": "https://schema.org",
@@ -114,12 +117,16 @@ const person = {
                   <p class="say">{job.text}</p>
                   {job.work && (
                     <p class="built">
-                      {job.work.map((name) => (
-                        <a href={`#${anchor(name)}`}>
-                          <Logo name={name} logo={project(name).logo} size={20} />
-                          {name}
-                        </a>
-                      ))}
+                      {job.work.map((name) => {
+                        const { href, logo, away } = piece(name);
+                        return (
+                          <a href={href} {...(away ? { target: "_blank", rel: "noopener" } : {})}>
+                            <Logo name={name} logo={logo} size={20} />
+                            {name}
+                            {away && <span aria-hidden="true">↗</span>}
+                          </a>
+                        );
+                      })}
                     </p>
                   )}
                 </li>
@@ -165,6 +172,7 @@ const person = {
               earlier.map((entry) => (
                 <li>
                   <h3>
+                    {entry.logo && <Logo name={entry.name} logo={entry.logo} size={26} />}
                     {entry.url ? (
                       <a href={entry.url} target="_blank" rel="noopener">
                         {entry.name}
