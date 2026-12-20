@@ -26,6 +26,18 @@ export function follow() {
     const section = document.getElementById(id);
     if (section) seen.observe(section);
   }
+  // Over the white page the header turns light; over the cloth it stays dark.
+  const nav = document.querySelector<HTMLElement>(".nav");
+  const page = document.querySelector<HTMLElement>("#page");
+  if (!nav || !page) return;
+  const tone = () => {
+    const { top, bottom } = page.getBoundingClientRect();
+    const middle = nav.offsetHeight / 2;
+    nav.toggleAttribute("data-light", top <= middle && bottom > middle);
+  };
+  addEventListener("scroll", tone, { passive: true });
+  addEventListener("resize", tone);
+  tone();
 }
 
 /** Puts the cloth behind the page. Without WebGL the page stays as plain HTML. */
