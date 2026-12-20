@@ -244,7 +244,7 @@ h2 {
 .button {
   display: inline-block;
   padding: 17px 26px;
-  border-radius: 12px;
+  border-radius: 999px;
   background: #fff;
   color: var(--ink);
   font-size: 13px;
@@ -343,10 +343,6 @@ h2 {
 
 .woven .dock-actions {
   flex: none;
-}
-
-.woven .dock .button {
-  border-radius: 999px;
 }
 
 .button.glass {
@@ -1146,37 +1142,83 @@ main {
   width: 100%;
 }
 
+/* The farewell over plain silk: a large Salom in the type of the name, then the ways to write. */
+.contact .hello {
+  width: max-content;
+  max-width: 100%;
+  margin-bottom: clamp(20px, 3vw, 44px);
+  background: linear-gradient(90deg, #fff 20%, #9fd0ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font: 720 clamp(88px, min(19vw, 30lvh), 320px) / 0.86 var(--display);
+  letter-spacing: -0.045em;
+}
+
 .contact h2 {
   font-size: clamp(30px, 3.6vw, 56px);
 }
 
+.contact .lead {
+  max-width: 30em;
+  margin-top: 12px;
+  color: rgb(230 240 255 / 0.72);
+  font-size: clamp(17px, 1.5vw, 21px);
+  line-height: 1.45;
+}
+
 .contact .button {
-  margin-top: 22px;
+  margin-top: 26px;
 }
 
 .contact ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 18px 44px;
-  margin-top: 28px;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.contact li {
+  flex: 0 1 auto;
 }
 
 .contact li a {
+  position: relative;
   display: block;
-  font-size: 17px;
+  padding: 16px 44px 16px 20px;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 18px;
+  background: rgb(255 255 255 / 0.06);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  font-size: 16px;
   font-weight: 600;
+  overflow-wrap: anywhere;
   text-decoration: none;
+  transition:
+    background 200ms var(--ease),
+    border-color 200ms var(--ease);
+}
+
+.contact li a::after {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  color: rgb(230 240 255 / 0.5);
+  content: "↗";
 }
 
 .contact li a span {
   display: block;
-  color: rgb(255 255 255 / 0.62);
-  font-size: 14px;
-  font-weight: 400;
+  margin-bottom: 4px;
+  color: rgb(230 240 255 / 0.6);
+  font-size: 13px;
+  font-weight: 500;
 }
 
 .contact li a:hover {
-  color: var(--sky);
+  border-color: rgb(77 166 255 / 0.6);
+  background: rgb(255 255 255 / 0.1);
 }
 
 @media (max-width: 900px) {
@@ -1238,7 +1280,10 @@ main {
     padding-bottom: max(28px, env(safe-area-inset-bottom));
   }
   .woven .contact {
-    background: linear-gradient(transparent 38%, rgb(2 4 9 / 0.86) 56%);
+    background: linear-gradient(transparent 20%, rgb(2 4 9 / 0.8) 50%);
+  }
+  .contact li {
+    flex-basis: 100%;
   }
   .woven .dock-actions {
     display: grid;

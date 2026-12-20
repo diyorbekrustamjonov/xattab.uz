@@ -43,7 +43,7 @@ export function hang() {
   const page = document.querySelector<HTMLElement>("#page");
   if (!canvas || !opening || !page) return;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const cloth = createCloth(canvas, { last: ["Salom"] }, still);
+  const cloth = createCloth(canvas, still);
   if (!cloth) return;
   root.classList.add("woven");
 
@@ -83,7 +83,7 @@ export function hang() {
   new ResizeObserver(() => {
     window.clearTimeout(timer);
     timer = window.setTimeout(() => {
-      void cloth.dress();
+      cloth.dress();
       scroll();
     }, 120);
   }).observe(canvas);

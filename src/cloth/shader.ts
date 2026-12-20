@@ -1,6 +1,7 @@
 /*
  * The cloth: every column of pixels is a warp thread that slides on its own time, so one panel
- * breaks up and the next one locks into place. Two panels: plain silk under the opening, and the farewell.
+ * breaks up and the next one locks into place. Two panels of plain silk, dyed in different waves:
+ * one under the opening, one woven in again under the farewell.
  * Based on the landing of target.buzzi.uz.
  */
 export const VERTEX = "attribute vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }";
@@ -12,13 +13,11 @@ uniform float uTime, uPress;
 uniform float uPanel;   /* panel showing + how far the next one has come */
 uniform float uThreads; /* threads across the screen */
 uniform float uIn;      /* 0 is an empty loom, 1 a finished cloth */
-uniform sampler2D uLast;
 
-const vec3 COBALT = vec3(.02,.15,.60), INK = vec3(.015,.025,.12), IVORY = vec3(.93,.96,1.), SKY = vec3(.28,.66,1.), AZURE = vec3(.03,.36,.86);
+const vec3 COBALT = vec3(.02,.15,.60), INK = vec3(.015,.025,.12), SKY = vec3(.28,.66,1.), AZURE = vec3(.03,.36,.86);
 
 float hash(float n){ return fract(sin(n * 127.1) * 43758.5453); }
 float noise(float x){ float i = floor(x), f = fract(x); return mix(hash(i), hash(i + 1.), f * f * (3. - 2. * f)); }
-float tri(float x){ return abs(fract(x) - .5) * 2.; }
 
 /* The ground of the cloth: dyed silk, indigo deepening to cobalt in slow waves with a lighter
    azure where two waves meet. Read along the bleeding threads, its edges feather like ikat. */
@@ -30,20 +29,11 @@ vec3 silk(vec2 q){
   k = mix(k, AZURE, smoothstep(.72, .98, w * v) * .6);
   return mix(k, SKY, smoothstep(.93, 1., w * v) * .35);
 }
-/* A shape dyed like a motif: ringed in ink, sky and azure. The textures hold the distance to the shape.
-   The rings bleed freely; the shape itself is read at its own, calmer place so that it stays legible. */
-vec3 motif(float s, float letter, vec2 q){
-  float d = (.5 - s) * 2. + .05 * (tri(q.y * 9.) - .5) * step(s, .49);
-  vec3 k = mix(COBALT * .86, silk(q), step(.985, d));
-  k = mix(k, INK, step(d, .80)); k = mix(k, AZURE, step(d, .70)); k = mix(k, INK, step(d, .47)); k = mix(k, SKY, step(d, .39)); k = mix(k, INK, step(d, .20));
-  return mix(k, IVORY, step(.5, letter));
-}
 /* Along a thread: v.x bleeds freely, v.y a little, v.z not at all. */
 vec3 strip(float x, vec3 v){
   float k = floor(v.x); vec3 y = clamp(v - k, 0., 1.);
   vec2 q = vec2((x - .5) * uRes.x, (y.x - .5) * uRes.y) / min(uRes.x, uRes.y);
-  if (k < .5) return silk(q);
-  return motif(texture2D(uLast, vec2(x, y.x)).r, texture2D(uLast, vec2(x, y.y)).r, q);
+  return silk(q + k * vec2(1.7, -.9));
 }
 
 void main(){
