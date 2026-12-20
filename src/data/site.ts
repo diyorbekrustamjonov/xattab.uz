@@ -90,8 +90,6 @@ export const profile = {
   description:
     "Backend and DevOps engineer in Tashkent. At Payme since 2022. Builds payment systems, Telegram products and the servers they run on: StarPay, AllSim, My Uzbekistan, SplitPay, TeleCorp.",
   line: "Backend and DevOps engineer in Tashkent. I build payment systems, Telegram products and the servers they run on.",
-  now: "Software engineer at Payme since 2022",
-  also: "With the Buzzi team I build Telegram products: StarPay, AllSim, iFragment.",
 };
 
 export const jobs: Job[] = [

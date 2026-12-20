@@ -1,6 +1,6 @@
 /*
  * The cloth: every column of pixels is a warp thread that slides on its own time, so one panel
- * breaks up and the next one locks into place. Three panels: the portrait with the name, the craft, the farewell.
+ * breaks up and the next one locks into place. Two panels: the portrait with the name, and the farewell.
  * Based on the landing of target.buzzi.uz.
  */
 export const VERTEX = "attribute vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }";
@@ -12,7 +12,7 @@ uniform float uTime, uPress;
 uniform float uPanel;   /* panel showing + how far the next one has come */
 uniform float uThreads; /* threads across the screen */
 uniform float uIn;      /* 0 is an empty loom, 1 a finished cloth */
-uniform sampler2D uName, uPhoto, uShape, uCraft, uLast;
+uniform sampler2D uName, uPhoto, uShape, uLast;
 
 const vec3 COBALT = vec3(.02,.15,.60), INK = vec3(.015,.025,.12), IVORY = vec3(.93,.96,1.), SKY = vec3(.28,.66,1.), AZURE = vec3(.03,.36,.86);
 
@@ -54,7 +54,6 @@ vec4 strip(float x, float face, vec3 v){
   float k = floor(v.x); vec3 y = clamp(v - k, 0., 1.);
   vec2 q = vec2((x - .5) * uRes.x, (y.x - .5) * uRes.y) / min(uRes.x, uRes.y);
   if (k < .5) return opening(x, face, y, q);
-  if (k < 1.5) return vec4(motif(texture2D(uCraft, vec2(x, y.x)).r, texture2D(uCraft, vec2(x, y.y)).r, q), 0.);
   return vec4(motif(texture2D(uLast, vec2(x, y.x)).r, texture2D(uLast, vec2(x, y.y)).r, q), 0.);
 }
 
@@ -71,7 +70,7 @@ void main(){
   float own = hash(id), bunch = noise(id / 9. + 3.) * .55 + noise(id / 41.) * .45;
   float lag = clamp(bunch * .8 + own * .2, 0., 1.);
 
-  float b = min(floor(uPanel), 2.), f = uPanel - b;
+  float b = min(floor(uPanel), 1.), f = uPanel - b;
   float go = smoothstep(lag * .46, lag * .46 + .54, f);
   float moving = go * (1. - go) * 4.;
   float at = b + go;
@@ -81,7 +80,7 @@ void main(){
   float bleed = ((own - .5) + (bunch - .5)) * .030 * loose;
   float rest = (1. - w.y) * .95 + .025 + at + drift;
   /* alpha marks the photo */
-  vec4 thread = strip(cx, mix(w.x, cx, step(.02, moving)), vec3(clamp(rest + bleed, 0., 2.999), rest + bleed * .2, rest));
+  vec4 thread = strip(cx, mix(w.x, cx, step(.02, moving)), vec3(clamp(rest + bleed, 0., 1.999), rest + bleed * .2, rest));
   vec3 col = thread.rgb; float photo = thread.a;
 
   float px = uRes.x / uThreads, th = fract(w.x * uThreads) - .5;

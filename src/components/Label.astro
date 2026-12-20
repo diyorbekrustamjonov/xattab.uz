@@ -1,54 +1,24 @@
 ---
 /**
- * "Made of" as a black card. Its left side is woven adras: ikat diamonds in ivory,
- * cobalt and sky, the colours of the cloth at the top of the page, whose edges bleed along the threads, the way warp-dyed silk does.
+ * "Made of": the label sewn into the cloth, set as a list. Big figures on the left, what they
+ * count on the right, rows parted by a line of ikat, and where it was made at the foot.
  */
 import { about } from "../data/site";
 
 const { label } = about;
-const W = 60;
-const H = 96;
-const diamond = (cx: number, cy: number, w: number, h: number) =>
-  `M${cx} ${cy - h}L${cx + w} ${cy}L${cx} ${cy + h}L${cx - w} ${cy}Z`;
 ---
 
-<div class="card">
-  <svg class="adras" aria-hidden="true" focusable="false">
-    <defs>
-      <pattern id="adras" width={W} height={H} patternUnits="userSpaceOnUse">
-        <rect width={W} height={H} fill="#04061f" />
-        <rect x="3" width="3" height={H} fill="#47a8ff" />
-        <rect x={W - 6} width="3" height={H} fill="#47a8ff" />
-        <path d={diamond(W / 2, H / 2, 21, 40)} fill="#edf5ff" />
-        <path d={diamond(W / 2, H / 2, 14, 27)} fill="#05269a" />
-        <path d={diamond(W / 2, H / 2, 7.5, 14)} fill="#47a8ff" />
-        <path d={diamond(W / 2, H / 2, 2.5, 5)} fill="#fff" />
-        <path d={`${diamond(W / 2, 0, 9, 7)}${diamond(W / 2, H, 9, 7)}`} fill="#085cdb" />
-      </pattern>
-      <filter id="adras-bleed" x="0" y="0" width="100%" height="100%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.7 0.015" numOctaves="2" seed="5" result="noise" />
-        <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0.5  0 1 0 0 0  0 0 0 0 0  0 0 0 0 1" result="warp" />
-        <feDisplacementMap in="SourceGraphic" in2="warp" scale="8" xChannelSelector="R" yChannelSelector="G" />
-      </filter>
-    </defs>
-    <rect width="100%" height="100%" fill="#04061f" />
-    <rect width="100%" height="100%" fill="url(#adras)" filter="url(#adras-bleed)" />
-  </svg>
-  <div class="face">
-    <div class="top">
-      <h3>{label.title}</h3>
-      <span class="chip" aria-hidden="true"></span>
-    </div>
-    <dl>
-      {
-        label.parts.map(([amount, what]) => (
-          <div>
-            <dt>{amount}</dt>
-            <dd>{what}</dd>
-          </div>
-        ))
-      }
-    </dl>
-    <p>{label.origin}</p>
-  </div>
+<div class="made">
+  <p class="made-title">{label.title}</p>
+  <dl>
+    {
+      label.parts.map(([amount, what]) => (
+        <div>
+          <dt>{amount}</dt>
+          <dd>{what}</dd>
+        </div>
+      ))
+    }
+  </dl>
+  <p class="made-origin">{label.origin}</p>
 </div>

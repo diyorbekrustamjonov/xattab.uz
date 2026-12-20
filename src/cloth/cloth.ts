@@ -5,14 +5,13 @@ import { FRAGMENT, VERTEX } from "./shader";
 /** Width of a thread in CSS pixels. */
 const THREAD = 2.6;
 const INTRO = 2600;
-const TEXTURES = ["uName", "uPhoto", "uShape", "uCraft", "uLast"] as const;
+const TEXTURES = ["uName", "uPhoto", "uShape", "uLast"] as const;
 const VALUES = ["uRes", "uMouse", "uTime", "uPress", "uPanel", "uThreads", "uIn"] as const;
 type Slot = (typeof TEXTURES)[number];
 type Value = (typeof VALUES)[number];
 
 export interface Words {
   name: string[];
-  craft: string[];
   last: string[];
 }
 
@@ -119,7 +118,7 @@ export function createCloth(canvas: HTMLCanvasElement, words: Words, still: bool
   face.src = cutout;
 
   return {
-    /** Slides towards a panel: 0 the portrait, 1 the craft, 2 the farewell. */
+    /** Slides the threads back to a panel: 0 the portrait, 1 the farewell. */
     slide(to: number) {
       target = to;
     },
@@ -145,7 +144,6 @@ export function createCloth(canvas: HTMLCanvasElement, words: Words, still: bool
       upload("uPhoto", photo);
       upload("uName", name);
       upload("uShape", shape);
-      upload("uCraft", lettering(words.craft, width, height));
       upload("uLast", lettering(words.last, width, height));
       if (weaving === Infinity) weaving = performance.now();
     },
