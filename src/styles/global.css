@@ -1142,17 +1142,45 @@ main {
   width: 100%;
 }
 
-/* The farewell over plain silk: a large Salom in the type of the name, then the ways to write. */
+/* The farewell: Salom woven in ikat, the same cloth as the ribbons, drifting slowly along its
+   threads; under it the ways to write, and the name to sign off. */
 .contact .hello {
+  position: relative;
   width: max-content;
   max-width: 100%;
-  margin-bottom: clamp(20px, 3vw, 44px);
-  background: linear-gradient(90deg, #fff 20%, #9fd0ff);
+  margin: 0 0 clamp(28px, 4vw, 56px);
+  background: url("/woven-tile.webp") 0 0 / auto 0.9em repeat;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  font: 720 clamp(88px, min(19vw, 30lvh), 320px) / 0.86 var(--display);
-  letter-spacing: -0.045em;
+  filter: drop-shadow(0 18px 40px rgb(0 0 0 / 0.55));
+  font: 900 clamp(112px, min(25vw, 38lvh), 440px) / 0.8 var(--display);
+  letter-spacing: -0.02em;
+  animation: drift 90s linear infinite;
+}
+
+/* An ivory edge round every letter, the way the motifs of the cloth are ringed: the pattern stays
+   inside, and the word reads against the silk. */
+.contact .hello::after {
+  position: absolute;
+  inset: 0;
+  -webkit-text-stroke: 0.035em var(--ivory);
+  color: transparent;
+  content: attr(data-word);
+  pointer-events: none;
+}
+
+@keyframes drift {
+  to {
+    background-position-x: -1196px;
+  }
+}
+
+.contact .reach {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+  gap: 28px clamp(32px, 6vw, 96px);
+  align-items: end;
 }
 
 .contact h2 {
@@ -1172,14 +1200,9 @@ main {
 }
 
 .contact ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 32px;
-}
-
-.contact li {
-  flex: 0 1 auto;
+  display: grid;
+  gap: 10px;
+  min-width: min(100%, 340px);
 }
 
 .contact li a {
@@ -1221,7 +1244,26 @@ main {
   background: rgb(255 255 255 / 0.1);
 }
 
+.contact .sign {
+  margin-top: clamp(32px, 5vw, 64px);
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: rgb(230 240 255 / 0.5);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
 @media (max-width: 900px) {
+  .contact .reach {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .contact ul {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .contact li {
+    flex: 1 1 auto;
+  }
   .jobs {
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
   }
@@ -1282,9 +1324,7 @@ main {
   .woven .contact {
     background: linear-gradient(transparent 20%, rgb(2 4 9 / 0.8) 50%);
   }
-  .contact li {
-    flex-basis: 100%;
-  }
+
   .woven .dock-actions {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -1348,6 +1388,9 @@ main {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .contact .hello {
+    animation: none;
+  }
   .live::before {
     animation: none;
   }

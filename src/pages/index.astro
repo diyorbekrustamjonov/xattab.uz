@@ -215,22 +215,27 @@ const person = {
 
       <section id="contact" class="contact">
         <div class="wrap">
-          <p class="hello" aria-hidden="true">Salom</p>
-          <h2>Write to me</h2>
-          <p class="lead">A role, a project or a question: Telegram is the quickest way to reach me.</p>
-          <a class="button" href={telegram.url} target="_blank" rel="noopener">Message on Telegram</a>
-          <ul>
-            {
-              others.map((contact) => (
-                <li>
-                  <a href={contact.url} target="_blank" rel="noopener">
-                    <span>{contact.name}</span>
-                    {contact.handle}
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
+          <p class="hello" data-word="Salom" aria-hidden="true">Salom</p>
+          <div class="reach">
+            <div>
+              <h2>Write to me</h2>
+              <p class="lead">A role, a project or a question: Telegram is the quickest way to reach me.</p>
+              <a class="button" href={telegram.url} target="_blank" rel="noopener">Message on Telegram</a>
+            </div>
+            <ul>
+              {
+                others.map((contact) => (
+                  <li>
+                    <a href={contact.url} target="_blank" rel="noopener">
+                      <span>{contact.name}</span>
+                      {contact.handle}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+          <p class="sign">{profile.name}, Tashkent</p>
         </div>
       </section>
     </main>
