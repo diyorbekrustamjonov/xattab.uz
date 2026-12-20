@@ -1,18 +1,38 @@
 ---
 import { Image } from "astro:assets";
 import { anchor, type Project } from "../data/site";
+import { topTint } from "../data/tint";
+import Logo from "./Logo.astro";
 
 interface Props {
   project: Project;
 }
 const { project } = Astro.props;
+const tint = await topTint(project.phone);
 ---
 
 <article class="case" id={anchor(project.name)}>
   <div class="case-text">
-    <p class="kind">{project.kind}</p>
-    <h3>{project.name}</h3>
+    <div class="firm">
+      <Logo name={project.name} logo={project.logo} size={48} />
+      <div>
+        <p class="kind">{project.kind}</p>
+        <h3>{project.name}</h3>
+      </div>
+    </div>
     <p>{project.text}</p>
+    {
+      project.numbers && (
+        <ul class="numbers">
+          {project.numbers.map(({ figure, what }) => (
+            <li>
+              <strong>{figure}</strong>
+              {what}
+            </li>
+          ))}
+        </ul>
+      )
+    }
     <dl>
       {
         project.facts.map(([term, value]) => (
@@ -34,8 +54,14 @@ const { project } = Astro.props;
     </p>
   </div>
   <a class="media" href={project.links[0].url} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-    <div class="browser">
-      <div class="bar">{project.host}</div>
+    <div class="window">
+      <div class="toolbar">
+        <span class="lights"><i></i><i></i><i></i></span>
+        <span class="address">
+          <svg viewBox="0 0 10 12" aria-hidden="true"><path d="M2.5 5V3.6a2.5 2.5 0 0 1 5 0V5h.6c.5 0 .9.4.9.9v4.7c0 .5-.4.9-.9.9H1.9a.9.9 0 0 1-.9-.9V5.9c0-.5.4-.9.9-.9h.6Zm1.2 0h2.6V3.6a1.3 1.3 0 0 0-2.6 0V5Z" /></svg>
+          {project.host}
+        </span>
+      </div>
       <Image
         src={project.desktop}
         alt=""
@@ -44,13 +70,32 @@ const { project } = Astro.props;
         loading="lazy"
       />
     </div>
-    <Image
-      class="phone"
-      src={project.phone}
-      alt=""
-      widths={[240, 390, 560]}
-      sizes="(max-width: 900px) 24vw, 14vw"
-      loading="lazy"
-    />
+    <div class="iphone">
+      <div class="shell">
+        <div class="screen" style={`--top: ${tint.colour}; --on-top: ${tint.dark ? "#000" : "#fff"}`}>
+          <div class="status">
+            <span class="time">9:41</span>
+            <span class="island"></span>
+            <svg class="icons" viewBox="0 0 68 12" aria-hidden="true">
+              <rect x="0" y="8" width="3" height="4" rx="0.8" />
+              <rect x="4.6" y="5.6" width="3" height="6.4" rx="0.8" />
+              <rect x="9.2" y="3" width="3" height="9" rx="0.8" />
+              <rect x="13.8" y="0.4" width="3" height="11.6" rx="0.8" />
+              <path d="M30 2.2c2.5 0 4.8 1 6.5 2.6l1.2-1.3A11 11 0 0 0 30 .4a11 11 0 0 0-7.7 3.1l1.2 1.3A9.2 9.2 0 0 1 30 2.2Zm0 3.6c1.5 0 2.9.6 4 1.6l1.2-1.3a7.5 7.5 0 0 0-10.4 0L26 7.4c1.1-1 2.5-1.6 4-1.6Zm0 3.6c.6 0 1.1.2 1.5.6L30 11.6l-1.5-1.6c.4-.4.9-.6 1.5-.6Z" />
+              <rect x="43" y="1" width="21" height="10" rx="3" fill="none" stroke="currentColor" stroke-opacity="0.4" />
+              <rect x="44.8" y="2.8" width="15" height="6.4" rx="1.6" />
+              <path d="M65.5 4.2v3.6a1.9 1.9 0 0 0 0-3.6Z" fill-opacity="0.45" />
+            </svg>
+          </div>
+          <Image
+            src={project.phone}
+            alt=""
+            widths={[240, 390, 560]}
+            sizes="(max-width: 900px) 24vw, 14vw"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
   </a>
 </article>

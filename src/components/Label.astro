@@ -1,27 +1,24 @@
 ---
-/** "Made of" as a bank card: woven adras stripes on the left, a chip, the numbers on the right. */
+/**
+ * "Made of": the label sewn into the cloth, kept plain. Three figures side by side, each with
+ * what it counts under it, and where it was made at the foot.
+ */
 import { about } from "../data/site";
 
 const { label } = about;
 ---
 
-<div class="card">
-  <div class="stripes" aria-hidden="true"></div>
-  <div class="face">
-    <div class="top">
-      <h3>{label.title}</h3>
-      <span class="chip" aria-hidden="true"></span>
-    </div>
-    <dl>
-      {
-        label.parts.map(([amount, what]) => (
-          <div>
-            <dt>{amount}</dt>
-            <dd>{what}</dd>
-          </div>
-        ))
-      }
-    </dl>
-    <p>{label.origin}</p>
-  </div>
+<div class="made">
+  <p class="made-title">{label.title}</p>
+  <dl>
+    {
+      label.parts.map(([amount, what]) => (
+        <div>
+          <dt>{amount}</dt>
+          <dd>{what}</dd>
+        </div>
+      ))
+    }
+  </dl>
+  <p class="made-origin">{label.origin}</p>
 </div>

@@ -1,12 +1,7 @@
 import { createCloth } from "./cloth";
 
-/** Screens of scroll between which the portrait turns into the craft. */
-const TURN = [0.12, 0.9];
-/** Screens of scroll at which each text of the opening is shown. */
-const BEATS = [
-  [-1, 0.35],
-  [0.7, 2.4],
-];
+/** Screens of scroll up to which the text of the opening is shown. */
+const BEAT = 0.45;
 
 /** Marks the section on screen in the header. */
 export function follow() {
@@ -48,11 +43,7 @@ export function hang() {
   const page = document.querySelector<HTMLElement>("#page");
   if (!canvas || !opening || !page) return;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const cloth = createCloth(
-    canvas,
-    { name: ["Diyorbek", "Rustamjonov"], craft: ["Backend", "DevOps"], last: ["Salom"] },
-    still,
-  );
+  const cloth = createCloth(canvas, still);
   if (!cloth) return;
   root.classList.add("woven");
 
@@ -62,17 +53,17 @@ export function hang() {
     const h = canvas.clientHeight;
     const { top, bottom } = page.getBoundingClientRect();
     const y = window.scrollY / h;
-    for (const [i, beat] of beats.entries()) {
-      const on = y >= BEATS[i][0] && y < BEATS[i][1];
+    for (const beat of beats) {
+      const on = y < BEAT;
       beat.toggleAttribute("data-on", on);
       beat.inert = !on;
     }
     const end = bottom < h && top < 0;
     if (end !== ending) {
       ending = end;
-      if (end) cloth.weave(2);
+      if (end) cloth.weave(1);
+      else cloth.slide(0);
     }
-    if (!end) cloth.slide(Math.min(1, Math.max(0, (y - TURN[0]) / (TURN[1] - TURN[0]))));
     cloth.run(!document.hidden && (top > 0 || bottom < h));
   };
   window.addEventListener("scroll", scroll, { passive: true });
@@ -92,7 +83,7 @@ export function hang() {
   new ResizeObserver(() => {
     window.clearTimeout(timer);
     timer = window.setTimeout(() => {
-      void cloth.dress();
+      cloth.dress();
       scroll();
     }, 120);
   }).observe(canvas);

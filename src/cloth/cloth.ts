@@ -1,20 +1,10 @@
-import cutout from "../assets/portrait-cut.webp?url";
-import { font, lettering, opening } from "./paint";
 import { FRAGMENT, VERTEX } from "./shader";
 
 /** Width of a thread in CSS pixels. */
 const THREAD = 2.6;
 const INTRO = 2600;
-const TEXTURES = ["uName", "uPhoto", "uShape", "uCraft", "uLast"] as const;
 const VALUES = ["uRes", "uMouse", "uTime", "uPress", "uPanel", "uThreads", "uIn"] as const;
-type Slot = (typeof TEXTURES)[number];
 type Value = (typeof VALUES)[number];
-
-export interface Words {
-  name: string[];
-  craft: string[];
-  last: string[];
-}
 
 const clamp = (x: number) => Math.min(1, Math.max(0, x));
 
@@ -37,7 +27,7 @@ function link(gl: WebGLRenderingContext) {
 }
 
 /** Draws the cloth into `canvas`. Returns null when the browser can't. */
-export function createCloth(canvas: HTMLCanvasElement, words: Words, still: boolean) {
+export function createCloth(canvas: HTMLCanvasElement, still: boolean) {
   const gl = canvas.getContext("webgl", { alpha: false, antialias: false, depth: false });
   const program = gl && link(gl);
   if (!gl || !program) return null;
@@ -47,27 +37,11 @@ export function createCloth(canvas: HTMLCanvasElement, words: Words, still: bool
   const corner = gl.getAttribLocation(program, "p");
   gl.enableVertexAttribArray(corner);
   gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, 0, 0);
-  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
 
   const at = Object.fromEntries(VALUES.map((n) => [n, gl.getUniformLocation(program, n)])) as Record<
     Value,
     WebGLUniformLocation | null
   >;
-  for (const [unit, slot] of TEXTURES.entries()) {
-    gl.activeTexture(gl.TEXTURE0 + unit);
-    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.uniform1i(gl.getUniformLocation(program, slot), unit);
-  }
-  const upload = (slot: Slot, source: TexImageSource) => {
-    gl.activeTexture(gl.TEXTURE0 + TEXTURES.indexOf(slot));
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
-  };
-
   const started = performance.now();
   const coarse = matchMedia("(pointer: coarse)").matches;
   let sharp = Math.min(window.devicePixelRatio || 1, coarse ? 1.5 : 2);
@@ -79,7 +53,6 @@ export function createCloth(canvas: HTMLCanvasElement, words: Words, still: bool
   let frame = 0;
   let last = 0;
   let slow = 0;
-  let turn = 0;
   const mouse = { x: 0.5, y: 0.5, toX: 0.5, toY: 0.5, press: 0, until: 0 };
 
   const size = () => {
@@ -115,11 +88,8 @@ export function createCloth(canvas: HTMLCanvasElement, words: Words, still: bool
     gl?.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
-  const face = new Image();
-  face.src = cutout;
-
   return {
-    /** Slides towards a panel: 0 the portrait, 1 the craft, 2 the farewell. */
+    /** Slides the threads back to a panel: 0 the opening, 1 the farewell. */
     slide(to: number) {
       target = to;
     },
@@ -133,20 +103,11 @@ export function createCloth(canvas: HTMLCanvasElement, words: Words, still: bool
       mouse.toY = up;
       mouse.until = performance.now() + 900;
     },
-    /** Dyes every panel for this size of screen. */
-    async dress() {
-      const mine = ++turn;
-      await Promise.all([font(), face.decode().catch(() => console.warn("The portrait didn't load."))]);
-      if (mine !== turn) return;
+    /** Fits the cloth to this size of screen; the first call starts the weaving. */
+    dress() {
       width = canvas.clientWidth;
       height = canvas.clientHeight;
       size();
-      const { photo, name, shape } = opening(face, words.name, width, height, sharp);
-      upload("uPhoto", photo);
-      upload("uName", name);
-      upload("uShape", shape);
-      upload("uCraft", lettering(words.craft, width, height));
-      upload("uLast", lettering(words.last, width, height));
       if (weaving === Infinity) weaving = performance.now();
     },
     /** Nothing is drawn while the page covers the cloth. */

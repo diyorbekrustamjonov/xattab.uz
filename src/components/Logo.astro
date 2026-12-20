@@ -1,0 +1,26 @@
+---
+import { Image } from "astro:assets";
+/**
+ * A team's or a product's mark as a small rounded tile, the way an app icon sits on iOS.
+ * Without a logo the tile holds the first letter of the name.
+ */
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  name: string;
+  logo?: ImageMetadata;
+  /** Side in CSS pixels. */
+  size: number;
+}
+const { name, logo, size } = Astro.props;
+---
+
+{
+  logo ? (
+    <Image class="logo" src={logo} alt="" width={size} height={size} densities={[1, 2, 3]} style={`--size: ${size}px`} />
+  ) : (
+    <span class="logo letter" aria-hidden="true" style={`--size: ${size}px`}>
+      {name[0]}
+    </span>
+  )
+}
