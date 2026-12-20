@@ -1,6 +1,6 @@
 import { createCloth } from "./cloth";
 
-/** Screens of scroll between which the name turns into the portrait. */
+/** Screens of scroll between which the portrait turns into the craft. */
 const TURN = [0.12, 0.9];
 /** Screens of scroll at which each text of the opening is shown. */
 const BEATS = [
@@ -36,7 +36,11 @@ export function hang() {
   const page = document.querySelector<HTMLElement>("#page");
   if (!canvas || !opening || !page) return;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const cloth = createCloth(canvas, { name: ["Diyorbek", "Rustamjonov"], last: ["Salom"] }, still);
+  const cloth = createCloth(
+    canvas,
+    { name: ["Diyorbek", "Rustamjonov"], craft: ["Backend", "DevOps"], last: ["Salom"] },
+    still,
+  );
   if (!cloth) return;
   root.classList.add("woven");
 

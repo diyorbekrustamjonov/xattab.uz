@@ -3,7 +3,7 @@ const FONT = '"Space Grotesk Variable", sans-serif';
 const TRACKING = -0.02;
 const LEADING = 1.04;
 /** Longest side of a distance field. The shader only needs soft distances, not sharp pixels. */
-const FIELD = 640;
+const FIELD = 900;
 
 /** Resolves even when the face can't load: the lettering then uses the fallback. */
 export async function font() {
@@ -94,29 +94,54 @@ function field(width: number, height: number, draw: (c: CanvasRenderingContext2D
   return c.canvas;
 }
 
-/** Lettering centred a little above the middle of the screen. */
+interface Box {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+/** Writes the lines as large as the box allows, centred in it. */
+function write(c: CanvasRenderingContext2D, lines: string[], box: Box) {
+  c.textAlign = "center";
+  c.fillStyle = "#fff";
+  setFont(c, 100);
+  const widest = Math.max(...lines.map((l) => c.measureText(l).width));
+  const size = Math.min((box.width / widest) * 100, box.height / (lines.length * LEADING));
+  setFont(c, size);
+  const top = box.y + (box.height - lines.length * size * LEADING) / 2;
+  lines.forEach((l, i) => {
+    c.fillText(l, box.x + box.width / 2 + (size * TRACKING) / 2, top + size * (0.8 + i * LEADING));
+  });
+}
+
+/** Lettering alone on the cloth, a little above the middle of the screen. */
 export function lettering(lines: string[], width: number, height: number) {
   return field(width, height, (c, w, h) => {
-    const middle = h > w ? 0.36 : 0.43;
-    c.textAlign = "center";
-    c.fillStyle = "#fff";
-    setFont(c, 100);
-    const widest = Math.max(...lines.map((l) => c.measureText(l).width));
-    const size = Math.min(((w * (h > w ? 0.9 : 0.84)) / widest) * 100, (h * 0.6) / (lines.length * LEADING), h * 0.42);
-    setFont(c, size);
-    const top = h * middle - (lines.length * size * LEADING) / 2;
-    lines.forEach((l, i) => {
-      c.fillText(l, w / 2 + (size * TRACKING) / 2, top + size * (0.8 + i * LEADING));
+    const tall = h > w;
+    const share = tall ? 0.88 : 0.84;
+    const tallest = h * Math.min(0.5, 0.4 * lines.length);
+    write(c, lines, {
+      x: (w * (1 - share)) / 2,
+      y: h * 0.36 - tallest / 2,
+      width: w * share,
+      height: tallest,
     });
   });
 }
 
-/** Where the cut-out stands: right of the middle on a wide screen, filling a tall one. */
+/** Beside the portrait on a wide screen, across the chest on a tall one. */
+function beside(w: number, h: number): Box {
+  if (h > w) return { x: w * 0.06, y: h * 0.47, width: w * 0.88, height: h * 0.19 };
+  return { x: w * 0.045, y: h * 0.2, width: w * 0.5, height: h * 0.44 };
+}
+
+/** Where the cut-out stands: on the right of a wide screen, at the top of a tall one. */
 function stand(c: CanvasRenderingContext2D, cut: HTMLImageElement, w: number, h: number) {
   const tall = h > w;
-  const side = tall ? Math.min(w * 1.22, h * 0.66) : h * 0.88;
-  const x = w * (tall ? 0.5 : 0.66) - side / 2;
-  const y = tall ? h * 0.15 : h * 0.1;
+  const side = tall ? Math.min(w * 1.06, h * 0.5) : Math.min(h * 0.9, w * 0.56);
+  const x = w * (tall ? 0.5 : 0.765) - side / 2;
+  const y = tall ? h * 0.085 : h - side;
   c.imageSmoothingQuality = "high";
   c.drawImage(cut, x, y, side, side);
   // The photo ends at the chest; its last row runs on to the edge of the screen.
@@ -124,9 +149,18 @@ function stand(c: CanvasRenderingContext2D, cut: HTMLImageElement, w: number, h:
   if (end < h) c.drawImage(cut, 0, cut.naturalHeight - 2, cut.naturalWidth, 1, x, end, side, h - end);
 }
 
-export function portrait(cut: HTMLImageElement, width: number, height: number, sharp: number) {
+/** The opening: the photo, the name, and the one shape the two of them make for the rings to follow. */
+export function opening(cut: HTMLImageElement, name: string[], width: number, height: number, sharp: number) {
   const k = Math.min(sharp, 1800 / Math.max(width, height));
   const c = context(Math.round(width * k), Math.round(height * k));
-  stand(c, cut, c.canvas.width, c.canvas.height);
-  return { photo: c.canvas, shape: field(width, height, (f, w, h) => stand(f, cut, w, h)) };
+  const ready = cut.naturalWidth > 0;
+  if (ready) stand(c, cut, c.canvas.width, c.canvas.height);
+  return {
+    photo: c.canvas,
+    name: field(width, height, (f, w, h) => write(f, name, beside(w, h))),
+    shape: field(width, height, (f, w, h) => {
+      if (ready) stand(f, cut, w, h);
+      write(f, name, beside(w, h));
+    }),
+  };
 }

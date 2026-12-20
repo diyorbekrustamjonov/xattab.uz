@@ -30,7 +30,7 @@ const person = {
     <meta name="description" content={profile.description} />
     <link rel="canonical" href={Astro.site} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#030202" />
+    <meta name="theme-color" content="#020409" />
     <meta property="og:type" content="profile" />
     <meta property="og:url" content={Astro.site} />
     <meta property="og:title" content={profile.title} />
@@ -56,12 +56,12 @@ const person = {
     <main>
       <section id="top" class="opening">
         <div class="beat first" data-on>
+          <Image src={portrait} alt={`Portrait of ${profile.name}`} width={640} height={640} />
           <h1>{profile.name}</h1>
           <p>{profile.line}</p>
           <a class="button" href="#work">See the work</a>
         </div>
         <div class="beat second" data-on>
-          <Image src={portrait} alt={`Portrait of ${profile.name}`} width={640} height={640} />
           <div>
             <p>{profile.now}</p>
             <h2>{profile.also}</h2>
