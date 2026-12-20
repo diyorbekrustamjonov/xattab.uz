@@ -1,4 +1,13 @@
 import type { ImageMetadata } from "astro";
+import allsimLogo from "../assets/logos/allsim.webp";
+import buzziLogo from "../assets/logos/buzzi.webp";
+import globalSolutionsLogo from "../assets/logos/global-solutions.webp";
+import ifragmentLogo from "../assets/logos/ifragment.webp";
+import myuzbekistanLogo from "../assets/logos/myuzbekistan.webp";
+import paymeLogo from "../assets/logos/payme.webp";
+import splitpayLogo from "../assets/logos/splitpay.webp";
+import starpayLogo from "../assets/logos/starpay.webp";
+import telecorpLogo from "../assets/logos/telecorp.webp";
 import allsimDesktop from "../assets/work/allsim-desktop.webp";
 import allsimPhone from "../assets/work/allsim-phone.webp";
 import ecmaDesktop from "../assets/work/ecma-desktop.webp";
@@ -29,6 +38,7 @@ export interface Job {
   text: string;
   /** Names of projects from `projects` built there. */
   work?: string[];
+  logo?: ImageMetadata;
 }
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -74,6 +84,7 @@ export interface Project {
   host: string;
   desktop: ImageMetadata;
   phone: ImageMetadata;
+  logo?: ImageMetadata;
 }
 
 export interface Entry {
@@ -85,7 +96,8 @@ export interface Entry {
 
 export const profile = {
   name: "Diyorbek Rustamjonov",
-  now: "Software engineer at Payme since 2022",
+  now: "At Payme since 2022",
+  short: "Backend and DevOps engineer in Tashkent",
   career: "Since 2019, five teams. Payme since 2022, with Buzzi and Global Solutions alongside it.",
   title: "Diyorbek Rustamjonov - Backend and DevOps engineer",
   description:
@@ -97,12 +109,14 @@ export const jobs: Job[] = [
   {
     from: "2022-09",
     company: "Payme",
+    logo: paymeLogo,
     role: "Software Engineer",
     text: "Backend of the Payme payment system: new features, integrations with other systems, and the services behind its ticket platform. Set up CI/CD for five projects and made the test suite 30% faster.",
   },
   {
     from: "2026-03",
     company: "Buzzi",
+    logo: buzziLogo,
     role: "Backend and DevOps Engineer",
     text: "StarPay, AllSim, iFragment and SplitPay: the APIs, Telegram bots, Mini Apps and admin panels, and the servers and deploys behind them.",
     work: ["StarPay", "AllSim", "iFragment", "SplitPay"],
@@ -110,6 +124,7 @@ export const jobs: Job[] = [
   {
     from: "2025-05",
     company: "Global Solutions",
+    logo: globalSolutionsLogo,
     role: "Backend and DevOps Engineer",
     text: "My Uzbekistan, where people buy museum tickets, and merchant onboarding for Global Pay. Before that, the backend of Panorama Airways.",
     work: ["My Uzbekistan"],
@@ -133,6 +148,7 @@ export const jobs: Job[] = [
 export const projects: Project[] = [
   {
     name: "StarPay",
+    logo: starpayLogo,
     kind: "Telegram Mini App, bot and API",
     text: "Telegram Stars, Premium and gifts for Uzbek so'm. A buyer picks a product and a recipient, pays with Click, Payme or a saved card, and StarPay delivers it. A second brand, YulduzPay, grew out of the same code.",
     facts: [
@@ -150,6 +166,7 @@ export const projects: Project[] = [
   },
   {
     name: "My Uzbekistan",
+    logo: myuzbekistanLogo,
     kind: "Museums and tickets",
     text: "Museums and monuments of Uzbekistan in one place: tickets online, opening hours, prices and the stories behind them. I have worked on it since the first backend and on the rebuilt version that replaced it.",
     facts: [
@@ -164,6 +181,7 @@ export const projects: Project[] = [
   },
   {
     name: "AllSim",
+    logo: allsimLogo,
     kind: "Travel eSIM and Telegram numbers",
     text: "Mobile data for 180+ countries and virtual numbers for Telegram, paid in so'm with Payme, Click or Uzum. The QR code arrives right after the payment, in the bot, the Mini App or on the site.",
     facts: [
@@ -178,6 +196,7 @@ export const projects: Project[] = [
   },
   {
     name: "TeleCorp",
+    logo: telecorpLogo,
     kind: "AI assistant for work chats",
     text: "Watches a company's Telegram groups and notices partner questions nobody has answered. First it reminds the person responsible, then it tells their manager.",
     facts: [
@@ -192,6 +211,7 @@ export const projects: Project[] = [
   },
   {
     name: "SplitPay",
+    logo: splitpayLogo,
     kind: "Split payments API",
     text: "One charge on the customer's card, split between self-employed people and sole traders. SplitPay keeps the fee and issues the fiscal receipt. One API for platforms and marketplaces, with docs and an SDK.",
     facts: [
@@ -206,6 +226,7 @@ export const projects: Project[] = [
   },
   {
     name: "iFragment",
+    logo: ifragmentLogo,
     kind: "Telegram Stars and Premium, web shop and Partner API",
     text: "Stars and Premium for any Telegram account, paid in so'm or crypto and delivered automatically. Other shops sell through the same Partner API.",
     facts: [

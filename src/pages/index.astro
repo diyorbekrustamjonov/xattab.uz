@@ -6,14 +6,18 @@ import { Image } from "astro:assets";
 import portrait from "../assets/portrait.jpg";
 import Case from "../components/Case.astro";
 import Label from "../components/Label.astro";
+import Logo from "../components/Logo.astro";
 import { about, anchor, community, contacts, earlier, jobs, period, profile, projects, span } from "../data/site";
 
 const [telegram, ...others] = contacts;
 const current = jobs.filter((job) => !job.to);
 const before = jobs.filter((job) => job.to);
-for (const name of jobs.flatMap((job) => job.work ?? [])) {
-  if (!projects.some((p) => p.name === name)) throw new Error(`No project named ${name}`);
-}
+const project = (name: string) => {
+  const found = projects.find((p) => p.name === name);
+  if (!found) throw new Error(`No project named ${name}`);
+  return found;
+};
+for (const name of jobs.flatMap((job) => job.work ?? [])) project(name);
 
 const person = {
   "@context": "https://schema.org",
@@ -66,7 +70,7 @@ const person = {
           <div class="dock">
             <div>
               <p class="eyebrow">{profile.now}</p>
-              <p>{profile.line}</p>
+              <p>{profile.short}</p>
             </div>
             <div class="dock-actions">
               <a class="button" href="#work">See the work</a>
@@ -90,13 +94,19 @@ const person = {
                     <span class="live">Now</span>
                     {period(job)}
                   </p>
-                  <h3>{job.company}</h3>
+                  <div class="firm">
+                    <Logo name={job.company} logo={job.logo} size={44} />
+                    <h3>{job.company}</h3>
+                  </div>
                   <p class="role">{job.role}</p>
                   <p class="say">{job.text}</p>
                   {job.work && (
                     <p class="built">
                       {job.work.map((name) => (
-                        <a href={`#${anchor(name)}`}>{name}</a>
+                        <a href={`#${anchor(name)}`}>
+                          <Logo name={name} logo={project(name).logo} size={20} />
+                          {name}
+                        </a>
                       ))}
                     </p>
                   )}
@@ -111,7 +121,10 @@ const person = {
                   <p class="when">
                     {period(job)}, {span(job)}
                   </p>
-                  <h3>{job.company}</h3>
+                  <div class="firm">
+                    <Logo name={job.company} logo={job.logo} size={44} />
+                    <h3>{job.company}</h3>
+                  </div>
                   <p class="role">{job.role}</p>
                   <p class="say">{job.text}</p>
                 </li>

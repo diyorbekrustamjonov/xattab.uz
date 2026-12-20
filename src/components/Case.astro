@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import { anchor, type Project } from "../data/site";
 import { topTint } from "../data/tint";
+import Logo from "./Logo.astro";
 
 interface Props {
   project: Project;
@@ -12,8 +13,13 @@ const tint = await topTint(project.phone);
 
 <article class="case" id={anchor(project.name)}>
   <div class="case-text">
-    <p class="kind">{project.kind}</p>
-    <h3>{project.name}</h3>
+    <div class="firm">
+      <Logo name={project.name} logo={project.logo} size={48} />
+      <div>
+        <p class="kind">{project.kind}</p>
+        <h3>{project.name}</h3>
+      </div>
+    </div>
     <p>{project.text}</p>
     <dl>
       {
