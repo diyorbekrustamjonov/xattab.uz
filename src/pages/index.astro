@@ -63,8 +63,16 @@ const person = {
         <div class="beat first" data-on>
           <Image src={portrait} alt={`Portrait of ${profile.name}`} width={640} height={640} />
           <h1>{profile.name}</h1>
-          <p>{profile.line}</p>
-          <a class="button" href="#work">See the work</a>
+          <div class="dock">
+            <div>
+              <p class="eyebrow">{profile.now}</p>
+              <p>{profile.line}</p>
+            </div>
+            <div class="dock-actions">
+              <a class="button" href="#work">See the work</a>
+              <a class="button glass" href={telegram.url} target="_blank" rel="noopener">Telegram</a>
+            </div>
+          </div>
         </div>
       </section>
 

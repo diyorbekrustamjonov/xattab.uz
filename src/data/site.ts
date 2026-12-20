@@ -85,6 +85,7 @@ export interface Entry {
 
 export const profile = {
   name: "Diyorbek Rustamjonov",
+  now: "Software engineer at Payme since 2022",
   career: "Since 2019, five teams. Payme since 2022, with Buzzi and Global Solutions alongside it.",
   title: "Diyorbek Rustamjonov - Backend and DevOps engineer",
   description:

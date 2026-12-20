@@ -132,16 +132,16 @@ export function lettering(lines: string[], width: number, height: number) {
 
 /** Beside the portrait on a wide screen, across the chest on a tall one. */
 function beside(w: number, h: number): Box {
-  if (h > w) return { x: w * 0.06, y: h * 0.47, width: w * 0.88, height: h * 0.19 };
+  if (h > w) return { x: w * 0.06, y: h * 0.4, width: w * 0.88, height: h * 0.17 };
   return { x: w * 0.045, y: h * 0.2, width: w * 0.5, height: h * 0.44 };
 }
 
 /** Where the cut-out stands: on the right of a wide screen, at the top of a tall one. */
 function stand(c: CanvasRenderingContext2D, cut: HTMLImageElement, w: number, h: number) {
   const tall = h > w;
-  const side = tall ? Math.min(w * 1.06, h * 0.5) : Math.min(h * 0.9, w * 0.56);
+  const side = tall ? Math.min(w * 0.98, h * 0.44) : Math.min(h * 0.9, w * 0.56);
   const x = w * (tall ? 0.5 : 0.765) - side / 2;
-  const y = tall ? h * 0.085 : h - side;
+  const y = tall ? h * 0.07 : h - side;
   c.imageSmoothingQuality = "high";
   c.drawImage(cut, x, y, side, side);
   // The photo ends at the chest; its last row runs on to the edge of the screen.
