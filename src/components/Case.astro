@@ -1,0 +1,56 @@
+---
+import { Image } from "astro:assets";
+import type { Project } from "../data/site";
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+---
+
+<article class="case">
+  <div class="case-text">
+    <p class="kind">{project.kind}</p>
+    <h3>{project.name}</h3>
+    <p>{project.text}</p>
+    <dl>
+      {
+        project.facts.map(([term, value]) => (
+          <>
+            <dt>{term}</dt>
+            <dd>{value}</dd>
+          </>
+        ))
+      }
+    </dl>
+    <p class="links">
+      {
+        project.links.map((link) => (
+          <a href={link.url} target="_blank" rel="noopener">
+            {link.label}
+          </a>
+        ))
+      }
+    </p>
+  </div>
+  <a class="media" href={project.links[0].url} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+    <div class="browser">
+      <div class="bar">{project.host}</div>
+      <Image
+        src={project.desktop}
+        alt=""
+        widths={[640, 960, 1440]}
+        sizes="(max-width: 900px) 92vw, 58vw"
+        loading="lazy"
+      />
+    </div>
+    <Image
+      class="phone"
+      src={project.phone}
+      alt=""
+      widths={[240, 390, 560]}
+      sizes="(max-width: 900px) 24vw, 14vw"
+      loading="lazy"
+    />
+  </a>
+</article>
