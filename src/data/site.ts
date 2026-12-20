@@ -2,7 +2,6 @@ import type { ImageMetadata } from "astro";
 import allsimLogo from "../assets/logos/allsim.webp";
 import buzziLogo from "../assets/logos/buzzi.webp";
 import ecmaLogo from "../assets/logos/ecma.webp";
-import globalPayLogo from "../assets/logos/global-pay.webp";
 import globalSolutionsLogo from "../assets/logos/global-solutions.webp";
 import ifragmentLogo from "../assets/logos/ifragment.webp";
 import myuzbekistanLogo from "../assets/logos/myuzbekistan.webp";
@@ -38,7 +37,7 @@ export interface Job {
   company: string;
   role: string;
   text: string;
-  /** Names from `projects` (a case on this page) or from `elsewhere` (a site of its own), built there. */
+  /** Names of projects from `projects` built there. */
   work?: string[];
   logo?: ImageMetadata;
 }
@@ -91,12 +90,6 @@ export interface Project {
   numbers?: { figure: string; what: string }[];
 }
 
-export interface Entry {
-  name: string;
-  url: string;
-  logo?: ImageMetadata;
-}
-
 export const profile = {
   name: "Diyorbek Rustamjonov",
   now: "At Payme since 2022",
@@ -129,8 +122,8 @@ export const jobs: Job[] = [
     company: "Global Solutions",
     logo: globalSolutionsLogo,
     role: "Backend and DevOps Engineer",
-    text: "My Uzbekistan, where people buy museum tickets, and merchant onboarding for Global Pay. Before that, the backend of Panorama Airways.",
-    work: ["My Uzbekistan", "Global Pay"],
+    text: "My Uzbekistan, where people buy museum tickets online. Before that, the backend of Panorama Airways.",
+    work: ["My Uzbekistan"],
   },
   {
     from: "2019-04",
@@ -242,9 +235,6 @@ export const projects: Project[] = [
     phone: ifragmentPhone,
   },
 ];
-
-/** Products with a site of their own, linked from the job they were built in. */
-export const elsewhere: Entry[] = [{ name: "Global Pay", url: "https://globalpay.uz/en", logo: globalPayLogo }];
 
 export const community: Project = {
   name: "Ecma Uzbekistan",
