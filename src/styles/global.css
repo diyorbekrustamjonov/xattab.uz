@@ -1,11 +1,18 @@
 :root {
-  --black: #030202;
-  --ivory: #fae8c9;
-  --saffron: #f58f14;
-  --red: #b50716;
-  --dim: #b5aca4;
-  --line: rgb(250 232 201 / 0.16);
-  --display: "Space Grotesk Variable", "Inter Variable", sans-serif;
+  --black: #020409;
+  --ivory: #e6f0ff;
+  --sky: #4da6ff;
+  --dim: #a3afc0;
+  --line: rgb(160 200 255 / 0.16);
+  /* The white page, after TBC Salom: navy ink, grey second lines, pale tiles. */
+  --paper: #fff;
+  --ink: #130c2e;
+  --grey: #6e6c7d;
+  --rule: #e4e3ea;
+  --tile: #f3f3f6;
+  --blue: #1f74d6;
+  --display: "Inter Variable", -apple-system, "Segoe UI", sans-serif;
+  --text: "Inter Variable", -apple-system, "Segoe UI", sans-serif;
   --body: "Inter Variable", -apple-system, "Segoe UI", sans-serif;
   --pad: clamp(20px, 3.4vw, 48px);
   --gap: clamp(72px, 10vw, 152px);
@@ -33,12 +40,12 @@ body {
 }
 
 ::selection {
-  background: var(--saffron);
-  color: #0d0829;
+  background: var(--sky);
+  color: #020409;
 }
 
 :focus-visible {
-  outline: 2px solid var(--saffron);
+  outline: 2px solid var(--sky);
   outline-offset: 4px;
   border-radius: 4px;
 }
@@ -62,8 +69,8 @@ h1,
 h2,
 h3 {
   font-family: var(--display);
-  font-weight: 700;
-  letter-spacing: -0.045em;
+  font-weight: 650;
+  letter-spacing: -0.04em;
   line-height: 0.98;
   text-wrap: balance;
 }
@@ -89,11 +96,35 @@ h2 {
   align-items: center;
   height: 72px;
   padding-inline: var(--pad);
-  background: linear-gradient(rgb(3 2 2 / 0.92), rgb(3 2 2 / 0.6) 55%, transparent);
+  background: linear-gradient(rgb(2 4 9 / 0.92), rgb(2 4 9 / 0.6) 55%, transparent);
 }
 
 .nav a {
   text-decoration: none;
+}
+
+.nav {
+  transition:
+    background 240ms var(--ease),
+    color 240ms var(--ease),
+    box-shadow 240ms var(--ease);
+}
+
+.nav[data-light] {
+  background: rgb(255 255 255 / 0.88);
+  box-shadow: 0 1px 0 var(--rule);
+  color: var(--ink);
+  backdrop-filter: blur(14px) saturate(1.6);
+  -webkit-backdrop-filter: blur(14px) saturate(1.6);
+}
+
+.nav[data-light] nav a:hover {
+  text-decoration-color: rgb(19 12 46 / 0.3);
+}
+
+.nav[data-light] nav a[aria-current] {
+  color: var(--ink);
+  text-decoration-color: var(--ink);
 }
 
 .mark {
@@ -118,9 +149,13 @@ h2 {
   transition: text-decoration-color 200ms var(--ease);
 }
 
-.nav nav a:hover,
+.nav nav a:hover {
+  text-decoration-color: rgb(230 240 255 / 0.4);
+}
+
 .nav nav a[aria-current] {
-  text-decoration-color: var(--saffron);
+  color: #fff;
+  text-decoration-color: var(--sky);
 }
 
 .skip {
@@ -151,6 +186,7 @@ h2 {
 }
 
 .opening h1 {
+  margin-top: 28px;
   font-size: clamp(52px, 12vw, 200px);
 }
 
@@ -182,11 +218,14 @@ h2 {
 
 .button {
   display: inline-block;
-  padding: 17px 30px;
-  border-radius: 10px;
+  padding: 17px 26px;
+  border-radius: 12px;
   background: #fff;
-  color: #000;
-  font-weight: 600;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   text-decoration: none;
   transition:
     background 200ms var(--ease),
@@ -220,7 +259,7 @@ h2 {
   z-index: 1;
   margin: 0;
   padding: 160px var(--pad) max(44px, env(safe-area-inset-bottom));
-  background: linear-gradient(transparent, rgb(3 2 2 / 0.72) 60%);
+  background: linear-gradient(transparent, rgb(2 4 9 / 0.72) 60%);
   opacity: 0;
   visibility: hidden;
   translate: 0 18px;
@@ -250,7 +289,7 @@ h2 {
 
 /* The cloth already shows the name and the portrait. */
 .woven .first h1,
-.woven .second img {
+.woven .first img {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -258,12 +297,23 @@ h2 {
   clip-path: inset(50%);
 }
 
-/* Content */
+/* Content: a white page that slides over the cloth, after TBC Salom. */
 
 .page {
   position: relative;
   z-index: 2;
-  background: var(--black);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--text);
+}
+
+.page ::selection {
+  background: var(--ink);
+  color: #fff;
+}
+
+.page :focus-visible {
+  outline-color: var(--blue);
 }
 
 /* The page ends in loose threads where it meets the cloth. */
@@ -284,117 +334,191 @@ h2 {
 
 .page section {
   padding-top: var(--gap);
-  scroll-margin-top: -24px;
+  scroll-margin-top: 24px;
 }
 
 .page section:last-child {
   padding-bottom: var(--gap);
 }
 
-.page h2 {
-  margin-bottom: clamp(32px, 4vw, 64px);
+.page h2,
+.page h3 {
+  font-family: var(--text);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+
+/* A title in two tones: the name of the section dark, what it holds grey. */
+.head {
+  max-width: 44em;
+  margin-bottom: clamp(36px, 4.4vw, 64px);
+}
+
+.head h2 {
+  font-size: clamp(40px, 5.4vw, 80px);
+  line-height: 1;
+}
+
+.head p {
+  margin-top: 14px;
+  color: var(--grey);
+  font-size: clamp(20px, 2vw, 30px);
+  font-weight: 450;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
 }
 
 .when {
-  color: var(--dim);
-  font-size: 15px;
+  color: var(--grey);
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
 
-.jobs li {
+.say {
+  color: var(--grey);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Columns under a rule, as the benefits are set out on the Salom page. */
+.cols {
   display: grid;
-  grid-template-columns: 3fr 4fr 6fr;
-  gap: 12px 32px;
-  align-items: baseline;
-  padding-block: 30px;
-  border-top: 1px solid var(--line);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+  gap: 44px 28px;
+}
+
+.cols > li {
+  display: flex;
+  flex-direction: column;
+  padding-top: 20px;
+  border-top: 1px solid #cfcdd8;
+}
+
+.jobs {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.jobs > li {
+  border-top: 2px solid var(--ink);
+}
+
+.jobs.before {
+  margin-top: 56px;
+}
+
+.jobs.before > li {
+  border-top: 1px solid #cfcdd8;
+}
+
+.jobs .when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #e6f3fd;
+  color: #0e63b8;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.live::before {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+  animation: beat 2.4s var(--ease) infinite;
+}
+
+@keyframes beat {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(14 99 184 / 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgb(14 99 184 / 0);
+  }
 }
 
 .jobs h3 {
-  font-size: clamp(26px, 2.4vw, 36px);
+  margin-top: 18px;
+  font-size: clamp(26px, 2.3vw, 34px);
+  line-height: 1.05;
 }
 
-.jobs small {
-  display: block;
-  margin-top: 8px;
-  color: var(--dim);
-  font: 400 15px / 1.4 var(--body);
-  letter-spacing: 0;
-}
-
-.case {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
-  gap: clamp(28px, 4.5vw, 80px);
-  align-items: center;
-  padding-block: clamp(40px, 5vw, 76px);
-  border-top: 1px solid var(--line);
-}
-
-.kind {
-  color: var(--saffron);
+.role {
+  margin-block: 6px 14px;
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 550;
 }
 
-.case h3 {
-  margin-block: 12px 20px;
-  font-size: clamp(38px, 4.4vw, 72px);
-}
-
-.case-text > p:not(.kind, .links) {
-  max-width: 32em;
-  color: #e4dcd4;
-}
-
-.case dl {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 6px 20px;
-  margin-top: 24px;
-  font-size: 15px;
-}
-
-.case dt {
-  color: var(--dim);
-}
-
-.links {
+.built {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 28px;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 20px;
 }
 
-.links a {
-  padding: 10px 18px;
+.built a {
+  padding: 7px 12px;
   border-radius: 10px;
-  background: rgb(250 232 201 / 0.1);
-  font-size: 15px;
-  font-weight: 500;
+  background: var(--tile);
+  font-size: 14px;
+  font-weight: 550;
   text-decoration: none;
   transition:
     background 200ms var(--ease),
     color 200ms var(--ease);
 }
 
-.links a:hover {
-  background: var(--ivory);
-  color: #000;
+.built a:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* Work: a pale tile with the screens in it, the words under it. */
+.cases {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(56px, 6vw, 88px) clamp(20px, 2.4vw, 36px);
+}
+
+.case {
+  display: flex;
+  flex-direction: column;
+  scroll-margin-top: 96px;
 }
 
 .media {
-  display: block;
   position: relative;
+  order: -1;
+  display: block;
+  aspect-ratio: 4 / 3;
+  padding: 9% 9% 0;
+  border-radius: 28px;
+  background: var(--tile);
+  overflow: hidden;
   color: inherit;
   text-decoration: none;
-  padding: 0 7% 7% 0;
 }
 
 .browser {
   overflow: hidden;
   border-radius: 12px;
-  background: #1b1715;
+  background: #fff;
+  box-shadow: 0 24px 60px rgb(19 12 46 / 0.14);
+  transition: translate 500ms var(--ease);
 }
 
 .browser img {
@@ -403,124 +527,290 @@ h2 {
 
 .bar {
   padding: 9px 16px;
-  color: var(--dim);
-  font-size: 13px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--grey);
+  font-size: 12px;
   line-height: 1.4;
 }
 
 .phone {
   position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 23%;
-  border: 5px solid #1b1715;
-  border-radius: 20px;
-  box-shadow: 0 20px 50px rgb(0 0 0 / 0.5);
+  right: 6%;
+  bottom: -5%;
+  width: 24%;
+  border: 5px solid var(--ink);
+  border-radius: 22px;
+  box-shadow: 0 24px 50px rgb(19 12 46 / 0.3);
+  transition: translate 500ms var(--ease);
 }
 
-.index li {
+.case:hover .browser {
+  translate: 0 -6px;
+}
+
+.case:hover .phone {
+  translate: 0 -12px;
+}
+
+.case-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding-top: 26px;
+}
+
+.kind {
+  color: var(--grey);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.case h3 {
+  margin-block: 6px 12px;
+  font-size: clamp(30px, 2.8vw, 42px);
+  line-height: 1;
+}
+
+.case-text > p:not(.kind, .links) {
+  max-width: 34em;
+  color: var(--grey);
+}
+
+.case dl {
   display: grid;
-  grid-template-columns: 4fr 6fr 3fr;
-  gap: 8px 32px;
-  align-items: baseline;
-  padding-block: 22px;
-  border-top: 1px solid var(--line);
+  grid-template-columns: auto 1fr;
+  gap: 10px 22px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+  font-size: 14px;
 }
 
+.case dt {
+  color: var(--grey);
+}
+
+.case dd {
+  font-weight: 500;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.links a {
+  padding: 12px 18px;
+  border: 1px solid var(--ink);
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    background 200ms var(--ease),
+    color 200ms var(--ease);
+}
+
+.links a:first-child {
+  background: var(--ink);
+  color: #fff;
+}
+
+.links a:hover {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+
+.cases.one {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.cases.one .case {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: center;
+}
+
+.cases.one .case-text {
+  padding: 0;
+}
+
+/* Also built */
 .index h3 {
-  font-size: clamp(22px, 1.9vw, 28px);
-  line-height: 1.1;
+  font-size: 22px;
+  line-height: 1.15;
 }
 
 .index h3 a {
-  text-decoration-color: rgb(250 232 201 / 0.4);
+  text-decoration-color: rgb(19 12 46 / 0.25);
   text-decoration-thickness: 1px;
   text-underline-offset: 5px;
 }
 
 .index h3 a:hover {
-  color: var(--saffron);
+  color: var(--blue);
+}
+
+.index .say {
+  margin-block: 8px 12px;
+  font-size: 15px;
 }
 
 .index .when {
-  text-align: right;
+  margin-top: auto;
+  font-size: 13px;
 }
 
+/* About */
 .about {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: 64px;
+  gap: clamp(40px, 6vw, 96px);
   align-items: center;
 }
 
+.about .head {
+  margin-bottom: 28px;
+}
+
 .about > div > p {
-  max-width: 27em;
-  font-size: clamp(19px, 1.7vw, 25px);
+  max-width: 30em;
+  font-size: clamp(19px, 1.6vw, 23px);
+  font-weight: 450;
+  letter-spacing: -0.01em;
   line-height: 1.45;
 }
 
 .about > div > p + p {
   margin-top: 1em;
+  color: var(--grey);
 }
 
-/* A sewn-in label: satin ribbon folded over the seam, held by a line of stitches. */
-.label {
-  position: relative;
-  justify-self: center;
-  width: min(360px, 84vw);
-  padding: 40px 28px 28px;
-  rotate: -2deg;
-  color: #17102f;
-  background:
-    repeating-linear-gradient(0deg, rgb(120 88 40 / 0.07) 0 1px, transparent 1px 3px),
-    linear-gradient(100deg, #efe3c8 0%, #fffaf0 22%, #f3e8d0 45%, #fffdf6 68%, #e6d8b9 100%);
-}
-
-.label::after {
-  content: "";
-  position: absolute;
-  inset: 11px 14px auto;
-  height: 3px;
-  background: repeating-linear-gradient(90deg, #c4102a 0 13px, transparent 13px 21px);
-}
-
-.label h3 {
-  margin-bottom: 14px;
-  font-size: 30px;
-}
-
-.label dl > div {
+.stack {
   display: flex;
-  align-items: baseline;
-  gap: 12px;
-  padding-block: 10px;
-  border-top: 1px solid rgb(23 16 47 / 0.25);
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px;
 }
 
-.label dt {
-  flex: 0 0 84px;
-  font: 700 26px / 1.1 var(--display);
-  letter-spacing: -0.04em;
+.stack li {
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: var(--tile);
+  font-size: 14px;
+  font-weight: 550;
 }
 
-.label dd {
-  font-size: 16px;
-  font-weight: 500;
+/* "Made of" as a TBC Salom card: adras stripes woven down the left side. */
+.card {
+  display: grid;
+  grid-template-columns: 33% minmax(0, 1fr);
+  justify-self: center;
+  width: min(100%, 460px);
+  aspect-ratio: 1.586;
+  border-radius: 22px;
+  background: #efede8;
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.8) inset,
+    0 34px 70px rgb(19 12 46 / 0.2);
+  overflow: hidden;
+  rotate: -4deg;
+  transition: rotate 600ms var(--ease);
+}
+
+.card:hover {
+  rotate: 0deg;
+}
+
+.stripes {
+  background: linear-gradient(
+    90deg,
+    #3fae6a 0 13%,
+    #86d197 13% 17%,
+    #0d4c4b 17% 31%,
+    #23306e 31% 34%,
+    #3f67d0 34% 37%,
+    #138686 37% 53%,
+    #e5487e 53% 57%,
+    #23c0cb 57% 80%,
+    #1d1b24 80% 83%,
+    #a3cf48 83% 90%,
+    #efede8 90%
+  );
+}
+
+.face {
+  display: flex;
+  flex-direction: column;
+  padding: 7% 7% 6% 5%;
+  color: var(--ink);
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+}
+
+.card h3 {
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+
+.chip {
+  width: 42px;
+  height: 32px;
+  border-radius: 7px;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 32%,
+      rgb(0 0 0 / 0.16) 32% 34%,
+      transparent 34% 66%,
+      rgb(0 0 0 / 0.16) 66% 68%,
+      transparent 68%
+    ),
+    linear-gradient(0deg, transparent 46%, rgb(0 0 0 / 0.16) 46% 54%, transparent 54%),
+    linear-gradient(135deg, #e8d7a6, #b9a06a 55%, #e2cf98);
+}
+
+.card dl {
+  display: grid;
+  gap: 10px;
+  margin-block: auto;
+}
+
+.card dl > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card dt {
+  flex: 0 0 4.2em;
+  font: 650 clamp(18px, 2vw, 22px) / 1 var(--text);
+  letter-spacing: -0.03em;
+}
+
+.card dd {
+  color: var(--grey);
+  font-size: 12px;
   line-height: 1.25;
 }
 
-.label ul {
-  padding-top: 12px;
-  border-top: 1px solid rgb(23 16 47 / 0.25);
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-.label > p {
-  margin-top: 18px;
-  color: #a50d22;
-  font-size: 14px;
-  font-weight: 600;
+.card .face > p {
+  align-self: end;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 /* Contact: the page ends and the cloth behind it comes back. */
@@ -535,7 +825,7 @@ h2 {
   display: flex;
   align-items: end;
   min-height: 100lvh;
-  background: linear-gradient(transparent 45%, rgb(3 2 2 / 0.82) 75%);
+  background: linear-gradient(transparent 45%, rgb(2 4 9 / 0.82) 75%);
 }
 
 .contact .wrap {
@@ -572,27 +862,27 @@ h2 {
 }
 
 .contact li a:hover {
-  color: var(--saffron);
+  color: var(--sky);
 }
 
 @media (max-width: 900px) {
-  .case,
+  .jobs {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+  }
+  .cases,
+  .cases.one .case,
   .about {
     grid-template-columns: minmax(0, 1fr);
   }
-  .jobs li,
-  .index li {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .index .when {
-    text-align: left;
-  }
-  .media {
+  .cases.one .media {
     order: -1;
+  }
+  .card {
+    rotate: -2deg;
   }
   .phone {
     border-width: 3px;
-    border-radius: 12px;
+    border-radius: 14px;
   }
 }
 
@@ -608,11 +898,27 @@ h2 {
     padding-bottom: 32px;
   }
   .woven .contact {
-    background: linear-gradient(transparent 38%, rgb(3 2 2 / 0.86) 56%);
+    background: linear-gradient(transparent 38%, rgb(2 4 9 / 0.86) 56%);
   }
   .woven .first .button {
     width: 100%;
     text-align: center;
+  }
+}
+
+/* A short phone: the portrait and the name need the room more than the text does. */
+@media (max-width: 560px) and (max-height: 720px) {
+  .woven .first {
+    gap: 16px;
+  }
+  .woven .first p {
+    font-size: 16px;
+  }
+  .woven .beat {
+    padding-bottom: 20px;
+  }
+  .woven .first .button {
+    padding-block: 14px;
   }
 }
 
@@ -647,6 +953,12 @@ h2 {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .live::before {
+    animation: none;
+  }
+  .card {
+    transition: none;
+  }
   html {
     scroll-behavior: auto;
   }

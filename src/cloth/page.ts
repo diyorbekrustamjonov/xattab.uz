@@ -1,6 +1,6 @@
 import { createCloth } from "./cloth";
 
-/** Screens of scroll between which the name turns into the portrait. */
+/** Screens of scroll between which the portrait turns into the craft. */
 const TURN = [0.12, 0.9];
 /** Screens of scroll at which each text of the opening is shown. */
 const BEATS = [
@@ -26,6 +26,18 @@ export function follow() {
     const section = document.getElementById(id);
     if (section) seen.observe(section);
   }
+  // Over the white page the header turns light; over the cloth it stays dark.
+  const nav = document.querySelector<HTMLElement>(".nav");
+  const page = document.querySelector<HTMLElement>("#page");
+  if (!nav || !page) return;
+  const tone = () => {
+    const { top, bottom } = page.getBoundingClientRect();
+    const middle = nav.offsetHeight / 2;
+    nav.toggleAttribute("data-light", top <= middle && bottom > middle);
+  };
+  addEventListener("scroll", tone, { passive: true });
+  addEventListener("resize", tone);
+  tone();
 }
 
 /** Puts the cloth behind the page. Without WebGL the page stays as plain HTML. */
@@ -36,7 +48,11 @@ export function hang() {
   const page = document.querySelector<HTMLElement>("#page");
   if (!canvas || !opening || !page) return;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const cloth = createCloth(canvas, { name: ["Diyorbek", "Rustamjonov"], last: ["Salom"] }, still);
+  const cloth = createCloth(
+    canvas,
+    { name: ["Diyorbek", "Rustamjonov"], craft: ["Backend", "DevOps"], last: ["Salom"] },
+    still,
+  );
   if (!cloth) return;
   root.classList.add("woven");
 

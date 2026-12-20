@@ -6,9 +6,14 @@ import { Image } from "astro:assets";
 import portrait from "../assets/portrait.jpg";
 import Case from "../components/Case.astro";
 import Label from "../components/Label.astro";
-import { about, community, contacts, earlier, jobs, profile, projects } from "../data/site";
+import { about, anchor, community, contacts, earlier, jobs, period, profile, projects, span } from "../data/site";
 
 const [telegram, ...others] = contacts;
+const current = jobs.filter((job) => !job.to);
+const before = jobs.filter((job) => job.to);
+for (const name of jobs.flatMap((job) => job.work ?? [])) {
+  if (!projects.some((p) => p.name === name)) throw new Error(`No project named ${name}`);
+}
 
 const person = {
   "@context": "https://schema.org",
@@ -30,7 +35,7 @@ const person = {
     <meta name="description" content={profile.description} />
     <link rel="canonical" href={Astro.site} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#030202" />
+    <meta name="theme-color" content="#020409" />
     <meta property="og:type" content="profile" />
     <meta property="og:url" content={Astro.site} />
     <meta property="og:title" content={profile.title} />
@@ -56,12 +61,12 @@ const person = {
     <main>
       <section id="top" class="opening">
         <div class="beat first" data-on>
+          <Image src={portrait} alt={`Portrait of ${profile.name}`} width={640} height={640} />
           <h1>{profile.name}</h1>
           <p>{profile.line}</p>
           <a class="button" href="#work">See the work</a>
         </div>
         <div class="beat second" data-on>
-          <Image src={portrait} alt={`Portrait of ${profile.name}`} width={640} height={640} />
           <div>
             <p>{profile.now}</p>
             <h2>{profile.also}</h2>
@@ -71,17 +76,42 @@ const person = {
 
       <div id="page" class="page">
         <section id="experience" class="wrap">
-          <h2>Experience</h2>
-          <ol class="jobs">
+          <div class="head">
+            <h2>Experience</h2>
+            <p>{profile.career}</p>
+          </div>
+          <ol class="cols jobs">
             {
-              jobs.map((job) => (
+              current.map((job) => (
                 <li>
-                  <p class="when">{job.when}</p>
-                  <h3>
-                    {job.company}
-                    <small>{job.role}</small>
-                  </h3>
-                  <p>{job.text}</p>
+                  <p class="when">
+                    <span class="live">Now</span>
+                    {period(job)}
+                  </p>
+                  <h3>{job.company}</h3>
+                  <p class="role">{job.role}</p>
+                  <p class="say">{job.text}</p>
+                  {job.work && (
+                    <p class="built">
+                      {job.work.map((name) => (
+                        <a href={`#${anchor(name)}`}>{name}</a>
+                      ))}
+                    </p>
+                  )}
+                </li>
+              ))
+            }
+          </ol>
+          <ol class="cols jobs before">
+            {
+              before.map((job) => (
+                <li>
+                  <p class="when">
+                    {period(job)}, {span(job)}
+                  </p>
+                  <h3>{job.company}</h3>
+                  <p class="role">{job.role}</p>
+                  <p class="say">{job.text}</p>
                 </li>
               ))
             }
@@ -89,13 +119,21 @@ const person = {
         </section>
 
         <section id="work" class="wrap">
-          <h2>Live now</h2>
-          {projects.map((project) => <Case project={project} />)}
+          <div class="head">
+            <h2>Live now</h2>
+            <p>Products that run in production today, and my part in each.</p>
+          </div>
+          <div class="cases">
+            {projects.map((project) => <Case project={project} />)}
+          </div>
         </section>
 
         <section id="earlier" class="wrap">
-          <h2>Also built</h2>
-          <ul class="index">
+          <div class="head">
+            <h2>Also built</h2>
+            <p>Smaller products, client work and open source.</p>
+          </div>
+          <ul class="cols index">
             {
               earlier.map((entry) => (
                 <li>
@@ -108,7 +146,7 @@ const person = {
                       entry.name
                     )}
                   </h3>
-                  <p>{entry.text}</p>
+                  <p class="say">{entry.text}</p>
                   <p class="when">{entry.when}</p>
                 </li>
               ))
@@ -117,14 +155,24 @@ const person = {
         </section>
 
         <section id="community" class="wrap">
-          <h2>Community</h2>
-          <Case project={community} />
+          <div class="head">
+            <h2>Community</h2>
+            <p>{community.kind}.</p>
+          </div>
+          <div class="cases one">
+            <Case project={community} />
+          </div>
         </section>
 
         <section id="about" class="wrap about">
           <div>
-            <h2>About</h2>
+            <div class="head">
+              <h2>About</h2>
+            </div>
             {about.text.map((text) => <p>{text}</p>)}
+            <ul class="stack">
+              {about.label.care.flatMap((line) => line.split(", ")).map((tool) => <li>{tool}</li>)}
+            </ul>
           </div>
           <Label />
         </section>

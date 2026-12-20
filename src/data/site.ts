@@ -20,10 +20,48 @@ export interface Link {
 }
 
 export interface Job {
-  when: string;
+  /** Year and month, as "2022-09". */
+  from: string;
+  /** Left out while the job goes on. */
+  to?: string;
   company: string;
   role: string;
   text: string;
+  /** Names of projects from `projects` built there. */
+  work?: string[];
+}
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+function month(at: string) {
+  const [year, m] = at.split("-").map(Number);
+  return { year, m, label: `${MONTHS[m - 1]} ${year}` };
+}
+
+/** "Mar to Aug 2022", "Apr 2019 to Mar 2021", "Since Sep 2022". */
+export function period(job: Job) {
+  const from = month(job.from);
+  if (!job.to) return `Since ${from.label}`;
+  const to = month(job.to);
+  return from.year === to.year ? `${MONTHS[from.m - 1]} to ${to.label}` : `${from.label} to ${to.label}`;
+}
+
+/** How long a finished job lasted, both months counted: "6 mos", "2 yrs". */
+export function span(job: Job) {
+  if (!job.to) return undefined;
+  const from = month(job.from);
+  const to = month(job.to);
+  const total = (to.year - from.year) * 12 + to.m - from.m + 1;
+  const years = Math.floor(total / 12);
+  const months = total % 12;
+  return [years && `${years} ${years === 1 ? "yr" : "yrs"}`, months && `${months} ${months === 1 ? "mo" : "mos"}`]
+    .filter(Boolean)
+    .join(" ");
+}
+
+/** The id of a project's case on the page. */
+export function anchor(name: string) {
+  return name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 }
 
 export interface Project {
@@ -47,6 +85,7 @@ export interface Entry {
 
 export const profile = {
   name: "Diyorbek Rustamjonov",
+  career: "Since 2019, five teams. Payme since 2022, with Buzzi and Global Solutions alongside it.",
   title: "Diyorbek Rustamjonov - Backend and DevOps engineer",
   description:
     "Backend and DevOps engineer in Tashkent. At Payme since 2022. Builds payment systems, Telegram products and the servers they run on: StarPay, AllSim, My Uzbekistan, SplitPay, TeleCorp.",
@@ -57,31 +96,35 @@ export const profile = {
 
 export const jobs: Job[] = [
   {
-    when: "Sep 2022 to now",
+    from: "2022-09",
     company: "Payme",
     role: "Software Engineer",
     text: "Backend of the Payme payment system: new features, integrations with other systems, and the services behind its ticket platform. Set up CI/CD for five projects and made the test suite 30% faster.",
   },
   {
-    when: "Mar 2026 to now",
+    from: "2026-03",
     company: "Buzzi",
     role: "Backend and DevOps Engineer",
     text: "StarPay, AllSim, iFragment and SplitPay: the APIs, Telegram bots, Mini Apps and admin panels, and the servers and deploys behind them.",
+    work: ["StarPay", "AllSim", "iFragment", "SplitPay"],
   },
   {
-    when: "May 2025 to now",
+    from: "2025-05",
     company: "Global Solutions",
     role: "Backend and DevOps Engineer",
     text: "My Uzbekistan, where people buy museum tickets, and merchant onboarding for Global Pay. Before that, the backend of Panorama Airways.",
+    work: ["My Uzbekistan"],
   },
   {
-    when: "Mar to Aug 2022",
+    from: "2022-03",
+    to: "2022-08",
     company: "Thesmart",
     role: "Software Engineer",
     text: "Built and supported projects in TypeScript with NestJS and Express, on PostgreSQL and MongoDB.",
   },
   {
-    when: "Apr 2019 to Mar 2021",
+    from: "2019-04",
+    to: "2021-03",
     company: "Diromm",
     role: "Full Stack Developer",
     text: "First job, in Andijan: Node.js services that fed both a mobile and a web app, and Vue on the front.",
