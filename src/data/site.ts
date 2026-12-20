@@ -1,6 +1,7 @@
 import type { ImageMetadata } from "astro";
 import allsimLogo from "../assets/logos/allsim.webp";
 import buzziLogo from "../assets/logos/buzzi.webp";
+import ecmaLogo from "../assets/logos/ecma.webp";
 import globalPayLogo from "../assets/logos/global-pay.webp";
 import globalSolutionsLogo from "../assets/logos/global-solutions.webp";
 import ifragmentLogo from "../assets/logos/ifragment.webp";
@@ -150,7 +151,6 @@ export const projects: Project[] = [
     text: "Telegram Stars, Premium and gifts for Uzbek so'm. A buyer picks a product and a recipient, pays with Click, Payme or a saved card, and StarPay delivers it. I designed and built it from zero, and a second brand, YulduzPay, grew out of the same code.",
     // Read from the production database on 20 December 2026: completed orders, test orders left out.
     numbers: [
-      { figure: "2.09 bn so'm", what: "in sales" },
       { figure: "42,891", what: "orders delivered" },
       { figure: "16,848", what: "paying customers" },
       { figure: "160,367", what: "users in the bot" },
@@ -261,6 +261,7 @@ export const elsewhere: Entry[] = [{ name: "Global Pay", url: "https://globalpay
 
 export const community: Project = {
   name: "Ecma Uzbekistan",
+  logo: ecmaLogo,
   kind: "JavaScript and TypeScript community",
   text: "A home for the JavaScript communities of Uzbekistan. I wrote most of its website, in three languages and open source. I am also a member of FLOSS Uzbekistan.",
   facts: [

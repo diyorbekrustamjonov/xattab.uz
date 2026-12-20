@@ -345,6 +345,14 @@ h2 {
   flex: none;
 }
 
+/* The Telegram button carries the Telegram mark (Simple Icons). */
+.button.telegram {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 14px;
+}
+
 .button.glass {
   border: 1px solid rgb(255 255 255 / 0.24);
   background: rgb(255 255 255 / 0.08);
@@ -932,7 +940,7 @@ main {
 /* A case's own figures, read from its data, and how it grew from its first month. */
 .numbers {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr));
   gap: 18px 20px;
   margin-top: 26px;
 }
