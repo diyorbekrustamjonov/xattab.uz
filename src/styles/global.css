@@ -986,6 +986,72 @@ h2 {
   line-height: 1.4;
 }
 
+/* Contact: the page ends and the cloth behind it comes back. Over the cloth the words sit on the
+   same frosted glass as the opening. */
+.contact {
+  position: relative;
+  z-index: 1;
+  padding-block: var(--gap) 44px;
+}
+
+.woven .contact {
+  display: flex;
+  align-items: end;
+  min-height: 100lvh;
+  padding-bottom: max(32px, env(safe-area-inset-bottom));
+  background: linear-gradient(transparent 50%, rgb(2 4 9 / 0.5) 80%);
+}
+
+.contact .wrap {
+  width: 100%;
+}
+
+.woven .contact .wrap {
+  max-width: calc(1480px - 2 * var(--pad));
+  padding: 30px 30px 28px;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 28px;
+  background: rgb(8 14 48 / 0.42);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    0 24px 70px rgb(0 0 0 / 0.4);
+  -webkit-backdrop-filter: blur(26px) saturate(1.7);
+  backdrop-filter: blur(26px) saturate(1.7);
+}
+
+.contact h2 {
+  font-size: clamp(30px, 3.6vw, 56px);
+}
+
+.contact .button {
+  margin-top: 22px;
+}
+
+.contact ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 44px;
+  margin-top: 28px;
+}
+
+.contact li a {
+  display: block;
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.contact li a span {
+  display: block;
+  color: rgb(255 255 255 / 0.62);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.contact li a:hover {
+  color: var(--sky);
+}
+
 @media (max-width: 900px) {
   .jobs {
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
@@ -1015,7 +1081,11 @@ h2 {
     padding: 80px 12px max(12px, env(safe-area-inset-bottom));
   }
   .woven .contact {
-    background: linear-gradient(transparent 38%, rgb(2 4 9 / 0.86) 56%);
+    padding: 0 12px max(12px, env(safe-area-inset-bottom));
+  }
+  .woven .contact .wrap {
+    padding: 22px 20px;
+    border-radius: 24px;
   }
   .woven .first p {
     font-size: 15px;
