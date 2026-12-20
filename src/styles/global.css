@@ -929,6 +929,87 @@ main {
   font-weight: 500;
 }
 
+/* A case's own figures, read from its data, and how it grew from its first month. */
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 20px;
+  margin-top: 26px;
+}
+
+.numbers li {
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  color: var(--grey);
+  font-size: 14px;
+}
+
+.numbers strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink);
+  font-size: clamp(24px, 2.2vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.growth {
+  margin-top: 26px;
+}
+
+.growth ol {
+  display: flex;
+  gap: 8px;
+  height: 132px;
+}
+
+.growth li {
+  display: grid;
+  flex: 1;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 6px;
+}
+
+/* The bars stand in a track of the full height, so their heights are true to the counts. */
+.growth .track {
+  display: flex;
+  align-items: end;
+  padding-top: 20px;
+}
+
+.growth .bar {
+  position: relative;
+  width: 100%;
+  height: var(--h);
+  border-radius: 6px 6px 2px 2px;
+  background: linear-gradient(var(--sky), var(--cobalt));
+}
+
+.growth .value {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  translate: -50% 0;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.growth .month {
+  color: var(--grey);
+  font-size: 12px;
+  text-align: center;
+}
+
+.growth figcaption {
+  margin-top: 10px;
+  color: var(--grey);
+  font-size: 13px;
+}
+
 .links {
   display: flex;
   flex-wrap: wrap;
@@ -981,50 +1062,6 @@ main {
 
 .cases.one .case-text {
   padding: 0;
-}
-
-/* Also built */
-.index h3 {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 22px;
-  line-height: 1.15;
-}
-
-.index > li {
-  position: relative;
-}
-
-.index > li::before {
-  position: absolute;
-  top: -5px;
-  left: 0;
-  width: 9px;
-  height: 9px;
-  background: var(--cobalt);
-  rotate: 45deg;
-  content: "";
-}
-
-.index h3 a {
-  text-decoration-color: rgb(10 16 51 / 0.25);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 5px;
-}
-
-.index h3 a:hover {
-  color: var(--ink);
-}
-
-.index .say {
-  margin-block: 8px 12px;
-  font-size: 15px;
-}
-
-.index .when {
-  margin-top: auto;
-  font-size: 13px;
 }
 
 /* About */

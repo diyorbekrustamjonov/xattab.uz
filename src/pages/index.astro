@@ -8,7 +8,7 @@ import Case from "../components/Case.astro";
 import ContactIcon from "../components/ContactIcon.astro";
 import Label from "../components/Label.astro";
 import Logo from "../components/Logo.astro";
-import { about, anchor, community, contacts, earlier, jobs, period, profile, projects, span } from "../data/site";
+import { about, anchor, community, contacts, elsewhere, jobs, period, profile, projects, span } from "../data/site";
 
 const [telegram, ...others] = contacts;
 const current = jobs.filter((job) => !job.to);
@@ -17,9 +17,9 @@ const before = jobs.filter((job) => job.to);
 const piece = (name: string) => {
   const found = projects.find((p) => p.name === name);
   if (found) return { href: `#${anchor(name)}`, logo: found.logo, away: false };
-  const entry = earlier.find((e) => e.name === name);
-  if (entry?.url) return { href: entry.url, logo: entry.logo, away: true };
-  throw new Error(`No project or linked entry named ${name}`);
+  const site = elsewhere.find((e) => e.name === name);
+  if (site) return { href: site.url, logo: site.logo, away: true };
+  throw new Error(`No project or site named ${name}`);
 };
 for (const name of jobs.flatMap((job) => job.work ?? [])) piece(name);
 
@@ -161,33 +161,6 @@ const person = {
           <div class="cases">
             {projects.map((project) => <Case project={project} />)}
           </div>
-        </section>
-
-        <section id="earlier" class="wrap">
-          <div class="head">
-            <h2>Also built</h2>
-            <p>Smaller products, client work and open source.</p>
-          </div>
-          <ul class="cols index">
-            {
-              earlier.map((entry) => (
-                <li>
-                  <h3>
-                    {entry.logo && <Logo name={entry.name} logo={entry.logo} size={26} />}
-                    {entry.url ? (
-                      <a href={entry.url} target="_blank" rel="noopener">
-                        {entry.name}
-                      </a>
-                    ) : (
-                      entry.name
-                    )}
-                  </h3>
-                  <p class="say">{entry.text}</p>
-                  <p class="when">{entry.when}</p>
-                </li>
-              ))
-            }
-          </ul>
         </section>
 
         <section id="community" class="wrap">

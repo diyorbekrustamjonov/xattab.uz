@@ -37,7 +37,7 @@ export interface Job {
   company: string;
   role: string;
   text: string;
-  /** Names from `projects` (a case on this page) or from `earlier` with a link, built there. */
+  /** Names from `projects` (a case on this page) or from `elsewhere` (a site of its own), built there. */
   work?: string[];
   logo?: ImageMetadata;
 }
@@ -86,13 +86,15 @@ export interface Project {
   desktop: ImageMetadata;
   phone: ImageMetadata;
   logo?: ImageMetadata;
+  /** Figures from the product's own data, with the day they were read. */
+  numbers?: { figure: string; what: string }[];
+  /** A count a month from the start, drawn as bars. */
+  growth?: { title: string; months: [string, number][] };
 }
 
 export interface Entry {
   name: string;
-  text: string;
-  when: string;
-  url?: string;
+  url: string;
   logo?: ImageMetadata;
 }
 
@@ -100,7 +102,7 @@ export const profile = {
   name: "Diyorbek Rustamjonov",
   now: "At Payme since 2022",
   short: "Backend and DevOps engineer in Tashkent",
-  career: "Seven years, five teams. At Payme since 2022, with Buzzi and Global Solutions alongside.",
+  career: "Seven years, four teams. At Payme since 2022, with Buzzi and Global Solutions alongside.",
   title: "Diyorbek Rustamjonov - Backend and DevOps engineer",
   description:
     "Backend and DevOps engineer in Tashkent. At Payme since 2022. Builds payment systems, Telegram products and the servers they run on: StarPay, AllSim, My Uzbekistan, SplitPay, TeleCorp.",
@@ -132,13 +134,6 @@ export const jobs: Job[] = [
     work: ["My Uzbekistan", "Global Pay"],
   },
   {
-    from: "2022-03",
-    to: "2022-08",
-    company: "Thesmart",
-    role: "Software Engineer",
-    text: "Built and supported projects in TypeScript with NestJS and Express, on PostgreSQL and MongoDB.",
-  },
-  {
     from: "2019-04",
     to: "2021-03",
     company: "Diromm",
@@ -152,10 +147,28 @@ export const projects: Project[] = [
     name: "StarPay",
     logo: starpayLogo,
     kind: "Telegram Mini App, bot and API",
-    text: "Telegram Stars, Premium and gifts for Uzbek so'm. A buyer picks a product and a recipient, pays with Click, Payme or a saved card, and StarPay delivers it. A second brand, YulduzPay, grew out of the same code.",
+    text: "Telegram Stars, Premium and gifts for Uzbek so'm. A buyer picks a product and a recipient, pays with Click, Payme or a saved card, and StarPay delivers it. I designed and built it from zero, and a second brand, YulduzPay, grew out of the same code.",
+    // Read from the production database on 20 December 2026: completed orders, test orders left out.
+    numbers: [
+      { figure: "2.09 bn so'm", what: "in sales" },
+      { figure: "42,891", what: "orders delivered" },
+      { figure: "16,848", what: "paying customers" },
+      { figure: "160,367", what: "users in the bot" },
+    ],
+    growth: {
+      title: "Orders delivered a month, from the first one in June 2026",
+      months: [
+        ["Jun", 97],
+        ["Jul", 3326],
+        ["Aug", 5565],
+        ["Sep", 7057],
+        ["Oct", 10173],
+        ["Nov", 9887],
+      ],
+    },
     facts: [
-      ["Role", "Backend, Mini App and infrastructure"],
-      ["Since", "2026"],
+      ["Role", "Designed and built end to end, from zero"],
+      ["Live since", "June 2026"],
       ["Built with", "NestJS, Prisma, PostgreSQL, Redis, grammY, SvelteKit"],
     ],
     links: [
@@ -243,48 +256,8 @@ export const projects: Project[] = [
   },
 ];
 
-export const earlier: Entry[] = [
-  {
-    name: "Global Pay",
-    logo: globalPayLogo,
-    text: "Merchant onboarding for the payment service: multi-step registration for companies that connect to it, with an admin panel to review them.",
-    when: "Global Solutions, since 2025",
-    url: "https://globalpay.uz/en",
-  },
-  {
-    name: "ESHON D&L",
-    text: "Website of a studio that dubs and distributes short drama in Central Asia.",
-    when: "2026",
-    url: "https://eshon.uz",
-  },
-  {
-    name: "Panorama Airways",
-    text: "Booking backend for the airline's website.",
-    when: "Global Solutions, 2025",
-  },
-  {
-    name: "SnaplyBot",
-    text: "Telegram bot that downloads video from YouTube, Instagram, TikTok and more.",
-    when: "2025",
-  },
-  {
-    name: "NovaPool",
-    text: "Cluster and worker thread pools for Node.js, written from scratch.",
-    when: "Open source, 2023",
-    url: "https://github.com/diyorbekrustamjonov/novapool",
-  },
-  {
-    name: "NestJS starter kit",
-    text: "Starting point for an API: MongoDB, Redis, JWT, MinIO, Swagger, Docker.",
-    when: "Open source, 2023",
-    url: "https://github.com/diyorbekrustamjonov/nestjs-starter-kit",
-  },
-  {
-    name: "NamozReminderBot",
-    text: "Telegram bot that reminds people of daily prayer times.",
-    when: "2023",
-  },
-];
+/** Products with a site of their own, linked from the job they were built in. */
+export const elsewhere: Entry[] = [{ name: "Global Pay", url: "https://globalpay.uz/en", logo: globalPayLogo }];
 
 export const community: Project = {
   name: "Ecma Uzbekistan",
@@ -323,7 +296,7 @@ export const about = {
 
 export const contacts: { name: string; handle: string; url: string }[] = [
   { name: "Telegram", handle: "@Rustamjonov_Diyorbek", url: "https://t.me/Rustamjonov_Diyorbek" },
-  { name: "Email", handle: "drustamjonov0919@gmail.com", url: "mailto:drustamjonov0919@gmail.com" },
+  { name: "Gmail", handle: "drustamjonov0919@gmail.com", url: "mailto:drustamjonov0919@gmail.com" },
   { name: "GitHub", handle: "diyorbekrustamjonov", url: "https://github.com/diyorbekrustamjonov" },
   {
     name: "LinkedIn",
