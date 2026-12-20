@@ -1,7 +1,7 @@
 ---
 /**
- * "Made of" as a black card. Its left side is woven adras: ikat diamonds in white
- * and grey whose edges bleed along the threads, the way warp-dyed silk does.
+ * "Made of" as a black card. Its left side is woven adras: ikat diamonds in ivory,
+ * cobalt and sky, the colours of the cloth at the top of the page, whose edges bleed along the threads, the way warp-dyed silk does.
  */
 import { about } from "../data/site";
 
@@ -16,14 +16,14 @@ const diamond = (cx: number, cy: number, w: number, h: number) =>
   <svg class="adras" aria-hidden="true" focusable="false">
     <defs>
       <pattern id="adras" width={W} height={H} patternUnits="userSpaceOnUse">
-        <rect width={W} height={H} fill="#0b0b0b" />
-        <rect x="3" width="3" height={H} fill="#e8e8e8" />
-        <rect x={W - 6} width="3" height={H} fill="#e8e8e8" />
-        <path d={diamond(W / 2, H / 2, 21, 40)} fill="#e8e8e8" />
-        <path d={diamond(W / 2, H / 2, 14, 27)} fill="#0b0b0b" />
-        <path d={diamond(W / 2, H / 2, 7.5, 14)} fill="#8c8c8c" />
+        <rect width={W} height={H} fill="#04061f" />
+        <rect x="3" width="3" height={H} fill="#47a8ff" />
+        <rect x={W - 6} width="3" height={H} fill="#47a8ff" />
+        <path d={diamond(W / 2, H / 2, 21, 40)} fill="#edf5ff" />
+        <path d={diamond(W / 2, H / 2, 14, 27)} fill="#05269a" />
+        <path d={diamond(W / 2, H / 2, 7.5, 14)} fill="#47a8ff" />
         <path d={diamond(W / 2, H / 2, 2.5, 5)} fill="#fff" />
-        <path d={`${diamond(W / 2, 0, 9, 7)}${diamond(W / 2, H, 9, 7)}`} fill="#8c8c8c" />
+        <path d={`${diamond(W / 2, 0, 9, 7)}${diamond(W / 2, H, 9, 7)}`} fill="#085cdb" />
       </pattern>
       <filter id="adras-bleed" x="0" y="0" width="100%" height="100%">
         <feTurbulence type="fractalNoise" baseFrequency="0.7 0.015" numOctaves="2" seed="5" result="noise" />
@@ -31,7 +31,7 @@ const diamond = (cx: number, cy: number, w: number, h: number) =>
         <feDisplacementMap in="SourceGraphic" in2="warp" scale="8" xChannelSelector="R" yChannelSelector="G" />
       </filter>
     </defs>
-    <rect width="100%" height="100%" fill="#0b0b0b" />
+    <rect width="100%" height="100%" fill="#04061f" />
     <rect width="100%" height="100%" fill="url(#adras)" filter="url(#adras-bleed)" />
   </svg>
   <div class="face">

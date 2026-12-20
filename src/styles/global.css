@@ -4,12 +4,13 @@
   --sky: #4da6ff;
   --dim: #a3afc0;
   --line: rgb(160 200 255 / 0.16);
-  /* The white page: black and white, with ikat for ornament. */
+  /* The white page takes the colours of the cloth: indigo ink, cobalt, sky and a pale blue for tiles. */
   --paper: #fff;
-  --ink: #0d0d0d;
-  --grey: #6b6b6b;
-  --rule: #e5e5e5;
-  --tile: #f4f4f4;
+  --ink: #0a1033;
+  --grey: #5d6479;
+  --rule: #e3e8f2;
+  --tile: #eff4fc;
+  --cobalt: #05269a;
   --display: "Inter Variable", -apple-system, "Segoe UI", sans-serif;
   --text: "Inter Variable", -apple-system, "Segoe UI", sans-serif;
   --body: "Inter Variable", -apple-system, "Segoe UI", sans-serif;
@@ -118,7 +119,7 @@ h2 {
 }
 
 .nav[data-light] nav a:hover {
-  text-decoration-color: rgb(13 13 13 / 0.3);
+  text-decoration-color: rgb(10 16 51 / 0.3);
 }
 
 .nav[data-light] nav a[aria-current] {
@@ -380,8 +381,8 @@ h2 {
   width: 0.42em;
   height: 0.42em;
   margin-right: 0.28em;
-  border: 0.07em solid var(--ink);
-  background: radial-gradient(circle, var(--ink) 0 22%, transparent 23%);
+  border: 0.07em solid var(--cobalt);
+  background: radial-gradient(circle, var(--sky) 0 24%, transparent 25%);
   vertical-align: 0.14em;
   rotate: 45deg;
   content: "";
@@ -419,7 +420,7 @@ h2 {
   display: flex;
   flex-direction: column;
   padding-top: 20px;
-  border-top: 1px solid #d4d4d4;
+  border-top: 1px solid #d5dceb;
 }
 
 .jobs {
@@ -438,7 +439,7 @@ h2 {
 
 .jobs.before > li {
   padding-top: 20px;
-  border-top: 1px solid #d4d4d4;
+  border-top: 1px solid #d5dceb;
   background: none;
 }
 
@@ -455,8 +456,8 @@ h2 {
   gap: 7px;
   padding: 4px 10px;
   border-radius: 8px;
-  background: var(--ink);
-  color: #fff;
+  background: #e3efff;
+  color: var(--cobalt);
   font-size: 12px;
   font-weight: 650;
   letter-spacing: 0.04em;
@@ -475,10 +476,10 @@ h2 {
 @keyframes beat {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgb(255 255 255 / 0.6);
+    box-shadow: 0 0 0 0 rgb(5 38 154 / 0.4);
   }
   50% {
-    box-shadow: 0 0 0 5px rgb(255 255 255 / 0);
+    box-shadow: 0 0 0 5px rgb(5 38 154 / 0);
   }
 }
 
@@ -515,7 +516,7 @@ h2 {
 }
 
 .built a:hover {
-  background: var(--ink);
+  background: var(--cobalt);
   color: #fff;
 }
 
@@ -551,22 +552,12 @@ h2 {
   overflow: hidden;
   border-radius: 12px;
   background: #fff;
-  box-shadow: 0 24px 60px rgb(13 13 13 / 0.14);
+  box-shadow: 0 24px 60px rgb(10 16 51 / 0.14);
   transition: translate 500ms var(--ease);
 }
 
 .browser img {
   width: 100%;
-}
-
-/* The screens stay black and white until the case is pointed at. */
-.media img {
-  filter: grayscale(1) contrast(1.04);
-  transition: filter 600ms var(--ease);
-}
-
-.case:hover .media img {
-  filter: none;
 }
 
 .bar {
@@ -584,7 +575,7 @@ h2 {
   width: 24%;
   border: 5px solid var(--ink);
   border-radius: 22px;
-  box-shadow: 0 24px 50px rgb(13 13 13 / 0.3);
+  box-shadow: 0 24px 50px rgb(10 16 51 / 0.3);
   transition: translate 500ms var(--ease);
 }
 
@@ -661,7 +652,8 @@ h2 {
 }
 
 .links a:first-child {
-  background: var(--ink);
+  border-color: var(--cobalt);
+  background: var(--cobalt);
   color: #fff;
 }
 
@@ -671,8 +663,8 @@ h2 {
 }
 
 .links a:first-child:hover {
-  background: #3a3a3a;
-  border-color: #3a3a3a;
+  border-color: var(--ink);
+  background: var(--ink);
   color: #fff;
 }
 
@@ -707,13 +699,13 @@ h2 {
   left: 0;
   width: 9px;
   height: 9px;
-  background: var(--ink);
+  background: var(--cobalt);
   rotate: 45deg;
   content: "";
 }
 
 .index h3 a {
-  text-decoration-color: rgb(13 13 13 / 0.25);
+  text-decoration-color: rgb(10 16 51 / 0.25);
   text-decoration-thickness: 1px;
   text-underline-offset: 5px;
 }
@@ -780,10 +772,10 @@ h2 {
   width: min(100%, 460px);
   aspect-ratio: 1.586;
   border-radius: 22px;
-  background: #0b0b0b;
+  background: #04061f;
   box-shadow:
     0 0 0 1px rgb(255 255 255 / 0.06) inset,
-    0 34px 70px rgb(0 0 0 / 0.28);
+    0 34px 70px rgb(4 6 31 / 0.3);
   overflow: hidden;
   rotate: -4deg;
   transition: rotate 600ms var(--ease);
