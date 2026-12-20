@@ -1,0 +1,20 @@
+---
+/** A section heading: its number in a star, the title, and a line under it if there is one. */
+import { star } from "../data/ornament";
+
+interface Props {
+  number: string;
+  title: string;
+  lede?: string;
+}
+const { number, title, lede } = Astro.props;
+---
+
+<header class="heading" data-reveal>
+  <p class="number">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d={star(20, 20, 12)} /></svg>
+    <span>{number}</span>
+  </p>
+  <h2>{title}</h2>
+  {lede && <p class="lede">{lede}</p>}
+</header>

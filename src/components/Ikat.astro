@@ -1,0 +1,46 @@
+---
+/**
+ * A band of ikat (adras): diamonds dyed into the warp before weaving, so every
+ * edge bleeds a little along the threads. The bleed is a displacement that moves
+ * each column of the band up or down by its own amount.
+ */
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const W = 144;
+const H = 72;
+const m = H / 2;
+const diamond = (cx: number, cy: number, w: number, h: number) =>
+  `M${cx} ${cy - h}L${cx + w} ${cy}L${cx} ${cy + h}L${cx - w} ${cy}Z`;
+---
+
+<svg class="ikat" width="100%" height={H} aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id={`${id}-tile`} width={W} height={H} patternUnits="userSpaceOnUse">
+      <rect width={W} height={H} fill="#0b1b4d" />
+      <rect y="5" width={W} height="4" fill="#17a2a6" />
+      <rect y={H - 9} width={W} height="4" fill="#17a2a6" />
+      <path d={diamond(W / 2, m, 42, 25)} fill="#17a2a6" />
+      <path d={diamond(W / 2, m, 29, 17)} fill="#fff6e6" />
+      <path d={diamond(W / 2, m, 16, 9.5)} fill="#1438a6" />
+      <path d={diamond(W / 2, m, 5, 3)} fill="#d9a441" />
+      <path d={`${diamond(0, m, 20, 22)}${diamond(W, m, 20, 22)}`} fill="#1438a6" />
+      <path d={`${diamond(0, m, 9, 10)}${diamond(W, m, 9, 10)}`} fill="#fff6e6" />
+      <g fill="#fff6e6">
+        <circle cx={W / 4} cy={m - 17} r="3" />
+        <circle cx={W / 4} cy={m + 17} r="3" />
+        <circle cx={(W * 3) / 4} cy={m - 17} r="3" />
+        <circle cx={(W * 3) / 4} cy={m + 17} r="3" />
+      </g>
+    </pattern>
+    <filter id={`${id}-bleed`} x="0" y="-10%" width="100%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.55 0.012" numOctaves="2" seed="7" result="noise" />
+      <!-- red stays at the middle, so nothing moves sideways; green moves each column up or down -->
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0.5  0 1 0 0 0  0 0 0 0 0  0 0 0 0 1" result="warp" />
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="9" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+  <rect width="100%" height={H} fill="#0b1b4d" />
+  <rect width="100%" height={H} fill={`url(#${id}-tile)`} filter={`url(#${id}-bleed)`} />
+</svg>

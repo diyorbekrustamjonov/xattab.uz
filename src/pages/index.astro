@@ -1,14 +1,28 @@
 ---
 import "@fontsource-variable/inter";
-import "@fontsource-variable/space-grotesk";
+import "@fontsource-variable/fraunces/opsz.css";
+import "@fontsource-variable/fraunces/opsz-italic.css";
 import "../styles/global.css";
-import { Image } from "astro:assets";
-import portrait from "../assets/portrait.jpg";
 import Case from "../components/Case.astro";
+import Heading from "../components/Heading.astro";
+import Ikat from "../components/Ikat.astro";
 import Label from "../components/Label.astro";
+import Portal from "../components/Portal.astro";
+import { star } from "../data/ornament";
 import { about, anchor, community, contacts, earlier, jobs, period, profile, projects, span } from "../data/site";
 
 const [telegram, ...others] = contacts;
+const [first, last] = profile.name.split(" ");
+const current = jobs.filter((job) => !job.to);
+const before = jobs.filter((job) => job.to);
+for (const name of jobs.flatMap((job) => job.work ?? [])) {
+  if (!projects.some((p) => p.name === name)) throw new Error(`No project named ${name}`);
+}
+const stats = [
+  ["Payme", "since 2022"],
+  [String(projects.length), "products live now"],
+  [about.label.parts[1][0], "GitHub contributions in a year"],
+];
 
 const person = {
   "@context": "https://schema.org",
@@ -30,7 +44,7 @@ const person = {
     <meta name="description" content={profile.description} />
     <link rel="canonical" href={Astro.site} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#020409" />
+    <meta name="theme-color" content="#f4eee3" />
     <meta property="og:type" content="profile" />
     <meta property="og:url" content={Astro.site} />
     <meta property="og:title" content={profile.title} />
@@ -38,118 +52,162 @@ const person = {
     <meta property="og:image" content={new URL("/og.jpg", Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />
+    <script is:inline>
+      document.documentElement.classList.add("js");
+    </script>
   </head>
   <body>
     <a class="skip" href="#experience">Skip to content</a>
-    <canvas id="cloth" aria-hidden="true"></canvas>
 
     <header class="nav">
-      <a class="mark" href="#top">xattab</a>
+      <a class="mark" href="#top" aria-label="xattab, to the top">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d={star(20, 20, 12)} /><path d={star(20, 20, 4.5)} /></svg>
+        xattab
+      </a>
       <nav aria-label="Sections">
         <a class="wide" href="#experience">Experience</a>
         <a href="#work">Work</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
+      <a class="button small wide" href={telegram.url} target="_blank" rel="noopener">Telegram</a>
     </header>
 
     <main>
-      <section id="top" class="opening">
-        <div class="beat first" data-on>
-          <Image src={portrait} alt={`Portrait of ${profile.name}`} width={640} height={640} />
-          <h1>{profile.name}</h1>
-          <p>{profile.line}</p>
-          <a class="button" href="#work">See the work</a>
+      <section id="top" class="hero">
+        <div class="hero-text">
+          <p class="over">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><path d={star(20, 20, 12)} /></svg>
+            Backend and DevOps engineer, Tashkent
+          </p>
+          <h1>{first} <em>{last}</em></h1>
+          <p class="line">{profile.line}</p>
+          <p class="actions">
+            <a class="button" href="#work">See the work</a>
+            <a class="button ghost" href={telegram.url} target="_blank" rel="noopener">Message on Telegram</a>
+          </p>
+          <dl class="stats">
+            {
+              stats.map(([value, what]) => (
+                <div>
+                  <dt>{value}</dt>
+                  <dd>{what}</dd>
+                </div>
+              ))
+            }
+          </dl>
         </div>
-        <div class="beat second" data-on>
-          <div>
-            <p>{profile.now}</p>
-            <h2>{profile.also}</h2>
-          </div>
+        <div class="hero-art">
+          <Portal name={profile.name} />
         </div>
       </section>
 
-      <div id="page" class="page">
-        <section id="experience" class="wrap">
-          <div class="head">
-            <h2>Experience</h2>
-            <p>{profile.career}</p>
-          </div>
-          <ol class="jobs">
-            {
-              jobs.map((job) => (
-                <li class:list={{ now: !job.to }}>
-                  <div class="when">
-                    <p>{period(job)}</p>
-                    {job.to ? <p class="span">{span(job)}</p> : <p class="live">Now</p>}
-                  </div>
-                  <h3>
-                    {job.company}
-                    <small>{job.role}</small>
-                  </h3>
-                  <div class="does">
-                    <p>{job.text}</p>
-                    {job.work && (
-                      <p class="built">
-                        {job.work.map((name) => {
-                          if (!projects.some((p) => p.name === name)) throw new Error(`No project named ${name}`);
-                          return <a href={`#${anchor(name)}`}>{name}</a>;
-                        })}
-                      </p>
-                    )}
-                  </div>
-                </li>
-              ))
-            }
-          </ol>
-        </section>
+      <Ikat id="ikat-top" />
 
-        <section id="work" class="wrap">
-          <h2>Live now</h2>
+      <section id="experience" class="wrap section">
+        <Heading number="01" title="Experience" lede={profile.career} />
+        <ol class="now">
+          {
+            current.map((job) => (
+              <li data-reveal>
+                <p class="when">
+                  <span class="live">Now</span>
+                  {period(job)}
+                </p>
+                <h3>{job.company}</h3>
+                <p class="role">{job.role}</p>
+                <p class="does">{job.text}</p>
+                {job.work && (
+                  <p class="built">
+                    {job.work.map((name) => (
+                      <a href={`#${anchor(name)}`}>{name}</a>
+                    ))}
+                  </p>
+                )}
+              </li>
+            ))
+          }
+        </ol>
+        <h3 class="sub" data-reveal>Before</h3>
+        <ol class="before">
+          {
+            before.map((job) => (
+              <li data-reveal>
+                <p class="when">
+                  {period(job)}
+                  <span>{span(job)}</span>
+                </p>
+                <h3>
+                  {job.company}
+                  <small>{job.role}</small>
+                </h3>
+                <p class="does">{job.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <section id="work" class="wrap section">
+        <Heading number="02" title="Live now" lede="Products that run in production today, and my part in each." />
+        <div class="cases">
           {projects.map((project) => <Case project={project} />)}
-        </section>
+        </div>
+      </section>
 
-        <section id="earlier" class="wrap">
-          <h2>Also built</h2>
-          <ul class="index">
-            {
-              earlier.map((entry) => (
-                <li>
+      <section id="earlier" class="wrap section">
+        <Heading number="03" title="Also built" />
+        <ul class="index">
+          {
+            earlier.map((entry) => (
+              <li data-reveal>
+                <svg viewBox="0 0 40 40" aria-hidden="true">
+                  <path d={star(20, 20, 11)} />
+                </svg>
+                <div>
                   <h3>
                     {entry.url ? (
                       <a href={entry.url} target="_blank" rel="noopener">
                         {entry.name}
+                        <span aria-hidden="true">↗</span>
                       </a>
                     ) : (
                       entry.name
                     )}
                   </h3>
                   <p>{entry.text}</p>
-                  <p class="when">{entry.when}</p>
-                </li>
-              ))
-            }
-          </ul>
-        </section>
+                </div>
+                <p class="when">{entry.when}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
 
-        <section id="community" class="wrap">
-          <h2>Community</h2>
-          <Case project={community} />
-        </section>
+      <section id="community" class="wrap section">
+        <Heading number="04" title="Community" />
+        <Case project={community} wide />
+      </section>
 
-        <section id="about" class="wrap about">
-          <div>
-            <h2>About</h2>
-            {about.text.map((text) => <p>{text}</p>)}
-          </div>
-          <Label />
-        </section>
-      </div>
+      <section id="about" class="wrap section about">
+        <div>
+          <Heading number="05" title="About" />
+          {about.text.map((text, i) => <p class:list={{ quote: i === 0 }} data-reveal>{text}</p>)}
+        </div>
+        <Label />
+      </section>
 
       <section id="contact" class="contact">
+        <Ikat id="ikat-end" />
         <div class="wrap">
-          <h2>Write to me</h2>
-          <a class="button" href={telegram.url} target="_blank" rel="noopener">Message on Telegram</a>
+          <p class="over">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><path d={star(20, 20, 12)} /></svg>
+            Contact
+          </p>
+          <h2>Salom, <em>write to me</em></h2>
+          <p class="actions">
+            <a class="button light" href={telegram.url} target="_blank" rel="noopener">Message on Telegram</a>
+          </p>
           <ul>
             {
               others.map((contact) => (
@@ -162,15 +220,19 @@ const person = {
               ))
             }
           </ul>
+          <footer>
+            <p>© {new Date().getFullYear()} {profile.name}</p>
+            <p>{about.label.origin}</p>
+          </footer>
         </div>
       </section>
     </main>
 
     <script>
-      import { follow, hang } from "../cloth/page";
+      import { follow, reveal } from "../scripts/page";
 
-      hang();
       follow();
+      reveal();
     </script>
   </body>
 </html>

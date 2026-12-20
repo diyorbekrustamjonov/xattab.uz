@@ -4,22 +4,37 @@ import { anchor, type Project } from "../data/site";
 
 interface Props {
   project: Project;
+  /** Picture beside the text instead of above it. */
+  wide?: boolean;
 }
-const { project } = Astro.props;
+const { project, wide = false } = Astro.props;
 ---
 
-<article class="case" id={anchor(project.name)}>
+<article class:list={["case", { wide }]} id={anchor(project.name)} data-reveal>
+  <a class="shot" href={project.links[0].url} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+    <div class="browser">
+      <div class="bar"><i></i><i></i><i></i><span>{project.host}</span></div>
+      <Image
+        src={project.desktop}
+        alt=""
+        widths={[480, 720, 1080]}
+        sizes={wide ? "(max-width: 900px) 84vw, 44vw" : "(max-width: 900px) 84vw, 38vw"}
+        loading="lazy"
+      />
+    </div>
+    <Image class="phone" src={project.phone} alt="" widths={[200, 320, 480]} sizes="(max-width: 900px) 22vw, 11vw" loading="lazy" />
+  </a>
   <div class="case-text">
     <p class="kind">{project.kind}</p>
     <h3>{project.name}</h3>
-    <p>{project.text}</p>
+    <p class="say">{project.text}</p>
     <dl>
       {
         project.facts.map(([term, value]) => (
-          <>
+          <div>
             <dt>{term}</dt>
             <dd>{value}</dd>
-          </>
+          </div>
         ))
       }
     </dl>
@@ -28,29 +43,10 @@ const { project } = Astro.props;
         project.links.map((link) => (
           <a href={link.url} target="_blank" rel="noopener">
             {link.label}
+            <span aria-hidden="true">↗</span>
           </a>
         ))
       }
     </p>
   </div>
-  <a class="media" href={project.links[0].url} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-    <div class="browser">
-      <div class="bar">{project.host}</div>
-      <Image
-        src={project.desktop}
-        alt=""
-        widths={[640, 960, 1440]}
-        sizes="(max-width: 900px) 92vw, 58vw"
-        loading="lazy"
-      />
-    </div>
-    <Image
-      class="phone"
-      src={project.phone}
-      alt=""
-      widths={[240, 390, 560]}
-      sizes="(max-width: 900px) 24vw, 14vw"
-      loading="lazy"
-    />
-  </a>
 </article>

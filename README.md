@@ -2,7 +2,7 @@
 
 Personal site of Diyorbek Rustamjonov: experience, live projects, contacts.
 
-Astro, plain CSS and one WebGL shader. The page is static HTML; the ikat cloth (the name, the portrait and the farewell) is drawn behind it when the browser has WebGL.
+Astro and plain CSS, no client framework. The look is majolica from Samarkand: glazed ivory, lapis, cobalt and turquoise, girih stars, the portrait in a tiled pointed arch, and bands of ikat whose edges bleed along the threads. All ornament is SVG, so the page needs no script to look right; a small script only marks the section in the header and lets blocks rise into view.
 
 ```bash
 pnpm install
@@ -14,7 +14,5 @@ pnpm check   # lint, types, build
 | ----------------------- | ------------------------------------------------------- |
 | `src/data/site.ts`      | All texts, jobs, projects and contacts                  |
 | `src/pages/index.astro` | The page                                                |
-| `src/cloth/`            | The cloth: shader, textures, scroll                     |
+| `src/components/`       | Portal (arch), Ikat (band), Heading, Case, Label        |
 | `src/assets/work/`      | Screenshots of the projects, 1440x900 and 390x844 at 2x |
-
-The cloth is based on the landing of [target.buzzi.uz](https://target.buzzi.uz).
