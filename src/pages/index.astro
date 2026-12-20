@@ -6,7 +6,7 @@ import { Image } from "astro:assets";
 import portrait from "../assets/portrait.jpg";
 import Case from "../components/Case.astro";
 import Label from "../components/Label.astro";
-import { about, community, contacts, earlier, jobs, profile, projects } from "../data/site";
+import { about, anchor, community, contacts, earlier, jobs, period, profile, projects, span } from "../data/site";
 
 const [telegram, ...others] = contacts;
 
@@ -71,17 +71,33 @@ const person = {
 
       <div id="page" class="page">
         <section id="experience" class="wrap">
-          <h2>Experience</h2>
+          <div class="head">
+            <h2>Experience</h2>
+            <p>{profile.career}</p>
+          </div>
           <ol class="jobs">
             {
               jobs.map((job) => (
-                <li>
-                  <p class="when">{job.when}</p>
+                <li class:list={{ now: !job.to }}>
+                  <div class="when">
+                    <p>{period(job)}</p>
+                    {job.to ? <p class="span">{span(job)}</p> : <p class="live">Now</p>}
+                  </div>
                   <h3>
                     {job.company}
                     <small>{job.role}</small>
                   </h3>
-                  <p>{job.text}</p>
+                  <div class="does">
+                    <p>{job.text}</p>
+                    {job.work && (
+                      <p class="built">
+                        {job.work.map((name) => {
+                          if (!projects.some((p) => p.name === name)) throw new Error(`No project named ${name}`);
+                          return <a href={`#${anchor(name)}`}>{name}</a>;
+                        })}
+                      </p>
+                    )}
+                  </div>
                 </li>
               ))
             }

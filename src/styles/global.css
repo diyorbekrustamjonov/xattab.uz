@@ -117,8 +117,12 @@ h2 {
   transition: text-decoration-color 200ms var(--ease);
 }
 
-.nav nav a:hover,
+.nav nav a:hover {
+  text-decoration-color: rgb(230 240 255 / 0.4);
+}
+
 .nav nav a[aria-current] {
+  color: #fff;
   text-decoration-color: var(--sky);
 }
 
@@ -301,17 +305,156 @@ h2 {
   font-variant-numeric: tabular-nums;
 }
 
-.jobs li {
+.head {
   display: grid;
-  grid-template-columns: 3fr 4fr 6fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 26em);
+  gap: 24px 48px;
+  align-items: end;
+  margin-bottom: clamp(32px, 4vw, 64px);
+}
+
+.page .head h2 {
+  margin: 0;
+}
+
+.head p {
+  padding-bottom: 0.6em;
+  color: var(--dim);
+  font-size: clamp(17px, 1.3vw, 20px);
+  line-height: 1.45;
+}
+
+/* A timeline: a rail runs down between the dates and the companies, one dot per job. */
+.jobs {
+  --gaps: 64px;
+  --rail: calc((100% - var(--gaps)) * 3 / 13 + 16px);
+}
+
+.jobs li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 6fr);
   gap: 12px 32px;
-  align-items: baseline;
-  padding-block: 30px;
+  padding-block: 34px;
   border-top: 1px solid var(--line);
+  transition: background-color 240ms var(--ease);
+}
+
+.jobs li::before {
+  position: absolute;
+  inset: 0 auto 0 var(--rail);
+  width: 1px;
+  background: var(--line);
+  content: "";
+}
+
+.jobs li:first-child::before {
+  top: 46px;
+}
+
+.jobs li:last-child::before {
+  bottom: auto;
+  height: 46px;
+}
+
+.jobs li::after {
+  position: absolute;
+  top: 40px;
+  left: var(--rail);
+  width: 11px;
+  height: 11px;
+  border: 2px solid rgb(160 200 255 / 0.45);
+  border-radius: 50%;
+  background: var(--black);
+  translate: -50% 0;
+  content: "";
+  transition: scale 240ms var(--ease);
+}
+
+.jobs li.now::after {
+  border-color: var(--sky);
+  background: var(--sky);
+  box-shadow: 0 0 0 5px rgb(77 166 255 / 0.18);
+  animation: beat 2.4s var(--ease) infinite;
+}
+
+@keyframes beat {
+  50% {
+    box-shadow: 0 0 0 9px rgb(77 166 255 / 0);
+  }
+}
+
+.jobs li:hover::after {
+  scale: 1.3;
+}
+
+.jobs .when {
+  padding-top: 4px;
+}
+
+.jobs .when p {
+  margin: 0;
+}
+
+.jobs .when .live {
+  margin-top: 12px;
+}
+
+.jobs .span {
+  margin-top: 6px;
+  color: rgb(163 175 192 / 0.7);
+  font-size: 14px;
+}
+
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 10px;
+  padding: 4px 11px;
+  border-radius: 99px;
+  background: rgb(77 166 255 / 0.12);
+  color: var(--sky);
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .jobs h3 {
+  padding-left: 22px;
   font-size: clamp(26px, 2.4vw, 36px);
+}
+
+.does > p:first-child {
+  max-width: 34em;
+  color: #d5deea;
+}
+
+.built {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.built a {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    border-color 200ms var(--ease),
+    color 200ms var(--ease);
+}
+
+.built a:hover {
+  border-color: var(--sky);
+  color: var(--sky);
+}
+
+.case {
+  scroll-margin-top: 72px;
 }
 
 .jobs small {
@@ -580,6 +723,36 @@ h2 {
   .about {
     grid-template-columns: minmax(0, 1fr);
   }
+  .head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .head p {
+    padding: 0;
+  }
+  .jobs {
+    --rail: 6px;
+  }
+  .jobs li {
+    gap: 10px;
+    padding-left: 34px;
+  }
+  .jobs li::after {
+    top: 38px;
+  }
+  .jobs .when {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    padding: 0;
+  }
+  .jobs .when .span,
+  .jobs .when .live {
+    margin: 0;
+  }
+  .jobs h3 {
+    padding: 0;
+  }
   .jobs li,
   .index li {
     grid-template-columns: minmax(0, 1fr);
@@ -663,6 +836,9 @@ h2 {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .jobs li.now::after {
+    animation: none;
+  }
   html {
     scroll-behavior: auto;
   }
