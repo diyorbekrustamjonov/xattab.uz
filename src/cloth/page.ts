@@ -43,7 +43,7 @@ export function hang() {
   const page = document.querySelector<HTMLElement>("#page");
   if (!canvas || !opening || !page) return;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const cloth = createCloth(canvas, { name: ["Diyorbek", "Rustamjonov"], last: ["Salom"] }, still);
+  const cloth = createCloth(canvas, { last: ["Salom"] }, still);
   if (!cloth) return;
   root.classList.add("woven");
 

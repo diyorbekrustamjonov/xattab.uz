@@ -3,7 +3,7 @@ import "@fontsource-variable/inter";
 import "@fontsource-variable/space-grotesk";
 import "../styles/global.css";
 import { Image } from "astro:assets";
-import portrait from "../assets/portrait.jpg";
+import portrait from "../assets/portrait-cut.webp";
 import Case from "../components/Case.astro";
 import Label from "../components/Label.astro";
 import Logo from "../components/Logo.astro";
@@ -65,8 +65,20 @@ const person = {
     <main>
       <section id="top" class="opening">
         <div class="beat first" data-on>
-          <Image src={portrait} alt={`Portrait of ${profile.name}`} width={640} height={640} />
-          <h1>{profile.name}</h1>
+          <Image
+            class="face"
+            src={portrait}
+            alt={`Portrait of ${profile.name}`}
+            widths={[480, 640]}
+            sizes="(max-width: 700px) 100vw, 50vw"
+            loading="eager"
+            fetchpriority="high"
+          />
+          <h1>
+            {profile.name.split(" ").map((part) => (
+              <span>{part}</span>
+            ))}
+          </h1>
           <div class="dock">
             <div>
               <p class="eyebrow">{profile.now}</p>

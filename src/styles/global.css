@@ -276,6 +276,7 @@ h2 {
 /* Over the cloth: two short lines on the left, the buttons on the right, nothing behind them
    but a shade in the cloth itself. */
 .woven .dock {
+  width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: end;
@@ -330,14 +331,60 @@ h2 {
   background: rgb(255 255 255 / 0.18);
 }
 
-/* The cloth already shows the name and the portrait. */
-.woven .first h1,
-.woven .first img {
+/* The opening over plain silk: the cut-out portrait stands on the right with a soft light behind
+   it, the name in large type on the left, two short lines and the buttons at the foot. */
+.woven .first {
+  inset: 0;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding-top: 96px;
+  background: linear-gradient(transparent 58%, rgb(2 4 9 / 0.72));
+}
+
+.woven .first::before {
   position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
+  right: 2%;
+  bottom: 0;
+  z-index: -1;
+  width: min(70vw, 120lvh);
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, rgb(77 166 255 / 0.32), rgb(8 54 170 / 0.16) 55%, transparent);
+  translate: 0 22%;
+  content: "";
+}
+
+.woven .face {
+  position: absolute;
+  right: max(var(--pad), 4vw);
+  bottom: 0;
+  z-index: -1;
+  width: auto;
+  height: min(90lvh, 48vw);
+  filter: contrast(1.05) drop-shadow(0 30px 60px rgb(0 0 0 / 0.45));
+  -webkit-mask-image: linear-gradient(#000 72%, transparent 98%);
+  mask-image: linear-gradient(#000 72%, transparent 98%);
+}
+
+.woven .first h1 {
+  align-self: center;
+  width: 100%;
+  max-width: calc(1480px - 2 * var(--pad));
+  margin: 0 auto;
+  font-size: clamp(56px, min(8.6vw, 13lvh), 168px);
+  font-weight: 750;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+}
+
+.woven .first h1 span {
+  display: block;
+}
+
+.woven .first h1 span + span {
+  background: linear-gradient(90deg, #fff, var(--sky) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 /* Content: a white page that slides over the cloth, after TBC Salom. */
@@ -1091,6 +1138,31 @@ h2 {
   }
 }
 
+/* A tall screen: the portrait at the top, the name over its foot. */
+@media (max-aspect-ratio: 4 / 5) {
+  .woven .face {
+    top: 64px;
+    right: auto;
+    bottom: auto;
+    left: 50%;
+    width: min(100vw, 60lvh);
+    height: auto;
+    translate: -50% 0;
+  }
+  .woven .first::before {
+    top: 4%;
+    right: 50%;
+    bottom: auto;
+    width: min(120vw, 70lvh);
+    translate: 50% 0;
+  }
+  .woven .first h1 {
+    align-self: end;
+    margin-bottom: 18px;
+    font-size: clamp(46px, 13vw, 96px);
+  }
+}
+
 @media (max-width: 560px) {
   .woven .dock {
     flex-direction: column;
@@ -1132,6 +1204,12 @@ h2 {
 
 /* A phone on its side: the cloth needs the little height there is. */
 @media (max-height: 500px) and (min-width: 561px) {
+  .woven .first {
+    padding-top: 64px;
+  }
+  .woven .first h1 {
+    font-size: clamp(40px, 7vw, 64px);
+  }
   .woven .beat {
     padding-block: 60px 14px;
   }

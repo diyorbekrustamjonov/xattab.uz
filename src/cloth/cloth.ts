@@ -1,17 +1,15 @@
-import cutout from "../assets/portrait-cut.webp?url";
-import { font, lettering, opening } from "./paint";
+import { font, lettering } from "./paint";
 import { FRAGMENT, VERTEX } from "./shader";
 
 /** Width of a thread in CSS pixels. */
 const THREAD = 2.6;
 const INTRO = 2600;
-const TEXTURES = ["uName", "uPhoto", "uShape", "uLast"] as const;
+const TEXTURES = ["uLast"] as const;
 const VALUES = ["uRes", "uMouse", "uTime", "uPress", "uPanel", "uThreads", "uIn"] as const;
 type Slot = (typeof TEXTURES)[number];
 type Value = (typeof VALUES)[number];
 
 export interface Words {
-  name: string[];
   last: string[];
 }
 
@@ -114,11 +112,8 @@ export function createCloth(canvas: HTMLCanvasElement, words: Words, still: bool
     gl?.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
-  const face = new Image();
-  face.src = cutout;
-
   return {
-    /** Slides the threads back to a panel: 0 the portrait, 1 the farewell. */
+    /** Slides the threads back to a panel: 0 the opening, 1 the farewell. */
     slide(to: number) {
       target = to;
     },
@@ -135,15 +130,11 @@ export function createCloth(canvas: HTMLCanvasElement, words: Words, still: bool
     /** Dyes every panel for this size of screen. */
     async dress() {
       const mine = ++turn;
-      await Promise.all([font(), face.decode().catch(() => console.warn("The portrait didn't load."))]);
+      await font();
       if (mine !== turn) return;
       width = canvas.clientWidth;
       height = canvas.clientHeight;
       size();
-      const { photo, name, shape } = opening(face, words.name, width, height, sharp);
-      upload("uPhoto", photo);
-      upload("uName", name);
-      upload("uShape", shape);
       upload("uLast", lettering(words.last, width, height));
       if (weaving === Infinity) weaving = performance.now();
     },

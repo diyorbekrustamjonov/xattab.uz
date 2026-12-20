@@ -1,6 +1,6 @@
 /*
  * The cloth: every column of pixels is a warp thread that slides on its own time, so one panel
- * breaks up and the next one locks into place. Two panels: the portrait with the name, and the farewell.
+ * breaks up and the next one locks into place. Two panels: plain silk under the opening, and the farewell.
  * Based on the landing of target.buzzi.uz.
  */
 export const VERTEX = "attribute vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }";
@@ -12,7 +12,7 @@ uniform float uTime, uPress;
 uniform float uPanel;   /* panel showing + how far the next one has come */
 uniform float uThreads; /* threads across the screen */
 uniform float uIn;      /* 0 is an empty loom, 1 a finished cloth */
-uniform sampler2D uName, uPhoto, uShape, uLast;
+uniform sampler2D uLast;
 
 const vec3 COBALT = vec3(.02,.15,.60), INK = vec3(.015,.025,.12), IVORY = vec3(.93,.96,1.), SKY = vec3(.28,.66,1.), AZURE = vec3(.03,.36,.86);
 
@@ -38,20 +38,12 @@ vec3 motif(float s, float letter, vec2 q){
   k = mix(k, INK, step(d, .80)); k = mix(k, AZURE, step(d, .70)); k = mix(k, INK, step(d, .47)); k = mix(k, SKY, step(d, .39)); k = mix(k, INK, step(d, .20));
   return mix(k, IVORY, step(.5, letter));
 }
-/* The opening: the portrait and the name share one set of rings. Alpha says how much of the thread is the photo. */
-vec4 opening(float x, float face, vec3 y, vec2 q){
-  float letter = step(.5, texture2D(uName, vec2(x, y.y)).r);
-  vec4 photo = texture2D(uPhoto, vec2(face, y.z));
-  vec3 k = motif(texture2D(uShape, vec2(x, y.x)).r, 0., q);
-  k = k * (1. - photo.a) + photo.rgb * vec3(1.02, 1.06, 1.14);
-  return vec4(mix(k, IVORY, letter), photo.a * (1. - letter));
-}
 /* Along a thread: v.x bleeds freely, v.y a little, v.z not at all. */
-vec4 strip(float x, float face, vec3 v){
+vec3 strip(float x, vec3 v){
   float k = floor(v.x); vec3 y = clamp(v - k, 0., 1.);
   vec2 q = vec2((x - .5) * uRes.x, (y.x - .5) * uRes.y) / min(uRes.x, uRes.y);
-  if (k < .5) return opening(x, face, y, q);
-  return vec4(motif(texture2D(uLast, vec2(x, y.x)).r, texture2D(uLast, vec2(x, y.y)).r, q), 0.);
+  if (k < .5) return silk(q);
+  return motif(texture2D(uLast, vec2(x, y.x)).r, texture2D(uLast, vec2(x, y.y)).r, q);
 }
 
 void main(){
@@ -72,25 +64,23 @@ void main(){
   float moving = go * (1. - go) * 4.;
   float at = b + go;
   float loose = clamp(asp * .6, .26, 1.); /* narrow screens have small letters, so the dye bleeds less */
-  /* the dye bleeds along the threads everywhere but on the face, which stays sharp */
+  /* the dye bleeds along the threads */
   float drift = (own - .5) * (.003 + .05 * moving);
   float bleed = ((own - .5) + (bunch - .5)) * .030 * loose;
   float rest = (1. - w.y) * .95 + .025 + at + drift;
-  /* alpha marks the photo */
-  vec4 thread = strip(cx, mix(w.x, cx, step(.02, moving)), vec3(clamp(rest + bleed, 0., 1.999), rest + bleed * .2, rest));
-  vec3 col = thread.rgb; float photo = thread.a;
+  vec3 col = strip(cx, vec3(clamp(rest + bleed, 0., 1.999), rest + bleed * .2, rest));
 
   float px = uRes.x / uThreads, th = fract(w.x * uThreads) - .5;
   /* a fine rib, the weft and a slow sheen */
   float rib = smoothstep(1.4, 2.6, px);
   vec3 c = col;
-  c *= 1. - rib * th * th * mix(1.15, .7, photo * (1. - moving));
+  c *= 1. - rib * th * th * 1.15;
   c *= .965 + .035 * sin(uv.y * uRes.y * 1.6 + id * 3.14159);
   c *= .94 + .12 * own;
   float lx = slope * .55 + (uMouse.x - uv.x) * .5 * uPress;
   float sheen = pow(clamp(1. - abs(lx - .18), 0., 1.), 6.);
-  float shade = mix(.62, .80, photo) + mix(.42, .22, photo) * smoothstep(-1.5, .8, slope);
-  c = c * shade + (c * .55 + vec3(.09,.12,.17)) * sheen * mix(.55, .20, photo);
+  float shade = .62 + .42 * smoothstep(-1.5, .8, slope);
+  c = c * shade + (c * .55 + vec3(.09,.12,.17)) * sheen * .55;
   c *= 1. + moving * .26;
 
   float vg = length((uv - .5) * vec2(.8, .9)); c *= 1. - vg * vg * .6;

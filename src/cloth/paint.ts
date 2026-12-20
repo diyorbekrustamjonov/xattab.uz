@@ -129,38 +129,3 @@ export function lettering(lines: string[], width: number, height: number) {
     });
   });
 }
-
-/** Beside the portrait on a wide screen, across the chest on a tall one. */
-function beside(w: number, h: number): Box {
-  if (h > w) return { x: w * 0.06, y: h * 0.4, width: w * 0.88, height: h * 0.17 };
-  return { x: w * 0.045, y: h * 0.2, width: w * 0.5, height: h * 0.44 };
-}
-
-/** Where the cut-out stands: on the right of a wide screen, at the top of a tall one. */
-function stand(c: CanvasRenderingContext2D, cut: HTMLImageElement, w: number, h: number) {
-  const tall = h > w;
-  const side = tall ? Math.min(w * 0.98, h * 0.44) : Math.min(h * 0.9, w * 0.56);
-  const x = w * (tall ? 0.5 : 0.765) - side / 2;
-  const y = tall ? h * 0.07 : h - side;
-  c.imageSmoothingQuality = "high";
-  c.drawImage(cut, x, y, side, side);
-  // The photo ends at the chest; its last row runs on to the edge of the screen.
-  const end = Math.floor(y + side) - 1;
-  if (end < h) c.drawImage(cut, 0, cut.naturalHeight - 2, cut.naturalWidth, 1, x, end, side, h - end);
-}
-
-/** The opening: the photo, the name, and the one shape the two of them make for the rings to follow. */
-export function opening(cut: HTMLImageElement, name: string[], width: number, height: number, sharp: number) {
-  const k = Math.min(sharp, 1800 / Math.max(width, height));
-  const c = context(Math.round(width * k), Math.round(height * k));
-  const ready = cut.naturalWidth > 0;
-  if (ready) stand(c, cut, c.canvas.width, c.canvas.height);
-  return {
-    photo: c.canvas,
-    name: field(width, height, (f, w, h) => write(f, name, beside(w, h))),
-    shape: field(width, height, (f, w, h) => {
-      if (ready) stand(f, cut, w, h);
-      write(f, name, beside(w, h));
-    }),
-  };
-}
