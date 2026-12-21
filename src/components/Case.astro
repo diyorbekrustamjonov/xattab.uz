@@ -2,7 +2,9 @@
 import { Image } from "astro:assets";
 import { anchor, figures, type Project, readOn } from "../data/site";
 import { topTint } from "../data/tint";
+import GlobeMark from "./GlobeMark.astro";
 import Logo from "./Logo.astro";
+import TelegramMark from "./TelegramMark.astro";
 
 interface Props {
   project: Project;
@@ -51,6 +53,8 @@ const numbers = figures(project.name);
       {
         project.links.map((link) => (
           <a href={link.url} target="_blank" rel="noopener">
+            {link.url.startsWith("https://t.me/") && <TelegramMark />}
+            {link.url === project.links[0].url && <GlobeMark />}
             {link.label}
           </a>
         ))
