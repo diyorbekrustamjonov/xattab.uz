@@ -118,21 +118,21 @@ h2 {
   -webkit-backdrop-filter: blur(14px) saturate(1.6);
 }
 
-.nav[data-light] nav {
+.nav nav[data-light] {
   border-color: rgb(10 16 51 / 0.08);
   background: rgb(10 16 51 / 0.04);
 }
 
-.nav[data-light] nav a {
+.nav nav[data-light] a {
   color: var(--grey);
 }
 
-.nav[data-light] nav a:hover {
+.nav nav[data-light] a:hover {
   background: rgb(10 16 51 / 0.06);
   color: var(--ink);
 }
 
-.nav[data-light] nav a[aria-current] {
+.nav nav[data-light] a[aria-current] {
   background: var(--ink);
   color: #fff;
 }
@@ -345,26 +345,38 @@ h2 {
   content: "";
 }
 
-/* What the products carry, in three short figures under the line. */
-.tally {
+/* The products as app icons on a home screen: each one leads to its case. */
+.apps {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 22px;
-  margin-top: 16px;
-  color: rgb(255 255 255 / 0.66);
-  font-size: 15px;
+  gap: 22px;
+  margin-top: 22px;
 }
 
-.tally li + li {
-  padding-left: 22px;
-  border-left: 1px solid rgb(255 255 255 / 0.2);
+.apps a {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  color: rgb(255 255 255 / 0.82);
+  font-size: 13px;
+  font-weight: 550;
+  text-decoration: none;
+  transition: color 200ms var(--ease);
 }
 
-.tally strong {
-  margin-right: 4px;
+.apps .logo {
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.12),
+    0 10px 24px rgb(0 0 0 / 0.4);
+  transition: translate 200ms var(--ease);
+}
+
+.apps a:hover {
   color: #fff;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
+}
+
+.apps a:hover .logo {
+  translate: 0 -3px;
 }
 
 .woven .dock-actions {
@@ -1516,32 +1528,20 @@ main {
     line-height: 1.2;
     text-wrap: balance;
   }
-  /* Three figures in three columns, each number over its words. */
-  .tally {
-    display: grid;
-    grid-template-columns: repeat(3, auto);
-    justify-content: start;
-    gap: 0 18px;
-    margin-top: 14px;
-    font-size: 12px;
-    line-height: 1.3;
-  }
-  .tally li + li {
-    padding-left: 18px;
-  }
-  .tally strong {
-    display: block;
-    font-size: 19px;
-  }
-  .nav .wide {
+  /* One line and the icons say it: the small caption would be one text too many. */
+  .woven .first .eyebrow {
     display: none;
   }
-  .nav nav a {
-    padding-inline: 12px;
+  .apps {
+    justify-content: space-between;
+    margin-top: 18px;
   }
-  .mark::before {
-    width: 22px;
-    height: 22px;
+  /* The portrait grows with the height left over the words, so a tall screen has no empty silk. */
+  .woven .face {
+    --face: clamp(min(100vw, 60lvh), 100lvh - 400px, 140vw);
+    top: max(64px, 100lvh - var(--face) * 0.9 - 370px);
+    width: var(--face);
+    max-width: none;
   }
   .woven .beat {
     padding-bottom: max(28px, env(safe-area-inset-bottom));
@@ -1568,8 +1568,222 @@ main {
   }
 }
 
+/* The page on a phone, laid out for one thumb: the sections in a bar at the bottom, the products as
+   cards to swipe, every row of three figures on one line. */
+@media (max-width: 560px) {
+  .nav {
+    height: 60px;
+  }
+  .mark::before {
+    width: 24px;
+    height: 24px;
+  }
+  /* The blur sits on a layer of its own: on the header itself it would hold the fixed bar inside. */
+  .nav[data-light] {
+    background: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .nav[data-light]::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgb(255 255 255 / 0.88);
+    backdrop-filter: blur(14px) saturate(1.6);
+    -webkit-backdrop-filter: blur(14px) saturate(1.6);
+    content: "";
+  }
+  .nav nav {
+    position: fixed;
+    right: 16px;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    left: 16px;
+    background: rgb(10 16 51 / 0.72);
+    box-shadow: 0 12px 32px rgb(2 6 30 / 0.28);
+    transition:
+      translate 320ms var(--ease),
+      opacity 240ms var(--ease),
+      visibility 0s;
+  }
+  .nav nav[data-light] {
+    background: rgb(255 255 255 / 0.86);
+  }
+  .nav nav a {
+    flex: 1 1 auto;
+    padding: 13px 8px;
+    text-align: center;
+  }
+  /* The opening has its own two buttons, so the bar waits below the screen until it is left. */
+  .woven:has(.first[data-on]) .nav nav {
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 80px;
+    transition-delay: 0s, 0s, 320ms;
+  }
+  .woven .opening {
+    height: 118lvh;
+  }
+
+  /* The products in one row that snaps card by card; the edge of the next one shows. */
+  .cases:not(.one) {
+    grid-template-rows: repeat(6, auto);
+    grid-template-columns: none;
+    grid-auto-columns: 88%;
+    grid-auto-flow: column;
+    gap: 0 12px;
+    margin: 0 calc(var(--pad) * -1);
+    padding-inline: var(--pad);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--pad);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .cases:not(.one)::-webkit-scrollbar {
+    display: none;
+  }
+  .cases:not(.one) .case,
+  .cases.one .case {
+    gap: 0;
+    padding-bottom: 0;
+    border: 1px solid var(--rule);
+    border-radius: 24px;
+    background: #fff;
+    overflow: hidden;
+    scroll-snap-align: start;
+  }
+  .cases .media {
+    border-radius: 0;
+  }
+  .cases .case-text > * {
+    margin-inline: 18px;
+  }
+  .cases .case .firm {
+    margin-top: 20px;
+  }
+  .case h3 {
+    font-size: 27px;
+  }
+  .case-text > p:not(.kind, .links, .read-on) {
+    font-size: 15.5px;
+    line-height: 1.5;
+  }
+  .numbers {
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+    gap: 0 12px;
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+  }
+  .numbers li {
+    padding: 0;
+    border: 0;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  .numbers strong {
+    font-size: 21px;
+  }
+  .read-on {
+    font-size: 12px;
+  }
+  .case dl {
+    gap: 8px 16px;
+    margin-top: 16px;
+    padding-top: 14px;
+    font-size: 13.5px;
+  }
+  .cases .links {
+    padding-block: 18px;
+  }
+  .links a {
+    flex: 1 1 auto;
+    padding-block: 14px;
+    text-align: center;
+  }
+
+  /* About reads as one column: the heading, the portrait, then the words. */
+  .about {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .about > div {
+    display: contents;
+  }
+  .about > div > * {
+    order: 2;
+  }
+  .about .head {
+    order: 0;
+    margin-bottom: 24px;
+  }
+  .about .naqsh {
+    order: 1;
+    width: 100%;
+    margin-bottom: 28px;
+    aspect-ratio: 1;
+  }
+  .about .made {
+    margin-top: 44px;
+  }
+  .made dl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 14px;
+  }
+  .made dt {
+    font-size: 34px;
+  }
+  .made dd {
+    font-size: 13px;
+  }
+
+  /* The word keeps inside the narrowest screens. */
+  .contact .hello {
+    font-size: min(112px, 28.7vw);
+  }
+  /* Room for the bar under the last line. */
+  .woven .contact,
+  .contact {
+    padding-bottom: calc(92px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 350px) {
+  .woven .dock-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .woven .first .button {
+    gap: 6px;
+    font-size: 13px;
+  }
+  .numbers {
+    gap: 0 8px;
+  }
+  .numbers li {
+    font-size: 11px;
+  }
+  .numbers strong {
+    font-size: 17px;
+  }
+  .nav nav {
+    right: 10px;
+    left: 10px;
+    font-size: 13px;
+  }
+}
+
 /* A short phone: the portrait and the name need the room more than the text does. */
 @media (max-width: 560px) and (max-height: 720px) {
+  .woven .face {
+    --face: min(80vw, 46lvh);
+  }
+  .apps .logo {
+    width: 48px;
+    height: 48px;
+  }
   .woven .dock {
     gap: 14px;
   }

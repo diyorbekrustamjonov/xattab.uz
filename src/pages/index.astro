@@ -11,19 +11,7 @@ import Logo from "../components/Logo.astro";
 import Naqsh from "../components/Naqsh.astro";
 import Seo from "../components/Seo.astro";
 import TelegramMark from "../components/TelegramMark.astro";
-import {
-  about,
-  anchor,
-  community,
-  contacts,
-  jobs,
-  period,
-  profile,
-  projects,
-  reach,
-  roughly,
-  span,
-} from "../data/site";
+import { about, anchor, community, contacts, jobs, period, profile, projects, span } from "../data/site";
 
 const [telegram, ...others] = contacts;
 const project = (name: string) => {
@@ -48,7 +36,7 @@ for (const name of jobs.flatMap((job) => job.work ?? [])) project(name);
     <header class="nav">
       <a class="mark" href="#top">xattab</a>
       <nav aria-label="Sections">
-        <a class="wide" href="#experience">Experience</a>
+        <a href="#experience">Experience</a>
         <a href="#work">Work</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
@@ -76,16 +64,15 @@ for (const name of jobs.flatMap((job) => job.work ?? [])) project(name);
             <div>
               <p class="eyebrow">{profile.now}</p>
               <p>{profile.short}</p>
-              <ul class="tally">
-                <li>
-                  <strong>{projects.length}</strong> products live
-                </li>
-                <li>
-                  <strong>{roughly(reach.orders)}</strong> orders and payments
-                </li>
-                <li>
-                  <strong>{roughly(reach.users)}</strong> users
-                </li>
+              <ul class="apps" aria-label="Products I built">
+                {projects.map(({ name, logo }) => (
+                  <li>
+                    <a href={`#${anchor(name)}`}>
+                      <Logo name={name} logo={logo} size={56} />
+                      {name}
+                    </a>
+                  </li>
+                ))}
               </ul>
             </div>
             <div class="dock-actions">

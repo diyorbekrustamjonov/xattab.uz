@@ -119,19 +119,6 @@ export function roughly(n: number) {
 
 const starpayOrders = figure("StarPay", "orders delivered");
 
-/** Across the products: every order and payment they carried, and everyone who signed up. */
-export const reach = {
-  orders:
-    starpayOrders +
-    figure("AllSim", "orders delivered") +
-    figure("iFragment", "orders delivered") +
-    figure("SplitPay", "payments split"),
-  users:
-    figure("StarPay", "users in the bot") +
-    figure("AllSim", "users in the bot") +
-    figure("SplitPay", "paying customers"),
-};
-
 export const profile = {
   name: "Diyorbek Rustamjonov",
   now: "Product engineer in Tashkent",
