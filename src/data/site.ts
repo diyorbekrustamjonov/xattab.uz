@@ -6,7 +6,6 @@ import ifragmentLogo from "../assets/logos/ifragment.webp";
 import paymeLogo from "../assets/logos/payme.webp";
 import splitpayLogo from "../assets/logos/splitpay.webp";
 import starpayLogo from "../assets/logos/starpay.webp";
-import telecorpLogo from "../assets/logos/telecorp.webp";
 import allsimDesktop from "../assets/work/allsim-desktop.webp";
 import allsimPhone from "../assets/work/allsim-phone.webp";
 import ecmaDesktop from "../assets/work/ecma-desktop.webp";
@@ -17,8 +16,6 @@ import splitpayDesktop from "../assets/work/splitpay-desktop.webp";
 import splitpayPhone from "../assets/work/splitpay-phone.webp";
 import starpayDesktop from "../assets/work/starpay-desktop.webp";
 import starpayPhone from "../assets/work/starpay-phone.webp";
-import telecorpDesktop from "../assets/work/telecorp-desktop.webp";
-import telecorpPhone from "../assets/work/telecorp-phone.webp";
 import stats from "./stats.json";
 
 export interface Link {
@@ -139,7 +136,7 @@ export const profile = {
   career: "Seven years in software. At Payme since 2022, with my own products at Buzzi alongside.",
   title: "Diyorbek Rustamjonov - product engineer, building from zero",
   description:
-    "Product engineer in Tashkent. I build products end to end, from the idea and the data model to the Mini App, the payments and the servers: StarPay, AllSim, iFragment, SplitPay, TeleCorp. At Payme since 2022.",
+    "Product engineer in Tashkent. I build products end to end, from the idea and the data model to the Mini App, the payments and the servers: StarPay, AllSim, iFragment, SplitPay. At Payme since 2022.",
   line: "I build products from zero to paying customers: the backend, Telegram bots and Mini Apps, payments, and the servers they run on.",
 };
 
@@ -156,7 +153,7 @@ export const jobs: Job[] = [
     company: "Buzzi",
     logo: buzziLogo,
     role: "My own product studio, with a small team",
-    text: "Where my own products live. I lead a small team of developers and build alongside them: StarPay, AllSim, iFragment and SplitPay, from zero to the APIs, Telegram bots, Mini Apps, admin panels and the servers they run on.",
+    text: "Where my own products live. I lead a small team of developers and build with them. StarPay, AllSim, iFragment and SplitPay, made from zero: the APIs, Telegram bots, Mini Apps, admin panels and the servers they run on.",
     work: ["StarPay", "AllSim", "iFragment", "SplitPay"],
   },
   {
@@ -202,21 +199,6 @@ export const projects: Project[] = [
     host: "allsim.uz",
     desktop: allsimDesktop,
     phone: allsimPhone,
-  },
-  {
-    name: "TeleCorp",
-    logo: telecorpLogo,
-    kind: "AI assistant for work chats",
-    text: "Watches a company's Telegram groups and notices partner questions nobody has answered. First it reminds the person responsible, then it tells their manager.",
-    facts: [
-      ["Role", "Designed and built end to end"],
-      ["Since", "2026"],
-      ["Built with", "NestJS, Fastify, Prisma, PostgreSQL, MTProto, Next.js"],
-    ],
-    links: [{ label: "v2.telecorp.uz", url: "https://v2.telecorp.uz/ru" }],
-    host: "v2.telecorp.uz",
-    desktop: telecorpDesktop,
-    phone: telecorpPhone,
   },
   {
     name: "SplitPay",
@@ -272,7 +254,7 @@ export const community: Project = {
 export const about = {
   text: [
     "I build products, not only their backend. I take an idea all the way to the first paying customer, and I work on every part of the path myself.",
-    `StarPay started that way in 2026 and has delivered more than ${(Math.floor(starpayOrders / 1000) * 1000).toLocaleString("en-US")} orders since. AllSim, iFragment, SplitPay and TeleCorp were built the same way, from an empty repository.`,
+    `StarPay started that way in 2026 and has delivered more than ${(Math.floor(starpayOrders / 1000) * 1000).toLocaleString("en-US")} orders since. AllSim, iFragment and SplitPay were built the same way, from an empty repository.`,
     "At Payme I learned the other half: money that must never be charged twice, and a system that has to stay up for millions of people every day.",
   ],
   /** The path a product takes, every step of it mine. */
@@ -286,7 +268,7 @@ export const about = {
   label: {
     title: "Made of",
     parts: [
-      ["5", "products built from zero"],
+      [String(projects.length), "products live in production"],
       [roughly(starpayOrders), "StarPay orders delivered"],
       ["4", "years of payments at Payme"],
     ],
