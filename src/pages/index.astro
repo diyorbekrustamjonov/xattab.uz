@@ -9,7 +9,19 @@ import ContactIcon from "../components/ContactIcon.astro";
 import Label from "../components/Label.astro";
 import Logo from "../components/Logo.astro";
 import TelegramMark from "../components/TelegramMark.astro";
-import { about, anchor, community, contacts, jobs, period, profile, projects, span } from "../data/site";
+import {
+  about,
+  anchor,
+  community,
+  contacts,
+  jobs,
+  period,
+  profile,
+  projects,
+  reach,
+  roughly,
+  span,
+} from "../data/site";
 
 const [telegram, ...others] = contacts;
 const current = jobs.filter((job) => !job.to);
@@ -85,6 +97,17 @@ const person = {
             <div>
               <p class="eyebrow">{profile.now}</p>
               <p>{profile.short}</p>
+              <ul class="tally">
+                <li>
+                  <strong>{projects.length}</strong> products live
+                </li>
+                <li>
+                  <strong>{roughly(reach.orders)}</strong> orders and payments
+                </li>
+                <li>
+                  <strong>{roughly(reach.users)}</strong> users
+                </li>
+              </ul>
             </div>
             <div class="dock-actions">
               <a class="button" href="#work">See the work</a>

@@ -19,6 +19,7 @@ import starpayDesktop from "../assets/work/starpay-desktop.webp";
 import starpayPhone from "../assets/work/starpay-phone.webp";
 import telecorpDesktop from "../assets/work/telecorp-desktop.webp";
 import telecorpPhone from "../assets/work/telecorp-phone.webp";
+import stats from "./stats.json";
 
 export interface Link {
   label: string;
@@ -82,9 +83,54 @@ export interface Project {
   desktop: ImageMetadata;
   phone: ImageMetadata;
   logo?: ImageMetadata;
-  /** Figures from the product's own data, with the day they were read. */
-  numbers?: { figure: string; what: string }[];
 }
+
+/** A figure read from a product's production database by `pnpm stats`. */
+export interface Figure {
+  value: number;
+  what: string;
+}
+
+const live = stats.products as Record<string, Figure[]>;
+
+/** The live figures of a product, if `pnpm stats` reads it. */
+export function figures(name: string): Figure[] | undefined {
+  return live[name];
+}
+
+function figure(name: string, what: string) {
+  const found = live[name]?.find((f) => f.what === what);
+  if (!found) throw new Error(`No figure "${what}" for ${name} in stats.json`);
+  return found.value;
+}
+
+/** The day the live figures were read, as "21 Dec 2026", Tashkent time. */
+export const readOn = new Date(stats.readAt).toLocaleDateString("en-GB", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "Asia/Tashkent",
+});
+
+/** 43,038 as "43K+", for a figure in passing; under a thousand as it is. */
+export function roughly(n: number) {
+  return n < 1000 ? n.toLocaleString("en-US") : `${Math.floor(n / 1000)}K+`;
+}
+
+const starpayOrders = figure("StarPay", "orders delivered");
+
+/** Across the products: every order and payment they carried, and everyone who signed up. */
+export const reach = {
+  orders:
+    starpayOrders +
+    figure("AllSim", "orders delivered") +
+    figure("iFragment", "orders delivered") +
+    figure("SplitPay", "payments split"),
+  users:
+    figure("StarPay", "users in the bot") +
+    figure("AllSim", "users in the bot") +
+    figure("SplitPay", "paying customers"),
+};
 
 export const profile = {
   name: "Diyorbek Rustamjonov",
@@ -129,11 +175,6 @@ export const projects: Project[] = [
     kind: "Telegram Mini App, bot and API",
     text: "Telegram Stars, Premium and gifts for Uzbek so'm. A buyer picks a product and a recipient, pays with Click, Payme or a saved card, and StarPay delivers it. I designed and built it from zero, and a second brand, YulduzPay, grew out of the same code.",
     // Read from the production database on 20 December 2026: completed orders, test orders left out.
-    numbers: [
-      { figure: "42,891", what: "orders delivered" },
-      { figure: "16,848", what: "paying customers" },
-      { figure: "160,367", what: "users in the bot" },
-    ],
     facts: [
       ["Role", "Designed and built end to end, from zero"],
       ["Live since", "June 2026"],
@@ -231,7 +272,7 @@ export const community: Project = {
 export const about = {
   text: [
     "I build products, not only their backend. I take an idea all the way to the first paying customer, and I do every part of the path myself.",
-    "StarPay started that way in 2026 and has delivered more than 42,000 orders since. AllSim, iFragment, SplitPay and TeleCorp were built the same way, from an empty repository.",
+    `StarPay started that way in 2026 and has delivered more than ${(Math.floor(starpayOrders / 1000) * 1000).toLocaleString("en-US")} orders since. AllSim, iFragment, SplitPay and TeleCorp were built the same way, from an empty repository.`,
     "At Payme I learned the other half: money that must never be charged twice, and a system that has to stay up for millions of people every day.",
   ],
   /** The path a product takes, every step of it mine. */
@@ -246,7 +287,7 @@ export const about = {
     title: "Made of",
     parts: [
       ["5", "products built from zero"],
-      ["42K+", "StarPay orders delivered"],
+      [roughly(starpayOrders), "StarPay orders delivered"],
       ["4", "years of payments at Payme"],
     ],
     care: [

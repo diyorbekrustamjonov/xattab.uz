@@ -342,6 +342,28 @@ h2 {
   content: "";
 }
 
+/* What the products carry, in three short figures under the line. */
+.tally {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 16px;
+  color: rgb(255 255 255 / 0.66);
+  font-size: 15px;
+}
+
+.tally li + li {
+  padding-left: 22px;
+  border-left: 1px solid rgb(255 255 255 / 0.2);
+}
+
+.tally strong {
+  margin-right: 4px;
+  color: #fff;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
 .woven .dock-actions {
   flex: none;
 }
@@ -940,6 +962,25 @@ main {
 }
 
 /* A case's own figures, read from its data. */
+.read-on {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  color: var(--grey);
+  font-size: 13px;
+}
+
+/* A green dot: these figures come from the running product, not from a slide. */
+.read-on::before {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #16a34a;
+  box-shadow: 0 0 0 3px rgb(22 163 74 / 0.18);
+  content: "";
+}
+
 .numbers {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr));
@@ -1359,6 +1400,23 @@ main {
     font-size: 21px;
     line-height: 1.2;
     text-wrap: balance;
+  }
+  /* Three figures in three columns, each number over its words. */
+  .tally {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+    gap: 0 18px;
+    margin-top: 14px;
+    font-size: 12px;
+    line-height: 1.3;
+  }
+  .tally li + li {
+    padding-left: 18px;
+  }
+  .tally strong {
+    display: block;
+    font-size: 19px;
   }
   .nav .wide {
     display: none;

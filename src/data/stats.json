@@ -1,0 +1,61 @@
+{
+  "readAt": "2026-12-21T12:22:05.540Z",
+  "products": {
+    "StarPay": [
+      {
+        "value": 43038,
+        "what": "orders delivered"
+      },
+      {
+        "value": 16885,
+        "what": "paying customers"
+      },
+      {
+        "value": 160732,
+        "what": "users in the bot"
+      }
+    ],
+    "AllSim": [
+      {
+        "value": 1056,
+        "what": "orders delivered"
+      },
+      {
+        "value": 793,
+        "what": "paying customers"
+      },
+      {
+        "value": 14993,
+        "what": "users in the bot"
+      }
+    ],
+    "SplitPay": [
+      {
+        "value": 20094,
+        "what": "payments split"
+      },
+      {
+        "value": 4957,
+        "what": "paying customers"
+      },
+      {
+        "value": 6,
+        "what": "platforms connected"
+      }
+    ],
+    "iFragment": [
+      {
+        "value": 812,
+        "what": "orders delivered"
+      },
+      {
+        "value": 71800,
+        "what": "Stars delivered"
+      },
+      {
+        "value": 6,
+        "what": "partner shops"
+      }
+    ]
+  }
+}

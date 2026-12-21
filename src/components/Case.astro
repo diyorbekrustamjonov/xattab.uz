@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import { anchor, type Project } from "../data/site";
+import { anchor, figures, type Project, readOn } from "../data/site";
 import { topTint } from "../data/tint";
 import Logo from "./Logo.astro";
 
@@ -9,6 +9,7 @@ interface Props {
 }
 const { project } = Astro.props;
 const tint = await topTint(project.phone);
+const numbers = figures(project.name);
 ---
 
 <article class="case" id={anchor(project.name)}>
@@ -22,15 +23,18 @@ const tint = await topTint(project.phone);
     </div>
     <p>{project.text}</p>
     {
-      project.numbers && (
-        <ul class="numbers">
-          {project.numbers.map(({ figure, what }) => (
-            <li>
-              <strong>{figure}</strong>
-              {what}
-            </li>
-          ))}
-        </ul>
+      numbers && (
+        <div class="live-figures">
+          <ul class="numbers">
+            {numbers.map(({ value, what }) => (
+              <li>
+                <strong>{value.toLocaleString("en-US")}</strong>
+                {what}
+              </li>
+            ))}
+          </ul>
+          <p class="read-on">Live from the production database, read {readOn}</p>
+        </div>
       )
     }
     <dl>
