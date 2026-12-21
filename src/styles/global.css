@@ -332,12 +332,13 @@ h2 {
   letter-spacing: 0.1em;
 }
 
+/* The dot and its halo drawn inside one box, so the halo lines up with the text below. */
 .woven .first .eyebrow::before {
-  width: 7px;
-  height: 7px;
+  flex: none;
+  width: 15px;
+  height: 15px;
   border-radius: 50%;
-  background: var(--sky);
-  box-shadow: 0 0 0 4px rgb(77 166 255 / 0.22);
+  background: radial-gradient(circle, var(--sky) 3.5px, rgb(77 166 255 / 0.22) 4px);
   content: "";
 }
 
@@ -349,6 +350,7 @@ h2 {
 .button.telegram {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
   padding-left: 14px;
 }
@@ -582,16 +584,6 @@ main {
   background: url("/ikat-line.svg") 0 0 / auto 12px repeat-x;
 }
 
-.jobs.before {
-  margin-top: 56px;
-}
-
-.jobs.before > li {
-  padding-top: 20px;
-  border-top: 1px solid #d5dceb;
-  background: none;
-}
-
 .jobs .when {
   display: flex;
   flex-wrap: wrap;
@@ -620,6 +612,16 @@ main {
   background: currentColor;
   content: "";
   animation: beat 2.4s var(--ease) infinite;
+}
+
+/* A finished job: the same badge, quiet and still. */
+.live.past {
+  background: #eef1f7;
+  color: var(--grey);
+}
+
+.live.past::before {
+  animation: none;
 }
 
 @keyframes beat {
@@ -1042,6 +1044,41 @@ main {
   color: var(--grey);
 }
 
+/* Every step a product takes, numbered, each one done by me. */
+.path {
+  max-width: 34em;
+  margin-top: 32px;
+  counter-reset: step;
+}
+
+.path li {
+  display: grid;
+  grid-template-columns: 2.4em 7.5em minmax(0, 1fr);
+  align-items: baseline;
+  padding-block: 12px;
+  border-top: 1px solid var(--rule);
+  color: var(--grey);
+  font-size: 15px;
+  counter-increment: step;
+}
+
+.path li:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.path li::before {
+  color: var(--cobalt);
+  font-size: 12px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  content: counter(step, decimal-leading-zero);
+}
+
+.path strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
 .stack {
   display: flex;
   flex-wrap: wrap;
@@ -1310,10 +1347,18 @@ main {
 }
 
 @media (max-width: 560px) {
+  /* On a phone the lines and the buttons sit under a thin rule, apart from the name. */
   .woven .dock {
     flex-direction: column;
     align-items: stretch;
     gap: 20px;
+    padding-top: 18px;
+    border-top: 1px solid rgb(255 255 255 / 0.14);
+  }
+  .woven .first p {
+    font-size: 21px;
+    line-height: 1.2;
+    text-wrap: balance;
   }
   .nav .wide {
     display: none;
@@ -1340,6 +1385,13 @@ main {
     padding-inline: 8px;
     font-size: 12px;
     text-align: center;
+  }
+  .woven .first .button.telegram {
+    gap: 8px;
+  }
+  .woven .first .telegram-mark {
+    width: 22px;
+    height: 22px;
   }
 }
 

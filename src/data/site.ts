@@ -3,7 +3,6 @@ import allsimLogo from "../assets/logos/allsim.webp";
 import buzziLogo from "../assets/logos/buzzi.webp";
 import ecmaLogo from "../assets/logos/ecma.webp";
 import ifragmentLogo from "../assets/logos/ifragment.webp";
-import myuzbekistanLogo from "../assets/logos/myuzbekistan.webp";
 import paymeLogo from "../assets/logos/payme.webp";
 import splitpayLogo from "../assets/logos/splitpay.webp";
 import starpayLogo from "../assets/logos/starpay.webp";
@@ -14,8 +13,6 @@ import ecmaDesktop from "../assets/work/ecma-desktop.webp";
 import ecmaPhone from "../assets/work/ecma-phone.webp";
 import ifragmentDesktop from "../assets/work/ifragment-desktop.webp";
 import ifragmentPhone from "../assets/work/ifragment-phone.webp";
-import myuzbekistanDesktop from "../assets/work/myuzbekistan-desktop.webp";
-import myuzbekistanPhone from "../assets/work/myuzbekistan-phone.webp";
 import splitpayDesktop from "../assets/work/splitpay-desktop.webp";
 import splitpayPhone from "../assets/work/splitpay-phone.webp";
 import starpayDesktop from "../assets/work/starpay-desktop.webp";
@@ -91,13 +88,13 @@ export interface Project {
 
 export const profile = {
   name: "Diyorbek Rustamjonov",
-  now: "At Payme since 2022",
-  short: "Backend and DevOps engineer in Tashkent",
+  now: "Product engineer in Tashkent",
+  short: "I build products from zero to paying customers",
   career: "Seven years in software. At Payme since 2022, with my own products at Buzzi alongside.",
-  title: "Diyorbek Rustamjonov - Backend and DevOps engineer",
+  title: "Diyorbek Rustamjonov - product engineer, building from zero",
   description:
-    "Backend and DevOps engineer in Tashkent. At Payme since 2022. Builds payment systems, Telegram products and the servers they run on: StarPay, AllSim, My Uzbekistan, SplitPay, TeleCorp.",
-  line: "Backend and DevOps engineer in Tashkent. I build payment systems, Telegram products and the servers they run on.",
+    "Product engineer in Tashkent. I build products end to end, from the idea and the data model to the Mini App, the payments and the servers: StarPay, AllSim, iFragment, SplitPay, TeleCorp. At Payme since 2022.",
+  line: "I build products from zero to paying customers: the backend, Telegram bots and Mini Apps, payments, and the servers they run on.",
 };
 
 export const jobs: Job[] = [
@@ -149,21 +146,6 @@ export const projects: Project[] = [
     host: "starpay.uz",
     desktop: starpayDesktop,
     phone: starpayPhone,
-  },
-  {
-    name: "My Uzbekistan",
-    logo: myuzbekistanLogo,
-    kind: "Museums and tickets",
-    text: "Museums and monuments of Uzbekistan in one place: tickets online, opening hours, prices and the stories behind them. I have worked on it since the first backend and on the rebuilt version that replaced it.",
-    facts: [
-      ["Role", "Backend and DevOps"],
-      ["Since", "2025"],
-      ["Built with", "NestJS, Prisma, PostgreSQL, Next.js, Kubernetes"],
-    ],
-    links: [{ label: "myuzbekistan.uz", url: "https://myuzbekistan.uz/en" }],
-    host: "myuzbekistan.uz",
-    desktop: myuzbekistanDesktop,
-    phone: myuzbekistanPhone,
   },
   {
     name: "AllSim",
@@ -248,17 +230,30 @@ export const community: Project = {
 
 export const about = {
   text: [
-    "I work on the part of a product people only notice when it breaks: payments that must not be charged twice, orders that must arrive, servers that must stay up.",
-    "Most of it is TypeScript with NestJS and PostgreSQL, and Go where it fits. I usually own the whole path, from the data model to the deploy.",
+    "I build products, not only their backend. I take an idea all the way to the first paying customer, and I do every part of the path myself.",
+    "StarPay started that way in 2026 and has delivered more than 42,000 orders since. AllSim, iFragment, SplitPay and TeleCorp were built the same way, from an empty repository.",
+    "At Payme I learned the other half: money that must never be charged twice, and a system that has to stay up for millions of people every day.",
+  ],
+  /** The path a product takes, every step of it mine. */
+  path: [
+    ["Product", "the idea, the flows and the data model"],
+    ["Backend", "APIs, queues and PostgreSQL"],
+    ["Telegram", "bots and Mini Apps"],
+    ["Payments", "Click, Payme, Uzum and saved cards"],
+    ["Servers", "Docker, CI/CD, deploys and monitoring"],
   ],
   label: {
     title: "Made of",
     parts: [
+      ["5", "products built from zero"],
+      ["42K+", "StarPay orders delivered"],
       ["4", "years of payments at Payme"],
-      ["3,188", "GitHub contributions in a year"],
-      ["3", "languages: Uzbek, Russian, English"],
     ],
-    care: ["TypeScript, Go, NestJS, PostgreSQL, MongoDB", "Redis, Kafka, Docker, Kubernetes, Linux"],
+    care: [
+      "TypeScript, Go, NestJS, PostgreSQL, Redis",
+      "SvelteKit, Next.js, grammY, Telegram Mini Apps",
+      "Docker, Kubernetes, Kafka, Linux",
+    ],
     origin: "Made in Uzbekistan",
   },
 };
