@@ -1171,7 +1171,8 @@ main {
 .naqsh-face {
   align-self: end;
   justify-self: center;
-  width: 80%;
+  /* The full width, so the cut sides of the photo fall on the edges of the card. */
+  width: 100%;
   height: auto;
   filter: drop-shadow(0 18px 40px rgb(2 6 30 / 0.55));
 }
