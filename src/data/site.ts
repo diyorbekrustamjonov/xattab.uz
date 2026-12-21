@@ -2,27 +2,21 @@ import type { ImageMetadata } from "astro";
 import allsimLogo from "../assets/logos/allsim.webp";
 import buzziLogo from "../assets/logos/buzzi.webp";
 import ecmaLogo from "../assets/logos/ecma.webp";
-import globalSolutionsLogo from "../assets/logos/global-solutions.webp";
 import ifragmentLogo from "../assets/logos/ifragment.webp";
-import myuzbekistanLogo from "../assets/logos/myuzbekistan.webp";
 import paymeLogo from "../assets/logos/payme.webp";
 import splitpayLogo from "../assets/logos/splitpay.webp";
 import starpayLogo from "../assets/logos/starpay.webp";
-import telecorpLogo from "../assets/logos/telecorp.webp";
 import allsimDesktop from "../assets/work/allsim-desktop.webp";
 import allsimPhone from "../assets/work/allsim-phone.webp";
 import ecmaDesktop from "../assets/work/ecma-desktop.webp";
 import ecmaPhone from "../assets/work/ecma-phone.webp";
 import ifragmentDesktop from "../assets/work/ifragment-desktop.webp";
 import ifragmentPhone from "../assets/work/ifragment-phone.webp";
-import myuzbekistanDesktop from "../assets/work/myuzbekistan-desktop.webp";
-import myuzbekistanPhone from "../assets/work/myuzbekistan-phone.webp";
 import splitpayDesktop from "../assets/work/splitpay-desktop.webp";
 import splitpayPhone from "../assets/work/splitpay-phone.webp";
 import starpayDesktop from "../assets/work/starpay-desktop.webp";
 import starpayPhone from "../assets/work/starpay-phone.webp";
-import telecorpDesktop from "../assets/work/telecorp-desktop.webp";
-import telecorpPhone from "../assets/work/telecorp-phone.webp";
+import stats from "./stats.json";
 
 export interface Link {
   label: string;
@@ -86,19 +80,67 @@ export interface Project {
   desktop: ImageMetadata;
   phone: ImageMetadata;
   logo?: ImageMetadata;
-  /** Figures from the product's own data, with the day they were read. */
-  numbers?: { figure: string; what: string }[];
 }
+
+/** A figure read from a product's production database by `pnpm stats`. */
+export interface Figure {
+  value: number;
+  what: string;
+}
+
+const live = stats.products as Record<string, Figure[]>;
+
+/** The live figures of a product, if `pnpm stats` reads it. */
+export function figures(name: string): Figure[] | undefined {
+  return live[name];
+}
+
+function figure(name: string, what: string) {
+  const found = live[name]?.find((f) => f.what === what);
+  if (!found) throw new Error(`No figure "${what}" for ${name} in stats.json`);
+  return found.value;
+}
+
+/** The day the live figures were read, as "21 Dec 2026", Tashkent time. */
+/** When `pnpm stats` last read the figures, as an ISO time. */
+export const readAt: string = stats.readAt;
+
+export const readOn = new Date(stats.readAt).toLocaleDateString("en-GB", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "Asia/Tashkent",
+});
+
+/** 43,038 as "43K+", for a figure in passing; under a thousand as it is. */
+export function roughly(n: number) {
+  return n < 1000 ? n.toLocaleString("en-US") : `${Math.floor(n / 1000)}K+`;
+}
+
+const starpayOrders = figure("StarPay", "orders delivered");
+
+/** Across the products: every order and payment they carried, and everyone who signed up. */
+export const reach = {
+  orders:
+    starpayOrders +
+    figure("AllSim", "orders delivered") +
+    figure("iFragment", "orders delivered") +
+    figure("SplitPay", "payments split"),
+  users:
+    figure("StarPay", "users in the bot") +
+    figure("AllSim", "users in the bot") +
+    figure("SplitPay", "paying customers"),
+};
 
 export const profile = {
   name: "Diyorbek Rustamjonov",
-  now: "At Payme since 2022",
-  short: "Backend and DevOps engineer in Tashkent",
-  career: "Seven years, four teams. At Payme since 2022, with Buzzi and Global Solutions alongside.",
-  title: "Diyorbek Rustamjonov - Backend and DevOps engineer",
+  now: "Product engineer in Tashkent",
+  short: "I build products from zero to paying customers",
+  career: "Seven years in software. At Payme since 2022, and building pet projects with a team at Buzzi alongside.",
+  title: "Diyorbek Rustamjonov (xattab) - product engineer in Tashkent",
   description:
-    "Backend and DevOps engineer in Tashkent. At Payme since 2022. Builds payment systems, Telegram products and the servers they run on: StarPay, AllSim, My Uzbekistan, SplitPay, TeleCorp.",
-  line: "Backend and DevOps engineer in Tashkent. I build payment systems, Telegram products and the servers they run on.",
+    "Product engineer in Tashkent. I build Telegram Mini Apps, bots and payment products from zero: StarPay, AllSim, iFragment and SplitPay. At Payme since 2022.",
+  line: "I build products from zero to paying customers: the backend, Telegram bots and Mini Apps, payments, and the servers they run on.",
 };
 
 export const jobs: Job[] = [
@@ -113,24 +155,9 @@ export const jobs: Job[] = [
     from: "2026-03",
     company: "Buzzi",
     logo: buzziLogo,
-    role: "Backend and DevOps Engineer",
-    text: "StarPay, AllSim, iFragment and SplitPay: the APIs, Telegram bots, Mini Apps and admin panels, and the servers and deploys behind them.",
+    role: "Pet project studio, with a team",
+    text: "A studio for pet projects that I run with a small team of developers. We build them together from zero: StarPay, AllSim, iFragment and SplitPay, with their APIs, Telegram bots, Mini Apps, admin panels and the servers they run on.",
     work: ["StarPay", "AllSim", "iFragment", "SplitPay"],
-  },
-  {
-    from: "2025-05",
-    company: "Global Solutions",
-    logo: globalSolutionsLogo,
-    role: "Backend and DevOps Engineer",
-    text: "My Uzbekistan, where people buy museum tickets online. Before that, the backend of Panorama Airways.",
-    work: ["My Uzbekistan"],
-  },
-  {
-    from: "2019-04",
-    to: "2021-03",
-    company: "Diromm",
-    role: "Full Stack Developer",
-    text: "First job, in Andijan: Node.js services that fed both a mobile and a web app, and Vue on the front.",
   },
 ];
 
@@ -141,38 +168,18 @@ export const projects: Project[] = [
     kind: "Telegram Mini App, bot and API",
     text: "Telegram Stars, Premium and gifts for Uzbek so'm. A buyer picks a product and a recipient, pays with Click, Payme or a saved card, and StarPay delivers it. I designed and built it from zero, and a second brand, YulduzPay, grew out of the same code.",
     // Read from the production database on 20 December 2026: completed orders, test orders left out.
-    numbers: [
-      { figure: "42,891", what: "orders delivered" },
-      { figure: "16,848", what: "paying customers" },
-      { figure: "160,367", what: "users in the bot" },
-    ],
     facts: [
       ["Role", "Designed and built end to end, from zero"],
       ["Live since", "June 2026"],
       ["Built with", "NestJS, Prisma, PostgreSQL, Redis, grammY, SvelteKit"],
     ],
     links: [
-      { label: "starpay.uz", url: "https://starpay.uz" },
+      { label: "starpay.uz", url: "https://starpay.uz/en" },
       { label: "yulduzpay.uz", url: "https://yulduzpay.uz" },
     ],
     host: "starpay.uz",
     desktop: starpayDesktop,
     phone: starpayPhone,
-  },
-  {
-    name: "My Uzbekistan",
-    logo: myuzbekistanLogo,
-    kind: "Museums and tickets",
-    text: "Museums and monuments of Uzbekistan in one place: tickets online, opening hours, prices and the stories behind them. I have worked on it since the first backend and on the rebuilt version that replaced it.",
-    facts: [
-      ["Role", "Backend and DevOps at Global Solutions"],
-      ["Since", "2025"],
-      ["Built with", "NestJS, Prisma, PostgreSQL, Next.js, Kubernetes"],
-    ],
-    links: [{ label: "myuzbekistan.uz", url: "https://myuzbekistan.uz/en" }],
-    host: "myuzbekistan.uz",
-    desktop: myuzbekistanDesktop,
-    phone: myuzbekistanPhone,
   },
   {
     name: "AllSim",
@@ -190,21 +197,6 @@ export const projects: Project[] = [
     phone: allsimPhone,
   },
   {
-    name: "TeleCorp",
-    logo: telecorpLogo,
-    kind: "AI assistant for work chats",
-    text: "Watches a company's Telegram groups and notices partner questions nobody has answered. First it reminds the person responsible, then it tells their manager.",
-    facts: [
-      ["Role", "Designed and built end to end"],
-      ["Since", "2026"],
-      ["Built with", "NestJS, Fastify, Prisma, PostgreSQL, MTProto, Next.js"],
-    ],
-    links: [{ label: "v2.telecorp.uz", url: "https://v2.telecorp.uz/ru" }],
-    host: "v2.telecorp.uz",
-    desktop: telecorpDesktop,
-    phone: telecorpPhone,
-  },
-  {
     name: "SplitPay",
     logo: splitpayLogo,
     kind: "Split payments API",
@@ -214,7 +206,7 @@ export const projects: Project[] = [
       ["Since", "2026"],
       ["Built with", "NestJS, Prisma, PostgreSQL, BullMQ, Next.js"],
     ],
-    links: [{ label: "splitpay.buzzi.uz", url: "https://splitpay.buzzi.uz/ru" }],
+    links: [{ label: "splitpay.buzzi.uz", url: "https://splitpay.buzzi.uz/en" }],
     host: "splitpay.buzzi.uz",
     desktop: splitpayDesktop,
     phone: splitpayPhone,
@@ -257,17 +249,30 @@ export const community: Project = {
 
 export const about = {
   text: [
-    "I work on the part of a product people only notice when it breaks: payments that must not be charged twice, orders that must arrive, servers that must stay up.",
-    "Most of it is TypeScript with NestJS and PostgreSQL, and Go where it fits. I usually own the whole path, from the data model to the deploy.",
+    "I build products, not only their backend. I take an idea all the way to the first paying customer, and I work on every part of the path myself.",
+    `StarPay started that way in 2026 and has delivered more than ${(Math.floor(starpayOrders / 1000) * 1000).toLocaleString("en-US")} orders since. AllSim, iFragment and SplitPay were built the same way, from an empty repository.`,
+    "At Payme I learned the other half: money that must never be charged twice, and a system that has to stay up for millions of people every day.",
+  ],
+  /** The path a product takes, every step of it mine. */
+  path: [
+    ["Product", "the idea, the flows and the data model"],
+    ["Backend", "APIs, queues and PostgreSQL"],
+    ["Telegram", "bots and Mini Apps"],
+    ["Payments", "Click, Payme, Uzum and saved cards"],
+    ["Servers", "Docker, CI/CD, deploys and monitoring"],
   ],
   label: {
     title: "Made of",
     parts: [
+      [String(projects.length), "products live in production"],
+      [roughly(starpayOrders), "StarPay orders delivered"],
       ["4", "years of payments at Payme"],
-      ["3,188", "GitHub contributions in a year"],
-      ["3", "languages: Uzbek, Russian, English"],
     ],
-    care: ["TypeScript, Go, NestJS, PostgreSQL, MongoDB", "Redis, Kafka, Docker, Kubernetes, Linux"],
+    care: [
+      "TypeScript, Go, NestJS, PostgreSQL, Redis",
+      "SvelteKit, Next.js, grammY, Telegram Mini Apps",
+      "Docker, Kubernetes, Kafka, Linux",
+    ],
     origin: "Made in Uzbekistan",
   },
 };

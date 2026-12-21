@@ -8,27 +8,30 @@ import Case from "../components/Case.astro";
 import ContactIcon from "../components/ContactIcon.astro";
 import Label from "../components/Label.astro";
 import Logo from "../components/Logo.astro";
-import { about, anchor, community, contacts, jobs, period, profile, projects, span } from "../data/site";
+import Naqsh from "../components/Naqsh.astro";
+import Seo from "../components/Seo.astro";
+import TelegramMark from "../components/TelegramMark.astro";
+import {
+  about,
+  anchor,
+  community,
+  contacts,
+  jobs,
+  period,
+  profile,
+  projects,
+  reach,
+  roughly,
+  span,
+} from "../data/site";
 
 const [telegram, ...others] = contacts;
-const current = jobs.filter((job) => !job.to);
-const before = jobs.filter((job) => job.to);
 const project = (name: string) => {
   const found = projects.find((p) => p.name === name);
   if (!found) throw new Error(`No project named ${name}`);
   return found;
 };
 for (const name of jobs.flatMap((job) => job.work ?? [])) project(name);
-
-const person = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: profile.name,
-  jobTitle: "Backend and DevOps engineer",
-  url: Astro.site,
-  address: { "@type": "PostalAddress", addressLocality: "Tashkent", addressCountry: "UZ" },
-  sameAs: contacts.filter((c) => c.url.startsWith("https")).map((c) => c.url),
-};
 ---
 
 <!doctype html>
@@ -36,18 +39,7 @@ const person = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>{profile.title}</title>
-    <meta name="description" content={profile.description} />
-    <link rel="canonical" href={Astro.site} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#020409" />
-    <meta property="og:type" content="profile" />
-    <meta property="og:url" content={Astro.site} />
-    <meta property="og:title" content={profile.title} />
-    <meta property="og:description" content={profile.line} />
-    <meta property="og:image" content={new URL("/og.jpg", Astro.site)} />
-    <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />
+    <Seo />
   </head>
   <body>
     <a class="skip" href="#experience">Skip to content</a>
@@ -84,10 +76,27 @@ const person = {
             <div>
               <p class="eyebrow">{profile.now}</p>
               <p>{profile.short}</p>
+              <ul class="tally">
+                <li>
+                  <strong>{projects.length}</strong> products live
+                </li>
+                <li>
+                  <strong>{roughly(reach.orders)}</strong> orders and payments
+                </li>
+                <li>
+                  <strong>{roughly(reach.users)}</strong> users
+                </li>
+              </ul>
             </div>
             <div class="dock-actions">
-              <a class="button" href="#work">See the work</a>
-              <a class="button glass" href={telegram.url} target="_blank" rel="noopener">Telegram</a>
+              <a class="button" href="#work">
+                See the work
+                <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v11M3.5 9 8 13.5 12.5 9" /></svg>
+              </a>
+              <a class="button glass telegram" href={telegram.url} target="_blank" rel="noopener">
+                <TelegramMark />
+                Message me
+              </a>
             </div>
           </div>
         </div>
@@ -101,11 +110,11 @@ const person = {
           </div>
           <ol class="cols jobs">
             {
-              current.map((job) => (
+              jobs.map((job) => (
                 <li>
                   <p class="when">
-                    <span class="live">Now</span>
-                    {period(job)}
+                    {job.to ? <span class="live past">Before</span> : <span class="live">Now</span>}
+                    {job.to ? `${period(job)}, ${span(job)}` : period(job)}
                   </p>
                   <div class="firm">
                     <Logo name={job.company} logo={job.logo} size={44} />
@@ -123,23 +132,6 @@ const person = {
                       ))}
                     </p>
                   )}
-                </li>
-              ))
-            }
-          </ol>
-          <ol class="cols jobs before">
-            {
-              before.map((job) => (
-                <li>
-                  <p class="when">
-                    {period(job)}, {span(job)}
-                  </p>
-                  <div class="firm">
-                    <Logo name={job.company} logo={job.logo} size={44} />
-                    <h3>{job.company}</h3>
-                  </div>
-                  <p class="role">{job.role}</p>
-                  <p class="say">{job.text}</p>
                 </li>
               ))
             }
@@ -172,11 +164,22 @@ const person = {
               <h2>About</h2>
             </div>
             {about.text.map((text) => <p>{text}</p>)}
+            <ol class="path">
+              {about.path.map(([step, what]) => (
+                <li>
+                  <strong>{step}</strong>
+                  {what}
+                </li>
+              ))}
+            </ol>
             <ul class="stack">
               {about.label.care.flatMap((line) => line.split(", ")).map((tool) => <li>{tool}</li>)}
             </ul>
           </div>
-          <Label />
+          <div class="about-side">
+            <Naqsh />
+            <Label />
+          </div>
         </section>
       </div>
 
@@ -188,9 +191,7 @@ const person = {
               <h2>Write to me</h2>
               <p class="lead">A role, a project or a question: Telegram is the quickest way to reach me.</p>
               <a class="button telegram" href={telegram.url} target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
-                  <path fill="#229ed9" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
-                </svg>
+                <TelegramMark />
                 Message on Telegram
               </a>
             </div>

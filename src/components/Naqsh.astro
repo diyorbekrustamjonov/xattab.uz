@@ -1,0 +1,24 @@
+---
+/**
+ * The picture of About: a majolica pattern (cobalt, sky and white: girih stars, islimi vines and
+ * pomegranates) as the background of a card, calmed by a cobalt veil that deepens to ink at the
+ * foot, with my cut-out portrait standing in it.
+ */
+import { Image } from "astro:assets";
+import pattern from "../assets/naqsh.webp";
+import portrait from "../assets/portrait-cut.webp";
+import { profile } from "../data/site";
+---
+
+<figure class="naqsh">
+  <Image class="naqsh-ground" src={pattern} alt="" widths={[480, 960]} sizes="(max-width: 900px) 92vw, 40vw" loading="lazy" />
+  <span class="naqsh-veil" aria-hidden="true"></span>
+  <Image
+    class="naqsh-face"
+    src={portrait}
+    alt={`Portrait of ${profile.name}`}
+    widths={[480, 960]}
+    sizes="(max-width: 900px) 80vw, 34vw"
+    loading="lazy"
+  />
+</figure>

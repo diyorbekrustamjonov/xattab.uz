@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import { anchor, type Project } from "../data/site";
+import { anchor, figures, type Project, readOn } from "../data/site";
 import { topTint } from "../data/tint";
 import Logo from "./Logo.astro";
 
@@ -9,6 +9,7 @@ interface Props {
 }
 const { project } = Astro.props;
 const tint = await topTint(project.phone);
+const numbers = figures(project.name);
 ---
 
 <article class="case" id={anchor(project.name)}>
@@ -22,15 +23,18 @@ const tint = await topTint(project.phone);
     </div>
     <p>{project.text}</p>
     {
-      project.numbers && (
-        <ul class="numbers">
-          {project.numbers.map(({ figure, what }) => (
-            <li>
-              <strong>{figure}</strong>
-              {what}
-            </li>
-          ))}
-        </ul>
+      numbers && (
+        <div class="live-figures">
+          <ul class="numbers">
+            {numbers.map(({ value, what }) => (
+              <li>
+                <strong>{value.toLocaleString("en-US")}</strong>
+                {what}
+              </li>
+            ))}
+          </ul>
+          <p class="read-on">Live from the production database, read {readOn}</p>
+        </div>
       )
     }
     <dl>
@@ -64,7 +68,7 @@ const tint = await topTint(project.phone);
       </div>
       <Image
         src={project.desktop}
-        alt=""
+        alt={`${project.name} website, ${project.host}`}
         widths={[640, 960, 1440]}
         sizes="(max-width: 900px) 92vw, 58vw"
         loading="lazy"
@@ -89,7 +93,7 @@ const tint = await topTint(project.phone);
           </div>
           <Image
             src={project.phone}
-            alt=""
+            alt={`${project.name} on a phone`}
             widths={[240, 390, 560]}
             sizes="(max-width: 900px) 24vw, 14vw"
             loading="lazy"

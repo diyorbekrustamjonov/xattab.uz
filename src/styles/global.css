@@ -242,15 +242,18 @@ h2 {
 }
 
 .button {
-  display: inline-block;
-  padding: 17px 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 26px;
   border-radius: 999px;
   background: #fff;
   color: var(--ink);
-  font-size: 13px;
-  font-weight: 650;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   text-decoration: none;
   transition:
     background 200ms var(--ease),
@@ -332,13 +335,36 @@ h2 {
   letter-spacing: 0.1em;
 }
 
+/* The dot and its halo drawn inside one box, so the halo lines up with the text below. */
 .woven .first .eyebrow::before {
-  width: 7px;
-  height: 7px;
+  flex: none;
+  width: 15px;
+  height: 15px;
   border-radius: 50%;
-  background: var(--sky);
-  box-shadow: 0 0 0 4px rgb(77 166 255 / 0.22);
+  background: radial-gradient(circle, var(--sky) 3.5px, rgb(77 166 255 / 0.22) 4px);
   content: "";
+}
+
+/* What the products carry, in three short figures under the line. */
+.tally {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 16px;
+  color: rgb(255 255 255 / 0.66);
+  font-size: 15px;
+}
+
+.tally li + li {
+  padding-left: 22px;
+  border-left: 1px solid rgb(255 255 255 / 0.2);
+}
+
+.tally strong {
+  margin-right: 4px;
+  color: #fff;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .woven .dock-actions {
@@ -347,10 +373,18 @@ h2 {
 
 /* The Telegram button carries the Telegram mark (Simple Icons). */
 .button.telegram {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
   padding-left: 14px;
+}
+
+/* The arrow of a button that leads further down the page; it nods on hover. */
+.button .arrow {
+  width: 16px;
+  height: 16px;
+  transition: translate 200ms var(--ease);
+}
+
+.button:hover .arrow {
+  translate: 0 2px;
 }
 
 .button.glass {
@@ -572,24 +606,16 @@ main {
   border-top: 1px solid #d5dceb;
 }
 
+/* One column per job, so the jobs always fill the row. */
 .jobs {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  column-gap: clamp(28px, 4vw, 64px);
 }
 
 .jobs > li {
   padding-top: 26px;
   border: 0;
   background: url("/ikat-line.svg") 0 0 / auto 12px repeat-x;
-}
-
-.jobs.before {
-  margin-top: 56px;
-}
-
-.jobs.before > li {
-  padding-top: 20px;
-  border-top: 1px solid #d5dceb;
-  background: none;
 }
 
 .jobs .when {
@@ -620,6 +646,16 @@ main {
   background: currentColor;
   content: "";
   animation: beat 2.4s var(--ease) infinite;
+}
+
+/* A finished job: the same badge, quiet and still. */
+.live.past {
+  background: #eef1f7;
+  color: var(--grey);
+}
+
+.live.past::before {
+  animation: none;
 }
 
 @keyframes beat {
@@ -938,6 +974,25 @@ main {
 }
 
 /* A case's own figures, read from its data. */
+.read-on {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  color: var(--grey);
+  font-size: 13px;
+}
+
+/* A green dot: these figures come from the running product, not from a slide. */
+.read-on::before {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #16a34a;
+  box-shadow: 0 0 0 3px rgb(22 163 74 / 0.18);
+  content: "";
+}
+
 .numbers {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr));
@@ -1002,6 +1057,55 @@ main {
   color: #fff;
 }
 
+/*
+ * Two cases side by side share their rows, so the title, the text, the figures, the facts and the
+ * links of both sit on the same lines however long either text is. A case without figures starts
+ * its facts where its neighbour's figures start.
+ */
+.cases:not(.one) .case {
+  display: grid;
+  grid-row: span 6;
+  grid-template-rows: subgrid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 0;
+}
+
+.cases:not(.one) .case-text {
+  display: contents;
+}
+
+.cases:not(.one) .media {
+  grid-row: 1;
+}
+
+.cases:not(.one) .firm {
+  grid-row: 2;
+  margin-top: 26px;
+}
+
+.cases:not(.one) .case-text > p:not(.links) {
+  grid-row: 3;
+}
+
+.cases:not(.one) .live-figures {
+  grid-row: 4;
+}
+
+.cases:not(.one) .case dl {
+  grid-row: 5;
+  align-self: start;
+}
+
+.cases:not(.one) .case-text:not(:has(.live-figures)) > dl {
+  grid-row: 4 / span 2;
+}
+
+.cases:not(.one) .links {
+  grid-row: 6;
+  align-self: end;
+  margin-top: 0;
+}
+
 .cases.one {
   grid-template-columns: minmax(0, 1fr);
 }
@@ -1025,6 +1129,54 @@ main {
   align-items: center;
 }
 
+/* The right of About: a naqsh tile over the label, kept in view while the text scrolls by. */
+.about-side {
+  position: sticky;
+  top: 112px;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(36px, 4vw, 56px);
+  align-self: start;
+}
+
+/* A card: the pattern as its background, a veil over it, the portrait standing at the foot. */
+.naqsh {
+  position: relative;
+  display: grid;
+  width: min(100%, 460px);
+  aspect-ratio: 4 / 5;
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--cobalt);
+  isolation: isolate;
+}
+
+.naqsh > * {
+  grid-area: 1 / 1;
+}
+
+.naqsh-ground {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The pattern stays readable at the top and sinks into ink behind the portrait and the name. */
+.naqsh-veil {
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 58%, rgb(4 10 38 / 0.55), transparent),
+    linear-gradient(rgb(5 38 154 / 0.1), rgb(5 16 64 / 0.35) 45%, #040a26 94%);
+}
+
+.naqsh-face {
+  align-self: end;
+  justify-self: center;
+  /* The full width, so the cut sides of the photo fall on the edges of the card. */
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 18px 40px rgb(2 6 30 / 0.55));
+}
+
 .about .head {
   margin-bottom: 28px;
 }
@@ -1040,6 +1192,41 @@ main {
 .about > div > p + p {
   margin-top: 1em;
   color: var(--grey);
+}
+
+/* Every step a product takes, numbered, each one done by me. */
+.path {
+  max-width: 34em;
+  margin-top: 32px;
+  counter-reset: step;
+}
+
+.path li {
+  display: grid;
+  grid-template-columns: 2.4em 7.5em minmax(0, 1fr);
+  align-items: baseline;
+  padding-block: 12px;
+  border-top: 1px solid var(--rule);
+  color: var(--grey);
+  font-size: 15px;
+  counter-increment: step;
+}
+
+.path li:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.path li::before {
+  color: var(--cobalt);
+  font-size: 12px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  content: counter(step, decimal-leading-zero);
+}
+
+.path strong {
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .stack {
@@ -1059,7 +1246,7 @@ main {
 
 /* "Made of": figures in a column, parted by lines of ikat. */
 .made {
-  align-self: center;
+  align-self: stretch;
 }
 
 .about .made-title {
@@ -1257,6 +1444,12 @@ main {
 }
 
 @media (max-width: 900px) {
+  .about-side {
+    position: static;
+  }
+  .naqsh {
+    width: min(100%, 380px);
+  }
   .contact .reach {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1310,10 +1503,35 @@ main {
 }
 
 @media (max-width: 560px) {
+  /* On a phone the lines and the buttons sit under a thin rule, apart from the name. */
   .woven .dock {
     flex-direction: column;
     align-items: stretch;
     gap: 20px;
+    padding-top: 18px;
+    border-top: 1px solid rgb(255 255 255 / 0.14);
+  }
+  .woven .first p {
+    font-size: 21px;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  /* Three figures in three columns, each number over its words. */
+  .tally {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+    gap: 0 18px;
+    margin-top: 14px;
+    font-size: 12px;
+    line-height: 1.3;
+  }
+  .tally li + li {
+    padding-left: 18px;
+  }
+  .tally strong {
+    display: block;
+    font-size: 19px;
   }
   .nav .wide {
     display: none;
@@ -1338,8 +1556,15 @@ main {
   }
   .woven .first .button {
     padding-inline: 8px;
-    font-size: 12px;
+    font-size: 14px;
     text-align: center;
+  }
+  .woven .first .button.telegram {
+    gap: 8px;
+  }
+  .woven .first .telegram-mark {
+    width: 22px;
+    height: 22px;
   }
 }
 
@@ -1387,7 +1612,8 @@ main {
     font-size: 14px;
   }
   .button {
-    padding: 11px 20px;
+    min-height: 48px;
+    padding: 0 20px;
   }
   .contact .button {
     margin-top: 10px;
