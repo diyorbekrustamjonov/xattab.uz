@@ -1045,6 +1045,55 @@ main {
   color: #fff;
 }
 
+/*
+ * Two cases side by side share their rows, so the title, the text, the figures, the facts and the
+ * links of both sit on the same lines however long either text is. A case without figures starts
+ * its facts where its neighbour's figures start.
+ */
+.cases:not(.one) .case {
+  display: grid;
+  grid-row: span 6;
+  grid-template-rows: subgrid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 0;
+}
+
+.cases:not(.one) .case-text {
+  display: contents;
+}
+
+.cases:not(.one) .media {
+  grid-row: 1;
+}
+
+.cases:not(.one) .firm {
+  grid-row: 2;
+  margin-top: 26px;
+}
+
+.cases:not(.one) .case-text > p:not(.links) {
+  grid-row: 3;
+}
+
+.cases:not(.one) .live-figures {
+  grid-row: 4;
+}
+
+.cases:not(.one) .case dl {
+  grid-row: 5;
+  align-self: start;
+}
+
+.cases:not(.one) .case-text:not(:has(.live-figures)) > dl {
+  grid-row: 4 / span 2;
+}
+
+.cases:not(.one) .links {
+  grid-row: 6;
+  align-self: end;
+  margin-top: 0;
+}
+
 .cases.one {
   grid-template-columns: minmax(0, 1fr);
 }
@@ -1066,6 +1115,52 @@ main {
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: clamp(40px, 6vw, 96px);
   align-items: center;
+}
+
+/* The right of About: a naqsh tile over the label, kept in view while the text scrolls by. */
+.about-side {
+  position: sticky;
+  top: 112px;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(36px, 4vw, 56px);
+  align-self: start;
+}
+
+.naqsh {
+  display: block;
+  width: min(100%, 460px);
+  height: auto;
+}
+
+.naqsh .cut {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.naqsh .cut.wide {
+  stroke-width: 3;
+}
+
+/* The heart of the star turns, slowly enough to be noticed only after a while. */
+.naqsh .heart {
+  transform-box: view-box;
+  transform-origin: center;
+  animation: naqsh-turn 90s linear infinite;
+}
+
+@keyframes naqsh-turn {
+  to {
+    rotate: 45deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .naqsh .heart {
+    animation: none;
+  }
 }
 
 .about .head {
@@ -1137,7 +1232,7 @@ main {
 
 /* "Made of": figures in a column, parted by lines of ikat. */
 .made {
-  align-self: center;
+  align-self: stretch;
 }
 
 .about .made-title {
@@ -1335,6 +1430,12 @@ main {
 }
 
 @media (max-width: 900px) {
+  .about-side {
+    position: static;
+  }
+  .naqsh {
+    width: min(100%, 380px);
+  }
   .contact .reach {
     grid-template-columns: minmax(0, 1fr);
   }

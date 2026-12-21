@@ -8,6 +8,7 @@ import Case from "../components/Case.astro";
 import ContactIcon from "../components/ContactIcon.astro";
 import Label from "../components/Label.astro";
 import Logo from "../components/Logo.astro";
+import Naqsh from "../components/Naqsh.astro";
 import TelegramMark from "../components/TelegramMark.astro";
 import {
   about,
@@ -194,7 +195,10 @@ const person = {
               {about.label.care.flatMap((line) => line.split(", ")).map((tool) => <li>{tool}</li>)}
             </ul>
           </div>
-          <Label />
+          <div class="about-side">
+            <Naqsh />
+            <Label />
+          </div>
         </section>
       </div>
 
