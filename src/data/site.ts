@@ -155,8 +155,8 @@ export const jobs: Job[] = [
     from: "2026-03",
     company: "Buzzi",
     logo: buzziLogo,
-    role: "My own product studio",
-    text: "Where my own products live. StarPay, AllSim, iFragment and SplitPay, built from zero: the APIs, Telegram bots, Mini Apps and admin panels, and the servers they run on.",
+    role: "My own product studio, with a small team",
+    text: "Where my own products live. I lead a small team of developers and build alongside them: StarPay, AllSim, iFragment and SplitPay, from zero to the APIs, Telegram bots, Mini Apps, admin panels and the servers they run on.",
     work: ["StarPay", "AllSim", "iFragment", "SplitPay"],
   },
   {
@@ -271,7 +271,7 @@ export const community: Project = {
 
 export const about = {
   text: [
-    "I build products, not only their backend. I take an idea all the way to the first paying customer, and I do every part of the path myself.",
+    "I build products, not only their backend. I take an idea all the way to the first paying customer, and I work on every part of the path myself.",
     `StarPay started that way in 2026 and has delivered more than ${(Math.floor(starpayOrders / 1000) * 1000).toLocaleString("en-US")} orders since. AllSim, iFragment, SplitPay and TeleCorp were built the same way, from an empty repository.`,
     "At Payme I learned the other half: money that must never be charged twice, and a system that has to stay up for millions of people every day.",
   ],

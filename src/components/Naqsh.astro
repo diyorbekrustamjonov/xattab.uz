@@ -1,12 +1,12 @@
 ---
 /**
- * A naqsh tile: the eight-pointed girih star of Uzbek tilework, drawn from its geometry in the
- * colours of the cloth. The big star sits in the middle, quarters of the same star in the corners
- * and halves on the edges, so the tile reads as a piece cut from a repeating wall.
+ * A naqsh tile in the manner of Samarkand majolica: a cobalt ground with a small repeating star
+ * lattice, a double frame, and in the middle the khatam, two interlaced squares round an
+ * eight-pointed star. Everything is drawn from its geometry in the colours of the cloth.
  */
 const size = 480;
 const c = size / 2;
-// The inner corners of a {8/3} star lie on this share of its outer radius.
+// The inner corners of an eight-pointed {8/3} star lie on this share of its outer radius.
 const inner = Math.cos((3 * Math.PI) / 8) / Math.cos(Math.PI / 8);
 
 const at = (x: number, y: number, r: number, deg: number) => {
@@ -14,62 +14,67 @@ const at = (x: number, y: number, r: number, deg: number) => {
   return `${(x + r * Math.cos(a)).toFixed(2)},${(y + r * Math.sin(a)).toFixed(2)}`;
 };
 
-/** The filled outline of an eight-pointed star. */
-const star = (x: number, y: number, r: number, turn = 0) =>
-  Array.from({ length: 16 }, (_, k) => at(x, y, k % 2 ? r * inner : r, turn + k * 22.5)).join(" ");
+/** The outline of an eight-pointed star. */
+const star = (x: number, y: number, r: number, turn = 0, share = inner) =>
+  Array.from({ length: 16 }, (_, k) => at(x, y, k % 2 ? r * share : r, turn + k * 22.5)).join(" ");
 
-/** The {8/3} lines inside a star: each point joined to the third one on, as the tiles are cut. */
-const lines = (x: number, y: number, r: number, turn = 0) =>
-  `M${[0, 3, 6, 1, 4, 7, 2, 5].map((k) => at(x, y, r, turn + k * 45)).join("L")}Z`;
+/** A regular polygon with n corners. */
+const polygon = (x: number, y: number, r: number, n: number, turn = 0) =>
+  Array.from({ length: n }, (_, k) => at(x, y, r, turn + (k * 360) / n)).join(" ");
 
-/** A regular octagon, flat side up. */
-const octagon = (x: number, y: number, r: number) =>
-  Array.from({ length: 8 }, (_, k) => at(x, y, r, 22.5 + k * 45)).join(" ");
-
-const corners = [
-  [0, 0],
-  [size, 0],
-  [0, size],
-  [size, size],
-];
-const edges = [
-  [c, 0],
-  [size, c],
-  [c, size],
-  [0, c],
-];
+// The ground: small stars on a lattice, crosses between them.
+const step = 60;
+const lattice = Array.from({ length: size / step + 1 }, (_, i) => i * step);
 ---
 
 <svg class="naqsh" viewBox={`0 0 ${size} ${size}`} aria-hidden="true">
   <defs>
     <clipPath id="naqsh-tile"><rect width={size} height={size} rx="28" /></clipPath>
+    <radialGradient id="naqsh-ground" cx="50%" cy="50%" r="70%">
+      <stop offset="0" stop-color="#0b34c4" />
+      <stop offset="1" stop-color="var(--cobalt)" />
+    </radialGradient>
   </defs>
   <g clip-path="url(#naqsh-tile)">
-    <rect width={size} height={size} fill="var(--tile)" />
+    <rect width={size} height={size} fill="url(#naqsh-ground)" />
+    <g class="ground">
+      {lattice.flatMap((x) => lattice.map((y) => <polygon points={star(x, y, 13, 0, 0.5)} />))}
+      {
+        lattice.flatMap((x) =>
+          lattice.map((y) => <polygon points={polygon(x + step / 2, y + step / 2, 5, 4)} />),
+        )
+      }
+    </g>
+    <rect class="frame" x="18" y="18" width={size - 36} height={size - 36} rx="16" />
+    <rect class="frame thin" x="28" y="28" width={size - 56} height={size - 56} rx="10" />
     {
-      corners.map(([x, y]) => (
-        <g>
-          <polygon points={star(x, y, 150)} fill="#d7e4fa" />
-          <polygon points={star(x, y, 58, 22.5)} fill="var(--sky)" />
-        </g>
-      ))
+      [
+        [28, 28],
+        [size - 28, 28],
+        [28, size - 28],
+        [size - 28, size - 28],
+      ].map(([x, y]) => <polygon points={star(x, y, 16)} fill="var(--sky)" />)
     }
+
+    <circle cx={c} cy={c} r="186" fill="var(--cobalt)" />
+    <circle cx={c} cy={c} r="186" class="ring" />
     {
-      edges.map(([x, y]) => (
-        <g>
-          <polygon points={octagon(x, y, 46)} fill="#fff" />
-          <polygon points={star(x, y, 34)} fill="var(--cobalt)" />
-        </g>
-      ))
+      Array.from({ length: 8 }, (_, k) => {
+        const [x, y] = at(c, c, 186, k * 45 + 22.5).split(",").map(Number);
+        return <polygon points={polygon(x, y, 9, 4, k * 45 + 22.5)} fill="var(--sky)" />;
+      })
     }
-    <polygon points={star(c, c, 214)} fill="none" stroke="var(--cobalt)" stroke-width="1.5" opacity="0.35" />
-    <polygon points={star(c, c, 200)} fill="var(--cobalt)" />
-    <path d={lines(c, c, 200)} class="cut wide" />
+
+    <polygon points={polygon(c, c, 160, 4, 45)} class="khatam" />
+    <polygon points={polygon(c, c, 160, 4, 0)} class="khatam" />
+    <polygon points={polygon(c, c, 160, 4, 45)} class="khatam-line" />
+    <circle cx={c} cy={c} r="104" fill="var(--ink)" />
+    <circle cx={c} cy={c} r="104" class="ring" />
     <g class="heart">
-      <polygon points={star(c, c, 84, 22.5)} fill="var(--sky)" />
-      <path d={lines(c, c, 84, 22.5)} class="cut" />
-      <polygon points={octagon(c, c, 26)} fill="var(--ink)" />
-      <polygon points={star(c, c, 18)} fill="#fff" />
+      <polygon points={star(c, c, 96)} fill="#fff" />
+      <polygon points={star(c, c, 60, 22.5)} fill="var(--sky)" />
+      <polygon points={polygon(c, c, 26, 8, 22.5)} fill="var(--cobalt)" />
+      <polygon points={star(c, c, 18, 0, 0.5)} fill="#fff" />
     </g>
   </g>
 </svg>

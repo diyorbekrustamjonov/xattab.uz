@@ -1133,14 +1133,40 @@ main {
   height: auto;
 }
 
-.naqsh .cut {
-  fill: none;
-  stroke: #fff;
-  stroke-width: 2;
-  stroke-linejoin: round;
+.naqsh .ground {
+  fill: rgb(255 255 255 / 0.08);
 }
 
-.naqsh .cut.wide {
+.naqsh .frame {
+  fill: none;
+  stroke: var(--sky);
+  stroke-opacity: 0.75;
+  stroke-width: 2;
+}
+
+.naqsh .frame.thin {
+  stroke-opacity: 0.4;
+  stroke-width: 1;
+}
+
+.naqsh .ring {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.5;
+}
+
+/* The khatam: two squares laid across each other, the first drawn over the second again so they read as woven. */
+.naqsh .khatam {
+  fill: #1d4fd8;
+  stroke: #fff;
+  stroke-linejoin: round;
+  stroke-width: 3;
+}
+
+.naqsh .khatam-line {
+  fill: none;
+  stroke: #fff;
+  stroke-linejoin: round;
   stroke-width: 3;
 }
 
