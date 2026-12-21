@@ -345,40 +345,6 @@ h2 {
   content: "";
 }
 
-/* The products as app icons on a home screen: each one leads to its case. */
-.apps {
-  display: flex;
-  gap: 22px;
-  margin-top: 22px;
-}
-
-.apps a {
-  display: grid;
-  justify-items: center;
-  gap: 8px;
-  color: rgb(255 255 255 / 0.82);
-  font-size: 13px;
-  font-weight: 550;
-  text-decoration: none;
-  transition: color 200ms var(--ease);
-}
-
-.apps .logo {
-  border-radius: 14px;
-  box-shadow:
-    0 0 0 1px rgb(255 255 255 / 0.12),
-    0 10px 24px rgb(0 0 0 / 0.4);
-  transition: translate 200ms var(--ease);
-}
-
-.apps a:hover {
-  color: #fff;
-}
-
-.apps a:hover .logo {
-  translate: 0 -3px;
-}
-
 .woven .dock-actions {
   flex: none;
 }
@@ -1039,17 +1005,29 @@ main {
 }
 
 .links a {
-  padding: 12px 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 18px;
   border: 1px solid var(--ink);
   border-radius: 12px;
-  font-size: 12px;
-  font-weight: 650;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-size: 15px;
+  font-weight: 600;
   text-decoration: none;
   transition:
     background 200ms var(--ease),
     color 200ms var(--ease);
+}
+
+.links svg {
+  flex: none;
+}
+
+.links .telegram-mark {
+  width: 22px;
+  height: 22px;
 }
 
 .links a:first-child {
@@ -1528,20 +1506,60 @@ main {
     line-height: 1.2;
     text-wrap: balance;
   }
-  /* One line and the icons say it: the small caption would be one text too many. */
+  /* The name and one line say it: the small caption would be one text too many. */
   .woven .first .eyebrow {
     display: none;
   }
-  .apps {
-    justify-content: space-between;
-    margin-top: 18px;
+  /* The opening is a poster: the first name stands behind the head, the surname runs over the
+     chest, each set to the full width. The sizes come from the letters of Anton: DIYORBEK is 3.5em
+     wide, RUSTAMJONOV 5.44em, a capital 0.87em high. */
+  .woven .first {
+    --one: calc(100cqw / 3.52);
+    --two: calc(100cqw / 5.46);
+    --dock: 171px;
+    --foot: calc(var(--dock) + var(--two) * 0.87 + 18px);
+    --crown: calc(74px + var(--one) * 0.62);
+    --face: clamp(67cqw, (100lvh - var(--crown) - var(--foot)) / 0.86, 158cqw);
+    --head: max(var(--crown), 100lvh - var(--foot) - var(--face) * 0.86);
+    container-type: inline-size;
   }
-  /* The portrait grows with the height left over the words, so a tall screen has no empty silk. */
   .woven .face {
-    --face: clamp(min(100vw, 60lvh), 100lvh - 400px, 140vw);
-    top: max(64px, 100lvh - var(--face) * 0.9 - 370px);
+    top: var(--head);
     width: var(--face);
     max-width: none;
+    /* No shadow: the mask would cut it off in a straight line across the first name. */
+    filter: contrast(1.05);
+  }
+  .woven .first h1 {
+    font-family: Anton, var(--display);
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 0.87;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .woven .first h1 span:first-child {
+    position: absolute;
+    top: calc(var(--head) - var(--one) * 0.62);
+    left: var(--pad);
+    z-index: -2;
+    font-size: var(--one);
+  }
+  /* The light stays behind the first name, the name behind the head. */
+  .woven .first::before {
+    z-index: -3;
+  }
+  .woven .first h1 span + span {
+    margin: 0;
+    padding: 0;
+    font-size: var(--two);
+  }
+  /* On arrival the first name rises from behind the head and the surname from below. */
+  .woven .first h1 span {
+    animation: rise 900ms var(--ease) both;
+  }
+  .woven .first h1 span + span {
+    animation-delay: 160ms;
   }
   .woven .beat {
     padding-bottom: max(28px, env(safe-area-inset-bottom));
@@ -1624,6 +1642,25 @@ main {
     height: 118lvh;
   }
 
+  /* Each section opens with its number on a line across the page, so it is clear where one ends. */
+  .head h2::before {
+    width: auto;
+    background:
+      url("/ikat-mark.svg") 0 50% / 18px no-repeat,
+      linear-gradient(#d5dceb, #d5dceb) 68px 50% / 100% 1px no-repeat;
+  }
+
+  /* A job is a card of its own, like a product below. */
+  .jobs {
+    gap: 14px;
+  }
+  .jobs > li {
+    padding: 18px;
+    border: 1px solid var(--rule);
+    border-radius: 24px;
+    background: #fff;
+  }
+
   /* The products in one row that snaps card by card; the edge of the next one shows. */
   .cases:not(.one) {
     grid-template-rows: repeat(6, auto);
@@ -1699,8 +1736,12 @@ main {
   }
   .links a {
     flex: 1 1 auto;
-    padding-block: 14px;
-    text-align: center;
+    gap: 7px;
+    padding-inline: 8px;
+    font-size: 14px;
+  }
+  .cases .links {
+    gap: 8px;
   }
 
   /* About reads as one column: the heading, the portrait, then the words. */
@@ -1777,12 +1818,8 @@ main {
 
 /* A short phone: the portrait and the name need the room more than the text does. */
 @media (max-width: 560px) and (max-height: 720px) {
-  .woven .face {
-    --face: min(80vw, 46lvh);
-  }
-  .apps .logo {
-    width: 48px;
-    height: 48px;
+  .woven .first {
+    --dock: 155px;
   }
   .woven .dock {
     gap: 14px;
@@ -1845,7 +1882,17 @@ main {
   }
 }
 
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 45%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .woven .first h1 span {
+    animation: none;
+  }
   .contact .hello {
     animation: none;
   }
