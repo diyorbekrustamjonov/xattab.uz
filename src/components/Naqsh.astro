@@ -1,53 +1,24 @@
 ---
 /**
- * A naqsh tile in the manner of Samarkand majolica (cobalt, sky and white: girih stars, islimi
- * vines and pomegranates), with my portrait set in the middle as a round medallion. The pattern is
- * a picture; the medallion, its rings and its shadow are drawn here.
+ * The picture of About: a majolica pattern (cobalt, sky and white: girih stars, islimi vines and
+ * pomegranates) as the background of a card, calmed by a cobalt veil that deepens to ink at the
+ * foot, with my cut-out portrait standing in it.
  */
-import { getImage } from "astro:assets";
+import { Image } from "astro:assets";
 import pattern from "../assets/naqsh.webp";
 import portrait from "../assets/portrait-cut.webp";
-
-const size = 480;
-const c = size / 2;
-const ground = await getImage({ src: pattern, width: 960, format: "webp" });
-const face = await getImage({ src: portrait, width: 640, format: "webp" });
-
-// The portrait is scaled so the face fills the circle, the eyes a little above its middle.
-const medallion = 150;
-const faceSize = medallion * 2.3;
-const eyes = 0.41;
-const faceX = c - faceSize / 2;
-const faceY = c - 18 - faceSize * eyes;
+import { profile } from "../data/site";
 ---
 
-<svg class="naqsh" viewBox={`0 0 ${size} ${size}`} aria-hidden="true">
-  <defs>
-    <clipPath id="naqsh-tile"><rect width={size} height={size} rx="28" /></clipPath>
-    <clipPath id="naqsh-face"><circle cx={c} cy={c} r={medallion} /></clipPath>
-    <radialGradient id="naqsh-light" cx="50%" cy="38%" r="65%">
-      <stop offset="0" stop-color="#fff" />
-      <stop offset="1" stop-color="var(--ivory)" />
-    </radialGradient>
-    <radialGradient id="naqsh-shade">
-      <stop offset="0.78" stop-color="#020a3a" stop-opacity="0.75" />
-      <stop offset="1" stop-color="#020a3a" stop-opacity="0" />
-    </radialGradient>
-  </defs>
-  <g clip-path="url(#naqsh-tile)">
-    <image href={ground.src} width={size} height={size} preserveAspectRatio="xMidYMid slice" />
-    <circle cx={c} cy={c} r={medallion + 44} fill="url(#naqsh-shade)" />
-    <circle cx={c} cy={c} r={medallion + 12} class="ring thin" />
-    <circle cx={c} cy={c} r={medallion} fill="url(#naqsh-light)" />
-    <image
-      href={face.src}
-      x={faceX}
-      y={faceY}
-      width={faceSize}
-      height={faceSize}
-      clip-path="url(#naqsh-face)"
-      preserveAspectRatio="xMidYMid slice"
-    />
-    <circle cx={c} cy={c} r={medallion} class="ring" stroke-width="6" />
-  </g>
-</svg>
+<figure class="naqsh">
+  <Image class="naqsh-ground" src={pattern} alt="" widths={[480, 960]} sizes="(max-width: 900px) 92vw, 40vw" loading="lazy" />
+  <span class="naqsh-veil" aria-hidden="true"></span>
+  <Image
+    class="naqsh-face"
+    src={portrait}
+    alt={`Portrait of ${profile.name}`}
+    widths={[480, 960]}
+    sizes="(max-width: 900px) 80vw, 34vw"
+    loading="lazy"
+  />
+</figure>
