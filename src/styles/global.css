@@ -1736,7 +1736,12 @@ main {
   }
   .links a {
     flex: 1 1 auto;
-    padding-inline: 12px;
+    gap: 7px;
+    padding-inline: 8px;
+    font-size: 14px;
+  }
+  .cases .links {
+    gap: 8px;
   }
 
   /* About reads as one column: the heading, the portrait, then the words. */
