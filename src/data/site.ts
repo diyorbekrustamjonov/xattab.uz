@@ -133,7 +133,7 @@ export const profile = {
   name: "Diyorbek Rustamjonov",
   now: "Product engineer in Tashkent",
   short: "I build products from zero to paying customers",
-  career: "Seven years in software. At Payme since 2022, with my own products at Buzzi alongside.",
+  career: "Seven years in software. At Payme since 2022, and building pet projects with a team at Buzzi alongside.",
   title: "Diyorbek Rustamjonov - product engineer, building from zero",
   description:
     "Product engineer in Tashkent. I build products end to end, from the idea and the data model to the Mini App, the payments and the servers: StarPay, AllSim, iFragment, SplitPay. At Payme since 2022.",
@@ -152,16 +152,9 @@ export const jobs: Job[] = [
     from: "2026-03",
     company: "Buzzi",
     logo: buzziLogo,
-    role: "My own product studio, with a small team",
-    text: "Where my own products live. I lead a small team of developers and build with them. StarPay, AllSim, iFragment and SplitPay, made from zero: the APIs, Telegram bots, Mini Apps, admin panels and the servers they run on.",
+    role: "Pet project studio, with a team",
+    text: "A studio for pet projects that I run with a small team of developers. We build them together from zero: StarPay, AllSim, iFragment and SplitPay, with their APIs, Telegram bots, Mini Apps, admin panels and the servers they run on.",
     work: ["StarPay", "AllSim", "iFragment", "SplitPay"],
-  },
-  {
-    from: "2019-04",
-    to: "2021-03",
-    company: "Diromm",
-    role: "Full Stack Developer",
-    text: "First job, in Andijan: Node.js services that fed both a mobile and a web app, and Vue on the front.",
   },
 ];
 
@@ -178,7 +171,7 @@ export const projects: Project[] = [
       ["Built with", "NestJS, Prisma, PostgreSQL, Redis, grammY, SvelteKit"],
     ],
     links: [
-      { label: "starpay.uz", url: "https://starpay.uz" },
+      { label: "starpay.uz", url: "https://starpay.uz/en" },
       { label: "yulduzpay.uz", url: "https://yulduzpay.uz" },
     ],
     host: "starpay.uz",
@@ -210,7 +203,7 @@ export const projects: Project[] = [
       ["Since", "2026"],
       ["Built with", "NestJS, Prisma, PostgreSQL, BullMQ, Next.js"],
     ],
-    links: [{ label: "splitpay.buzzi.uz", url: "https://splitpay.buzzi.uz/ru" }],
+    links: [{ label: "splitpay.buzzi.uz", url: "https://splitpay.buzzi.uz/en" }],
     host: "splitpay.buzzi.uz",
     desktop: splitpayDesktop,
     phone: splitpayPhone,

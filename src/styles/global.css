@@ -242,15 +242,18 @@ h2 {
 }
 
 .button {
-  display: inline-block;
-  padding: 17px 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 26px;
   border-radius: 999px;
   background: #fff;
   color: var(--ink);
-  font-size: 13px;
-  font-weight: 650;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   text-decoration: none;
   transition:
     background 200ms var(--ease),
@@ -370,11 +373,18 @@ h2 {
 
 /* The Telegram button carries the Telegram mark (Simple Icons). */
 .button.telegram {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
   padding-left: 14px;
+}
+
+/* The arrow of a button that leads further down the page; it nods on hover. */
+.button .arrow {
+  width: 16px;
+  height: 16px;
+  transition: translate 200ms var(--ease);
+}
+
+.button:hover .arrow {
+  translate: 0 2px;
 }
 
 .button.glass {
@@ -596,8 +606,10 @@ main {
   border-top: 1px solid #d5dceb;
 }
 
+/* One column per job, so the jobs always fill the row. */
 .jobs {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  column-gap: clamp(28px, 4vw, 64px);
 }
 
 .jobs > li {
@@ -1568,7 +1580,7 @@ main {
   }
   .woven .first .button {
     padding-inline: 8px;
-    font-size: 12px;
+    font-size: 14px;
     text-align: center;
   }
   .woven .first .button.telegram {
@@ -1624,7 +1636,8 @@ main {
     font-size: 14px;
   }
   .button {
-    padding: 11px 20px;
+    min-height: 48px;
+    padding: 0 20px;
   }
   .contact .button {
     margin-top: 10px;

@@ -25,8 +25,6 @@ import {
 } from "../data/site";
 
 const [telegram, ...others] = contacts;
-const current = jobs.filter((job) => !job.to);
-const before = jobs.filter((job) => job.to);
 const project = (name: string) => {
   const found = projects.find((p) => p.name === name);
   if (!found) throw new Error(`No project named ${name}`);
@@ -111,10 +109,13 @@ const person = {
               </ul>
             </div>
             <div class="dock-actions">
-              <a class="button" href="#work">See the work</a>
+              <a class="button" href="#work">
+                See the work
+                <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v11M3.5 9 8 13.5 12.5 9" /></svg>
+              </a>
               <a class="button glass telegram" href={telegram.url} target="_blank" rel="noopener">
                 <TelegramMark />
-                Telegram
+                Message me
               </a>
             </div>
           </div>
@@ -129,7 +130,7 @@ const person = {
           </div>
           <ol class="cols jobs">
             {
-              [...current, ...before].map((job) => (
+              jobs.map((job) => (
                 <li>
                   <p class="when">
                     {job.to ? <span class="live past">Before</span> : <span class="live">Now</span>}
