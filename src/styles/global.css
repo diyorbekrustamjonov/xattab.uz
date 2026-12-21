@@ -1145,65 +1145,15 @@ main {
   height: auto;
 }
 
-.naqsh .ground {
-  fill: rgb(255 255 255 / 0.08);
-}
-
-.naqsh .frame {
-  fill: none;
-  stroke: var(--sky);
-  stroke-opacity: 0.75;
-  stroke-width: 2;
-}
-
-.naqsh .frame.thin {
-  stroke-opacity: 0.4;
-  stroke-width: 1;
-}
-
 .naqsh .ring {
   fill: none;
   stroke: #fff;
   stroke-width: 2.5;
 }
 
-/* The khatam: two squares laid across each other, the first drawn over the second again so they read as woven. */
-.naqsh .khatam {
-  fill: #1d4fd8;
-  stroke: #fff;
-  stroke-linejoin: round;
-  stroke-width: 3;
-}
-
-.naqsh .khatam-line {
-  fill: none;
-  stroke: #fff;
-  stroke-linejoin: round;
-  stroke-width: 3;
-}
-
 .naqsh .ring.thin {
   stroke: var(--sky);
   stroke-width: 1.5;
-}
-
-/* The ring of lozenges turns, slowly enough to be noticed only after a while. */
-.naqsh .turn {
-  transform-box: view-box;
-  transform-origin: center;
-  animation: naqsh-turn 90s linear infinite;
-}
-
-@keyframes naqsh-turn {
-  to {
-    rotate: 45deg;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .naqsh .turn {
-    animation: none;
-  }
 }
 
 .about .head {

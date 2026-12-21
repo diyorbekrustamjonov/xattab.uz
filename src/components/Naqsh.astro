@@ -1,38 +1,20 @@
 ---
 /**
- * A naqsh tile in the manner of Samarkand majolica, with my portrait set in it as a medallion: a
- * cobalt ground with a small repeating star lattice, a double frame, a ring of lozenges, and the
- * khatam, two interlaced squares whose eight points stand round the portrait. Everything is drawn
- * from its geometry in the colours of the cloth.
+ * A naqsh tile in the manner of Samarkand majolica (cobalt, sky and white: girih stars, islimi
+ * vines and pomegranates), with my portrait set in the middle as a round medallion. The pattern is
+ * a picture; the medallion, its rings and its shadow are drawn here.
  */
 import { getImage } from "astro:assets";
+import pattern from "../assets/naqsh.webp";
 import portrait from "../assets/portrait-cut.webp";
 
 const size = 480;
 const c = size / 2;
-// The inner corners of an eight-pointed {8/3} star lie on this share of its outer radius.
-const inner = Math.cos((3 * Math.PI) / 8) / Math.cos(Math.PI / 8);
-
-const at = (x: number, y: number, r: number, deg: number) => {
-  const a = (deg * Math.PI) / 180;
-  return `${(x + r * Math.cos(a)).toFixed(2)},${(y + r * Math.sin(a)).toFixed(2)}`;
-};
-
-/** The outline of an eight-pointed star. */
-const star = (x: number, y: number, r: number, turn = 0, share = inner) =>
-  Array.from({ length: 16 }, (_, k) => at(x, y, k % 2 ? r * share : r, turn + k * 22.5)).join(" ");
-
-/** A regular polygon with n corners. */
-const polygon = (x: number, y: number, r: number, n: number, turn = 0) =>
-  Array.from({ length: n }, (_, k) => at(x, y, r, turn + (k * 360) / n)).join(" ");
-
-// The ground: small stars on a lattice, crosses between them.
-const step = 60;
-const lattice = Array.from({ length: size / step + 1 }, (_, i) => i * step);
-
-// The medallion: the portrait is scaled so the face fills the circle, the eyes a little above its middle.
-const medallion = 150;
+const ground = await getImage({ src: pattern, width: 960, format: "webp" });
 const face = await getImage({ src: portrait, width: 640, format: "webp" });
+
+// The portrait is scaled so the face fills the circle, the eyes a little above its middle.
+const medallion = 150;
 const faceSize = medallion * 2.3;
 const eyes = 0.41;
 const faceX = c - faceSize / 2;
@@ -47,47 +29,15 @@ const faceY = c - 18 - faceSize * eyes;
       <stop offset="0" stop-color="#fff" />
       <stop offset="1" stop-color="var(--ivory)" />
     </radialGradient>
-    <radialGradient id="naqsh-ground" cx="50%" cy="50%" r="70%">
-      <stop offset="0" stop-color="#0b34c4" />
-      <stop offset="1" stop-color="var(--cobalt)" />
+    <radialGradient id="naqsh-shade">
+      <stop offset="0.78" stop-color="#020a3a" stop-opacity="0.75" />
+      <stop offset="1" stop-color="#020a3a" stop-opacity="0" />
     </radialGradient>
   </defs>
   <g clip-path="url(#naqsh-tile)">
-    <rect width={size} height={size} fill="url(#naqsh-ground)" />
-    <g class="ground">
-      {lattice.flatMap((x) => lattice.map((y) => <polygon points={star(x, y, 13, 0, 0.5)} />))}
-      {
-        lattice.flatMap((x) =>
-          lattice.map((y) => <polygon points={polygon(x + step / 2, y + step / 2, 5, 4)} />),
-        )
-      }
-    </g>
-    <rect class="frame" x="18" y="18" width={size - 36} height={size - 36} rx="16" />
-    <rect class="frame thin" x="28" y="28" width={size - 56} height={size - 56} rx="10" />
-    {
-      [
-        [28, 28],
-        [size - 28, 28],
-        [28, size - 28],
-        [size - 28, size - 28],
-      ].map(([x, y]) => <polygon points={star(x, y, 16)} fill="var(--sky)" />)
-    }
-
-    <circle cx={c} cy={c} r="204" fill="var(--cobalt)" />
-    <g class="turn">
-      <circle cx={c} cy={c} r="204" class="ring" />
-      {
-        Array.from({ length: 8 }, (_, k) => {
-          const [x, y] = at(c, c, 204, k * 45 + 22.5).split(",").map(Number);
-          return <polygon points={polygon(x, y, 9, 4, k * 45 + 22.5)} fill="var(--sky)" />;
-        })
-      }
-    </g>
-
-    <polygon points={polygon(c, c, 194, 4, 45)} class="khatam" />
-    <polygon points={polygon(c, c, 194, 4, 0)} class="khatam" />
-    <polygon points={polygon(c, c, 194, 4, 45)} class="khatam-line" />
-
+    <image href={ground.src} width={size} height={size} preserveAspectRatio="xMidYMid slice" />
+    <circle cx={c} cy={c} r={medallion + 44} fill="url(#naqsh-shade)" />
+    <circle cx={c} cy={c} r={medallion + 12} class="ring thin" />
     <circle cx={c} cy={c} r={medallion} fill="url(#naqsh-light)" />
     <image
       href={face.src}
@@ -98,9 +48,6 @@ const faceY = c - 18 - faceSize * eyes;
       clip-path="url(#naqsh-face)"
       preserveAspectRatio="xMidYMid slice"
     />
-    <circle cx={c} cy={c} r={medallion} class="ring" stroke-width="5" />
-    <circle cx={c} cy={c} r={medallion + 8} class="ring thin" />
-    <polygon points={star(c, c + medallion, 20)} fill="#fff" />
-    <polygon points={star(c, c + medallion, 11, 22.5)} fill="var(--sky)" />
+    <circle cx={c} cy={c} r={medallion} class="ring" stroke-width="6" />
   </g>
 </svg>
