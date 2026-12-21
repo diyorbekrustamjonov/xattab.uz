@@ -102,6 +102,9 @@ function figure(name: string, what: string) {
 }
 
 /** The day the live figures were read, as "21 Dec 2026", Tashkent time. */
+/** When `pnpm stats` last read the figures, as an ISO time. */
+export const readAt: string = stats.readAt;
+
 export const readOn = new Date(stats.readAt).toLocaleDateString("en-GB", {
   day: "numeric",
   month: "short",
@@ -134,9 +137,9 @@ export const profile = {
   now: "Product engineer in Tashkent",
   short: "I build products from zero to paying customers",
   career: "Seven years in software. At Payme since 2022, and building pet projects with a team at Buzzi alongside.",
-  title: "Diyorbek Rustamjonov - product engineer, building from zero",
+  title: "Diyorbek Rustamjonov (xattab) - product engineer in Tashkent",
   description:
-    "Product engineer in Tashkent. I build products end to end, from the idea and the data model to the Mini App, the payments and the servers: StarPay, AllSim, iFragment, SplitPay. At Payme since 2022.",
+    "Product engineer in Tashkent. I build Telegram Mini Apps, bots and payment products from zero: StarPay, AllSim, iFragment and SplitPay. At Payme since 2022.",
   line: "I build products from zero to paying customers: the backend, Telegram bots and Mini Apps, payments, and the servers they run on.",
 };
 

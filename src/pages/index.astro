@@ -9,6 +9,7 @@ import ContactIcon from "../components/ContactIcon.astro";
 import Label from "../components/Label.astro";
 import Logo from "../components/Logo.astro";
 import Naqsh from "../components/Naqsh.astro";
+import Seo from "../components/Seo.astro";
 import TelegramMark from "../components/TelegramMark.astro";
 import {
   about,
@@ -31,16 +32,6 @@ const project = (name: string) => {
   return found;
 };
 for (const name of jobs.flatMap((job) => job.work ?? [])) project(name);
-
-const person = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: profile.name,
-  jobTitle: "Backend and DevOps engineer",
-  url: Astro.site,
-  address: { "@type": "PostalAddress", addressLocality: "Tashkent", addressCountry: "UZ" },
-  sameAs: contacts.filter((c) => c.url.startsWith("https")).map((c) => c.url),
-};
 ---
 
 <!doctype html>
@@ -48,18 +39,7 @@ const person = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>{profile.title}</title>
-    <meta name="description" content={profile.description} />
-    <link rel="canonical" href={Astro.site} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#020409" />
-    <meta property="og:type" content="profile" />
-    <meta property="og:url" content={Astro.site} />
-    <meta property="og:title" content={profile.title} />
-    <meta property="og:description" content={profile.line} />
-    <meta property="og:image" content={new URL("/og.jpg", Astro.site)} />
-    <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />
+    <Seo />
   </head>
   <body>
     <a class="skip" href="#experience">Skip to content</a>

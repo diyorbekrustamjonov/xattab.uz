@@ -1,0 +1,117 @@
+---
+/**
+ * Everything in <head> that search engines and link previews read: the title and description,
+ * the icons, Open Graph and X cards, and one JSON-LD graph with the site, the page, me and the
+ * products I built, so Google can tie them together.
+ */
+import { getImage } from "astro:assets";
+import portrait from "../assets/portrait-cut.webp";
+import { anchor, contacts, jobs, profile, projects, readAt } from "../data/site";
+
+const site = Astro.site ?? new URL("https://xattab.uz");
+const url = (path: string) => new URL(path, site).href;
+const og = url("/og.jpg");
+const face = await getImage({ src: portrait, width: 600, format: "jpg" });
+const email = contacts.find((c) => c.url.startsWith("mailto:"))?.url.slice("mailto:".length);
+const current = jobs.find((job) => !job.to);
+
+const me = url("/#me");
+const graph = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": url("/#site"),
+      url: url("/"),
+      name: "xattab",
+      alternateName: profile.name,
+      inLanguage: "en",
+      publisher: { "@id": me },
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": url("/#page"),
+      url: url("/"),
+      name: profile.title,
+      description: profile.description,
+      inLanguage: "en",
+      isPartOf: { "@id": url("/#site") },
+      mainEntity: { "@id": me },
+      primaryImageOfPage: og,
+      dateModified: readAt,
+    },
+    {
+      "@type": "Person",
+      "@id": me,
+      name: profile.name,
+      alternateName: "xattab",
+      givenName: "Diyorbek",
+      familyName: "Rustamjonov",
+      jobTitle: "Product engineer",
+      description: profile.line,
+      url: url("/"),
+      image: url(face.src),
+      email,
+      address: { "@type": "PostalAddress", addressLocality: "Tashkent", addressCountry: "UZ" },
+      worksFor: current && { "@type": "Organization", name: current.company, url: "https://payme.uz" },
+      knowsAbout: [
+        "Product engineering",
+        "Backend development",
+        "Telegram Mini Apps",
+        "Telegram bots",
+        "Payment systems",
+        "TypeScript",
+        "Go",
+        "NestJS",
+        "PostgreSQL",
+        "DevOps",
+      ],
+      sameAs: contacts.filter((c) => c.url.startsWith("https")).map((c) => c.url),
+    },
+    ...projects.map((project) => ({
+      "@type": "SoftwareApplication",
+      "@id": url(`/#${anchor(project.name)}`),
+      name: project.name,
+      description: `${project.kind}. ${project.text}`,
+      url: project.links[0].url,
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web, Telegram",
+      creator: { "@id": me },
+    })),
+  ],
+};
+---
+
+<title>{profile.title}</title>
+<meta name="description" content={profile.description} />
+<meta name="author" content={profile.name} />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href={url("/")} />
+<link rel="sitemap" href="/sitemap.xml" />
+
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#020409" />
+
+<meta property="og:type" content="profile" />
+<meta property="og:site_name" content="xattab" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:url" content={url("/")} />
+<meta property="og:title" content={profile.title} />
+<meta property="og:description" content={profile.line} />
+<meta property="og:image" content={og} />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={`${profile.name}, ${profile.now}`} />
+<meta property="profile:first_name" content="Diyorbek" />
+<meta property="profile:last_name" content="Rustamjonov" />
+<meta property="profile:username" content="xattab" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={profile.title} />
+<meta name="twitter:description" content={profile.line} />
+<meta name="twitter:image" content={og} />
+
+<script type="application/ld+json" is:inline set:html={JSON.stringify(graph)} />

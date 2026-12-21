@@ -68,7 +68,7 @@ const numbers = figures(project.name);
       </div>
       <Image
         src={project.desktop}
-        alt=""
+        alt={`${project.name} website, ${project.host}`}
         widths={[640, 960, 1440]}
         sizes="(max-width: 900px) 92vw, 58vw"
         loading="lazy"
@@ -93,7 +93,7 @@ const numbers = figures(project.name);
           </div>
           <Image
             src={project.phone}
-            alt=""
+            alt={`${project.name} on a phone`}
             widths={[240, 390, 560]}
             sizes="(max-width: 900px) 24vw, 14vw"
             loading="lazy"
