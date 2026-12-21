@@ -2,7 +2,6 @@ import type { ImageMetadata } from "astro";
 import allsimLogo from "../assets/logos/allsim.webp";
 import buzziLogo from "../assets/logos/buzzi.webp";
 import ecmaLogo from "../assets/logos/ecma.webp";
-import globalSolutionsLogo from "../assets/logos/global-solutions.webp";
 import ifragmentLogo from "../assets/logos/ifragment.webp";
 import myuzbekistanLogo from "../assets/logos/myuzbekistan.webp";
 import paymeLogo from "../assets/logos/payme.webp";
@@ -94,7 +93,7 @@ export const profile = {
   name: "Diyorbek Rustamjonov",
   now: "At Payme since 2022",
   short: "Backend and DevOps engineer in Tashkent",
-  career: "Seven years, four teams. At Payme since 2022, with Buzzi and Global Solutions alongside.",
+  career: "Seven years in software. At Payme since 2022, with my own products at Buzzi alongside.",
   title: "Diyorbek Rustamjonov - Backend and DevOps engineer",
   description:
     "Backend and DevOps engineer in Tashkent. At Payme since 2022. Builds payment systems, Telegram products and the servers they run on: StarPay, AllSim, My Uzbekistan, SplitPay, TeleCorp.",
@@ -113,17 +112,9 @@ export const jobs: Job[] = [
     from: "2026-03",
     company: "Buzzi",
     logo: buzziLogo,
-    role: "Backend and DevOps Engineer",
-    text: "StarPay, AllSim, iFragment and SplitPay: the APIs, Telegram bots, Mini Apps and admin panels, and the servers and deploys behind them.",
+    role: "My own product studio",
+    text: "Where my own products live. StarPay, AllSim, iFragment and SplitPay, built from zero: the APIs, Telegram bots, Mini Apps and admin panels, and the servers they run on.",
     work: ["StarPay", "AllSim", "iFragment", "SplitPay"],
-  },
-  {
-    from: "2025-05",
-    company: "Global Solutions",
-    logo: globalSolutionsLogo,
-    role: "Backend and DevOps Engineer",
-    text: "My Uzbekistan, where people buy museum tickets online. Before that, the backend of Panorama Airways.",
-    work: ["My Uzbekistan"],
   },
   {
     from: "2019-04",
@@ -165,7 +156,7 @@ export const projects: Project[] = [
     kind: "Museums and tickets",
     text: "Museums and monuments of Uzbekistan in one place: tickets online, opening hours, prices and the stories behind them. I have worked on it since the first backend and on the rebuilt version that replaced it.",
     facts: [
-      ["Role", "Backend and DevOps at Global Solutions"],
+      ["Role", "Backend and DevOps"],
       ["Since", "2025"],
       ["Built with", "NestJS, Prisma, PostgreSQL, Next.js, Kubernetes"],
     ],
