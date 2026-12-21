@@ -1182,8 +1182,13 @@ main {
   stroke-width: 3;
 }
 
-/* The heart of the star turns, slowly enough to be noticed only after a while. */
-.naqsh .heart {
+.naqsh .ring.thin {
+  stroke: var(--sky);
+  stroke-width: 1.5;
+}
+
+/* The ring of lozenges turns, slowly enough to be noticed only after a while. */
+.naqsh .turn {
   transform-box: view-box;
   transform-origin: center;
   animation: naqsh-turn 90s linear infinite;
@@ -1196,7 +1201,7 @@ main {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .naqsh .heart {
+  .naqsh .turn {
     animation: none;
   }
 }

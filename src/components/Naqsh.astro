@@ -1,9 +1,13 @@
 ---
 /**
- * A naqsh tile in the manner of Samarkand majolica: a cobalt ground with a small repeating star
- * lattice, a double frame, and in the middle the khatam, two interlaced squares round an
- * eight-pointed star. Everything is drawn from its geometry in the colours of the cloth.
+ * A naqsh tile in the manner of Samarkand majolica, with my portrait set in it as a medallion: a
+ * cobalt ground with a small repeating star lattice, a double frame, a ring of lozenges, and the
+ * khatam, two interlaced squares whose eight points stand round the portrait. Everything is drawn
+ * from its geometry in the colours of the cloth.
  */
+import { getImage } from "astro:assets";
+import portrait from "../assets/portrait-cut.webp";
+
 const size = 480;
 const c = size / 2;
 // The inner corners of an eight-pointed {8/3} star lie on this share of its outer radius.
@@ -25,11 +29,24 @@ const polygon = (x: number, y: number, r: number, n: number, turn = 0) =>
 // The ground: small stars on a lattice, crosses between them.
 const step = 60;
 const lattice = Array.from({ length: size / step + 1 }, (_, i) => i * step);
+
+// The medallion: the portrait is scaled so the face fills the circle, the eyes a little above its middle.
+const medallion = 150;
+const face = await getImage({ src: portrait, width: 640, format: "webp" });
+const faceSize = medallion * 2.3;
+const eyes = 0.41;
+const faceX = c - faceSize / 2;
+const faceY = c - 18 - faceSize * eyes;
 ---
 
 <svg class="naqsh" viewBox={`0 0 ${size} ${size}`} aria-hidden="true">
   <defs>
     <clipPath id="naqsh-tile"><rect width={size} height={size} rx="28" /></clipPath>
+    <clipPath id="naqsh-face"><circle cx={c} cy={c} r={medallion} /></clipPath>
+    <radialGradient id="naqsh-light" cx="50%" cy="38%" r="65%">
+      <stop offset="0" stop-color="#fff" />
+      <stop offset="1" stop-color="var(--ivory)" />
+    </radialGradient>
     <radialGradient id="naqsh-ground" cx="50%" cy="50%" r="70%">
       <stop offset="0" stop-color="#0b34c4" />
       <stop offset="1" stop-color="var(--cobalt)" />
@@ -56,25 +73,34 @@ const lattice = Array.from({ length: size / step + 1 }, (_, i) => i * step);
       ].map(([x, y]) => <polygon points={star(x, y, 16)} fill="var(--sky)" />)
     }
 
-    <circle cx={c} cy={c} r="186" fill="var(--cobalt)" />
-    <circle cx={c} cy={c} r="186" class="ring" />
-    {
-      Array.from({ length: 8 }, (_, k) => {
-        const [x, y] = at(c, c, 186, k * 45 + 22.5).split(",").map(Number);
-        return <polygon points={polygon(x, y, 9, 4, k * 45 + 22.5)} fill="var(--sky)" />;
-      })
-    }
-
-    <polygon points={polygon(c, c, 160, 4, 45)} class="khatam" />
-    <polygon points={polygon(c, c, 160, 4, 0)} class="khatam" />
-    <polygon points={polygon(c, c, 160, 4, 45)} class="khatam-line" />
-    <circle cx={c} cy={c} r="104" fill="var(--ink)" />
-    <circle cx={c} cy={c} r="104" class="ring" />
-    <g class="heart">
-      <polygon points={star(c, c, 96)} fill="#fff" />
-      <polygon points={star(c, c, 60, 22.5)} fill="var(--sky)" />
-      <polygon points={polygon(c, c, 26, 8, 22.5)} fill="var(--cobalt)" />
-      <polygon points={star(c, c, 18, 0, 0.5)} fill="#fff" />
+    <circle cx={c} cy={c} r="204" fill="var(--cobalt)" />
+    <g class="turn">
+      <circle cx={c} cy={c} r="204" class="ring" />
+      {
+        Array.from({ length: 8 }, (_, k) => {
+          const [x, y] = at(c, c, 204, k * 45 + 22.5).split(",").map(Number);
+          return <polygon points={polygon(x, y, 9, 4, k * 45 + 22.5)} fill="var(--sky)" />;
+        })
+      }
     </g>
+
+    <polygon points={polygon(c, c, 194, 4, 45)} class="khatam" />
+    <polygon points={polygon(c, c, 194, 4, 0)} class="khatam" />
+    <polygon points={polygon(c, c, 194, 4, 45)} class="khatam-line" />
+
+    <circle cx={c} cy={c} r={medallion} fill="url(#naqsh-light)" />
+    <image
+      href={face.src}
+      x={faceX}
+      y={faceY}
+      width={faceSize}
+      height={faceSize}
+      clip-path="url(#naqsh-face)"
+      preserveAspectRatio="xMidYMid slice"
+    />
+    <circle cx={c} cy={c} r={medallion} class="ring" stroke-width="5" />
+    <circle cx={c} cy={c} r={medallion + 8} class="ring thin" />
+    <polygon points={star(c, c + medallion, 20)} fill="#fff" />
+    <polygon points={star(c, c + medallion, 11, 22.5)} fill="var(--sky)" />
   </g>
 </svg>
