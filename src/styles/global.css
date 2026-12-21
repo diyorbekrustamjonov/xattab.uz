@@ -389,7 +389,7 @@ h2 {
   position: absolute;
   right: 2%;
   bottom: 0;
-  z-index: -1;
+  z-index: -3;
   width: min(70vw, 120lvh);
   aspect-ratio: 1;
   background: radial-gradient(closest-side, rgb(77 166 255 / 0.32), rgb(8 54 170 / 0.16) 55%, transparent);
@@ -403,8 +403,8 @@ h2 {
   bottom: 0;
   z-index: -1;
   width: auto;
-  height: min(90lvh, 48vw);
-  filter: contrast(1.05) drop-shadow(0 30px 60px rgb(0 0 0 / 0.45));
+  height: var(--photo);
+  filter: contrast(1.05);
   /* The sweater runs to the edges of the photo: fade the foot and both sides into the silk. */
   -webkit-mask-image:
     linear-gradient(#000 72%, transparent 98%), linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
@@ -414,31 +414,47 @@ h2 {
   mask-composite: intersect;
 }
 
+/* The name is set as a poster in Anton: both words fill one width, --name, the way DIYORBEK is
+   3.5em wide in it and RUSTAMJONOV 5.44em, a capital 0.87em high. It stands beside the head. */
+.woven .first {
+  --photo: min(90lvh, 48vw);
+  --left: max(var(--pad), 50vw - 740px + var(--pad));
+  /* From the left edge of the text to the hair, which starts a fifth into the photo. */
+  --name: min((100lvh - 260px) * 2.2, 96vw - var(--photo) * 0.79 - var(--left));
+  --one: calc(var(--name) / 3.52);
+  --two: calc(var(--name) / 5.46);
+}
+
 .woven .first h1 {
+  z-index: -2;
   align-self: center;
   width: 100%;
   max-width: calc(1480px - 2 * var(--pad));
   margin: 0 auto;
-  font-size: clamp(56px, min(8.6vw, 13lvh), 168px);
-  font-weight: 720;
-  letter-spacing: -0.035em;
-  line-height: 0.92;
+  font-family: Anton, var(--display);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 0.87;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
+/* On arrival the first name rises first, the surname after it. */
 .woven .first h1 span {
   display: block;
+  font-size: var(--one);
+  animation: rise 900ms var(--ease) both;
 }
 
 .woven .first h1 span + span {
-  /* the clip stops at the line box: give the j its tail back */
   width: max-content;
-  max-width: 100%;
-  padding-bottom: 0.16em;
-  margin-bottom: -0.16em;
+  margin-top: 0.2em;
   background: linear-gradient(90deg, #fff 20%, #9fd0ff);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  font-size: var(--two);
+  animation-delay: 160ms;
 }
 
 /* Content: a white page that slides over the cloth, after TBC Salom. */
@@ -1467,28 +1483,51 @@ main {
   }
 }
 
-/* A tall screen: the portrait at the top, the name over its foot. */
-@media (max-aspect-ratio: 4 / 5) {
+/* A tall screen: the first name stands behind the head, the surname runs over the chest, each to
+   the full width, and the portrait takes the height left between them and the dock. */
+@media (max-aspect-ratio: 9 / 10), (max-width: 560px) {
+  .woven .first {
+    --name: 100cqw;
+    --bar: 84px;
+    --dock: 138px;
+    --foot: calc(var(--dock) + var(--two) * 0.87 + 18px);
+    --crown: calc(var(--bar) + var(--one) * 0.62);
+    --face: clamp(56cqw, (100lvh - var(--crown) - var(--foot)) / 0.86, 158cqw);
+    --head: max(var(--crown), 100lvh - var(--foot) - var(--face) * 0.86);
+    container-type: inline-size;
+  }
   .woven .face {
-    top: 64px;
+    top: var(--head);
     right: auto;
     bottom: auto;
     left: 50%;
-    width: min(100vw, 60lvh);
+    width: var(--face);
+    max-width: none;
     height: auto;
     translate: -50% 0;
   }
+  /* The light stays behind the first name. */
   .woven .first::before {
     top: 4%;
     right: 50%;
     bottom: auto;
+    z-index: -3;
     width: min(120vw, 70lvh);
     translate: 50% 0;
   }
   .woven .first h1 {
+    z-index: auto;
     align-self: end;
     margin-bottom: 18px;
-    font-size: clamp(46px, 13vw, 96px);
+  }
+  .woven .first h1 span:first-child {
+    position: absolute;
+    top: calc(var(--head) - var(--one) * 0.62);
+    left: var(--pad);
+    z-index: -2;
+  }
+  .woven .first h1 span + span {
+    margin-top: 0;
   }
 }
 
@@ -1510,56 +1549,9 @@ main {
   .woven .first .eyebrow {
     display: none;
   }
-  /* The opening is a poster: the first name stands behind the head, the surname runs over the
-     chest, each set to the full width. The sizes come from the letters of Anton: DIYORBEK is 3.5em
-     wide, RUSTAMJONOV 5.44em, a capital 0.87em high. */
   .woven .first {
-    --one: calc(100cqw / 3.52);
-    --two: calc(100cqw / 5.46);
+    --bar: 74px;
     --dock: 171px;
-    --foot: calc(var(--dock) + var(--two) * 0.87 + 18px);
-    --crown: calc(74px + var(--one) * 0.62);
-    --face: clamp(67cqw, (100lvh - var(--crown) - var(--foot)) / 0.86, 158cqw);
-    --head: max(var(--crown), 100lvh - var(--foot) - var(--face) * 0.86);
-    container-type: inline-size;
-  }
-  .woven .face {
-    top: var(--head);
-    width: var(--face);
-    max-width: none;
-    /* No shadow: the mask would cut it off in a straight line across the first name. */
-    filter: contrast(1.05);
-  }
-  .woven .first h1 {
-    font-family: Anton, var(--display);
-    font-weight: 400;
-    letter-spacing: 0;
-    line-height: 0.87;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-  .woven .first h1 span:first-child {
-    position: absolute;
-    top: calc(var(--head) - var(--one) * 0.62);
-    left: var(--pad);
-    z-index: -2;
-    font-size: var(--one);
-  }
-  /* The light stays behind the first name, the name behind the head. */
-  .woven .first::before {
-    z-index: -3;
-  }
-  .woven .first h1 span + span {
-    margin: 0;
-    padding: 0;
-    font-size: var(--two);
-  }
-  /* On arrival the first name rises from behind the head and the surname from below. */
-  .woven .first h1 span {
-    animation: rise 900ms var(--ease) both;
-  }
-  .woven .first h1 span + span {
-    animation-delay: 160ms;
   }
   .woven .beat {
     padding-bottom: max(28px, env(safe-area-inset-bottom));
@@ -1837,8 +1829,8 @@ main {
   .woven .first {
     padding-top: 64px;
   }
-  .woven .first h1 {
-    font-size: clamp(40px, 7vw, 64px);
+  .woven .first {
+    --name: min(46vw, (100lvh - 150px) * 2.1);
   }
   .woven .beat {
     padding-block: 60px 14px;

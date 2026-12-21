@@ -10,7 +10,10 @@ import { anchor, contacts, jobs, profile, projects, readAt } from "../data/site"
 
 const site = Astro.site ?? new URL("https://xattab.uz");
 const url = (path: string) => new URL(path, site).href;
-const og = url("/og.jpg");
+/** Drawn from scripts/og.html. Messengers keep a picture by its address: a new one gets a new number. */
+const og = url("/og.jpg?v=2");
+/** What a messenger prints over the picture: short, the picture already says the rest. */
+const shared = { title: profile.name, description: `${profile.now}. ${profile.short}.` };
 const face = await getImage({ src: portrait, width: 600, format: "jpg" });
 const email = contacts.find((c) => c.url.startsWith("mailto:"))?.url.slice("mailto:".length);
 const current = jobs.find((job) => !job.to);
@@ -129,8 +132,8 @@ const graph = {
 <meta property="og:site_name" content="xattab" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:url" content={url("/")} />
-<meta property="og:title" content={profile.title} />
-<meta property="og:description" content={profile.line} />
+<meta property="og:title" content={shared.title} />
+<meta property="og:description" content={shared.description} />
 <meta property="og:image" content={og} />
 <meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:width" content="1200" />
@@ -140,8 +143,8 @@ const graph = {
 <meta property="profile:last_name" content="Rustamjonov" />
 <meta property="profile:username" content="xattab" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content={profile.title} />
-<meta name="twitter:description" content={profile.line} />
+<meta name="twitter:title" content={shared.title} />
+<meta name="twitter:description" content={shared.description} />
 <meta name="twitter:image" content={og} />
 
 <script type="application/ld+json" is:inline set:html={JSON.stringify(graph)} />
