@@ -16,6 +16,20 @@ const email = contacts.find((c) => c.url.startsWith("mailto:"))?.url.slice("mail
 const current = jobs.find((job) => !job.to);
 
 const me = url("/#me");
+
+// What each product is to a search engine: its category and what people type to find it.
+const category: Record<string, string> = {
+  StarPay: "ShoppingApplication",
+  AllSim: "TravelApplication",
+  SplitPay: "FinanceApplication",
+  iFragment: "ShoppingApplication",
+};
+const keywords: Record<string, string> = {
+  StarPay: "Telegram Stars, Telegram Premium, Telegram gifts, buy in Uzbek so'm, Click, Payme, Telegram Mini App",
+  AllSim: "eSIM, travel eSIM, mobile data abroad, virtual number for Telegram, Uzbekistan, Payme, Click, Uzum",
+  SplitPay: "split payments, payouts to self-employed, marketplace payments, fiscal receipt, payment API, Uzbekistan",
+  iFragment: "Telegram Stars, Telegram Premium, buy with crypto, TON, partner API, reseller API",
+};
 const graph = {
   "@context": "https://schema.org",
   "@graph": [
@@ -44,7 +58,14 @@ const graph = {
       "@type": "Person",
       "@id": me,
       name: profile.name,
-      alternateName: "xattab",
+      // The ways people write my name: in Latin both orders, the older spelling, Cyrillic, and the handle.
+      alternateName: [
+        "xattab",
+        "Rustamjonov Diyorbek",
+        "Diyorbek Rustamjanov",
+        "Диёрбек Рустамжонов",
+        "Рустамжонов Диёрбек",
+      ],
       givenName: "Diyorbek",
       familyName: "Rustamjonov",
       jobTitle: "Product engineer",
@@ -65,7 +86,12 @@ const graph = {
         "NestJS",
         "PostgreSQL",
         "DevOps",
+        "Telegram Stars",
+        "eSIM",
+        "Split payments",
       ],
+      nationality: { "@type": "Country", name: "Uzbekistan" },
+      mainEntityOfPage: { "@id": url("/#page") },
       sameAs: contacts.filter((c) => c.url.startsWith("https")).map((c) => c.url),
     },
     ...projects.map((project) => ({
@@ -74,9 +100,13 @@ const graph = {
       name: project.name,
       description: `${project.kind}. ${project.text}`,
       url: project.links[0].url,
-      applicationCategory: "BusinessApplication",
+      sameAs: project.links.map((link) => link.url),
+      applicationCategory: category[project.name] ?? "BusinessApplication",
       operatingSystem: "Web, Telegram",
+      keywords: keywords[project.name],
+      areaServed: { "@type": "Country", name: "Uzbekistan" },
       creator: { "@id": me },
+      author: { "@id": me },
     })),
   ],
 };
