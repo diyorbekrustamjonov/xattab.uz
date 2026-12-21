@@ -22,13 +22,17 @@ export function follow() {
     if (section) seen.observe(section);
   }
   // Over the white page the header turns light; over the cloth it stays dark.
-  const nav = document.querySelector<HTMLElement>(".nav");
+  // On a phone the sections sit in a bar at the bottom, so each part looks at what is behind itself.
+  const parts = document.querySelectorAll<HTMLElement>(".nav, .nav nav");
   const page = document.querySelector<HTMLElement>("#page");
-  if (!nav || !page) return;
+  if (!page) return;
   const tone = () => {
     const { top, bottom } = page.getBoundingClientRect();
-    const middle = nav.offsetHeight / 2;
-    nav.toggleAttribute("data-light", top <= middle && bottom > middle);
+    for (const part of parts) {
+      const box = part.getBoundingClientRect();
+      const middle = box.top + box.height / 2;
+      part.toggleAttribute("data-light", top <= middle && bottom > middle);
+    }
   };
   addEventListener("scroll", tone, { passive: true });
   addEventListener("resize", tone);
