@@ -345,40 +345,6 @@ h2 {
   content: "";
 }
 
-/* The products as app icons on a home screen: each one leads to its case. */
-.apps {
-  display: flex;
-  gap: 22px;
-  margin-top: 22px;
-}
-
-.apps a {
-  display: grid;
-  justify-items: center;
-  gap: 8px;
-  color: rgb(255 255 255 / 0.82);
-  font-size: 13px;
-  font-weight: 550;
-  text-decoration: none;
-  transition: color 200ms var(--ease);
-}
-
-.apps .logo {
-  border-radius: 14px;
-  box-shadow:
-    0 0 0 1px rgb(255 255 255 / 0.12),
-    0 10px 24px rgb(0 0 0 / 0.4);
-  transition: translate 200ms var(--ease);
-}
-
-.apps a:hover {
-  color: #fff;
-}
-
-.apps a:hover .logo {
-  translate: 0 -3px;
-}
-
 .woven .dock-actions {
   flex: none;
 }
@@ -1528,18 +1494,14 @@ main {
     line-height: 1.2;
     text-wrap: balance;
   }
-  /* One line and the icons say it: the small caption would be one text too many. */
+  /* The name and one line say it: the small caption would be one text too many. */
   .woven .first .eyebrow {
     display: none;
   }
-  .apps {
-    justify-content: space-between;
-    margin-top: 18px;
-  }
   /* The portrait grows with the height left over the words, so a tall screen has no empty silk. */
   .woven .face {
-    --face: clamp(min(100vw, 60lvh), 100lvh - 400px, 140vw);
-    top: max(64px, 100lvh - var(--face) * 0.9 - 370px);
+    --face: clamp(min(100vw, 60lvh), 100lvh - 300px, 150vw);
+    top: max(64px, 100lvh - var(--face) * 0.9 - 268px);
     width: var(--face);
     max-width: none;
   }
@@ -1622,6 +1584,25 @@ main {
   }
   .woven .opening {
     height: 118lvh;
+  }
+
+  /* Each section opens with its number on a line across the page, so it is clear where one ends. */
+  .head h2::before {
+    width: auto;
+    background:
+      url("/ikat-mark.svg") 0 50% / 18px no-repeat,
+      linear-gradient(#d5dceb, #d5dceb) 68px 50% / 100% 1px no-repeat;
+  }
+
+  /* A job is a card of its own, like a product below. */
+  .jobs {
+    gap: 14px;
+  }
+  .jobs > li {
+    padding: 18px;
+    border: 1px solid var(--rule);
+    border-radius: 24px;
+    background: #fff;
   }
 
   /* The products in one row that snaps card by card; the edge of the next one shows. */
@@ -1778,11 +1759,7 @@ main {
 /* A short phone: the portrait and the name need the room more than the text does. */
 @media (max-width: 560px) and (max-height: 720px) {
   .woven .face {
-    --face: min(80vw, 46lvh);
-  }
-  .apps .logo {
-    width: 48px;
-    height: 48px;
+    --face: min(100vw, 60lvh);
   }
   .woven .dock {
     gap: 14px;

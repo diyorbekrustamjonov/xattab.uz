@@ -64,16 +64,6 @@ for (const name of jobs.flatMap((job) => job.work ?? [])) project(name);
             <div>
               <p class="eyebrow">{profile.now}</p>
               <p>{profile.short}</p>
-              <ul class="apps" aria-label="Products I built">
-                {projects.map(({ name, logo }) => (
-                  <li>
-                    <a href={`#${anchor(name)}`}>
-                      <Logo name={name} logo={logo} size={56} />
-                      {name}
-                    </a>
-                  </li>
-                ))}
-              </ul>
             </div>
             <div class="dock-actions">
               <a class="button" href="#work">
