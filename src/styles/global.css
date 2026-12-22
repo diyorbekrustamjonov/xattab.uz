@@ -149,7 +149,7 @@ h2 {
 .mark::before {
   width: 26px;
   height: 26px;
-  background: url("/ikat-mark.svg") center / contain no-repeat;
+  background: url("/ikat-mark.svg?v=2") center / contain no-repeat;
   content: "";
 }
 
@@ -537,7 +537,7 @@ main {
   letter-spacing: 0.14em;
   line-height: 18px;
   padding-left: 28px;
-  background: url("/ikat-mark.svg") 0 50% / 18px no-repeat;
+  background: url("/ikat-mark.svg?v=2") 0 50% / 18px no-repeat;
   content: counter(head, decimal-leading-zero);
 }
 
@@ -1246,7 +1246,7 @@ main {
 .about .made-title::before {
   width: 16px;
   height: 16px;
-  background: url("/ikat-mark.svg") center / contain no-repeat;
+  background: url("/ikat-mark.svg?v=2") center / contain no-repeat;
   content: "";
 }
 
@@ -1563,7 +1563,7 @@ main {
   .head h2::before {
     width: auto;
     background:
-      url("/ikat-mark.svg") 0 50% / 18px no-repeat,
+      url("/ikat-mark.svg?v=2") 0 50% / 18px no-repeat,
       linear-gradient(#d5dceb, #d5dceb) 68px 50% / 100% 1px no-repeat;
   }
 

@@ -37,31 +37,37 @@ const smooth = (a, b, x) => {
   return t * t * (3 - 2 * t);
 };
 
+// Across, a whole number of pairs of tulips fits the repeat.
+const TULIP = 0.92;
+const PAIRS = 10;
+const perPixel = (PAIRS * 2 * TULIP) / W;
+
 /*
- * Zigzags running across the cloth, one repeat 1.3 high: ivory, sky and azure lightning edged in ink.
- * Only open lines, on purpose: rings around a centre in these colours read as an eye bead (ko'zmunchoq).
+ * The tulips (lola) of Uzbek ikat, one 1.3 high, standing and hanging by turns, ringed in ivory and
+ * ink. Nothing here is a ring around a centre, on purpose: in these colours that reads as an eye
+ * bead (ko'zmunchoq).
  */
 function ikat(qx, qy) {
-  const rise = 0.52 * tri(qx / ZIGZAG) + 0.02 * tri(qy * 5);
-  const at = fract((qy + rise) / 1.3);
-  if (at < 0.05) return INK;
-  if (at < 0.2) return IVORY;
-  if (at < 0.25) return INK;
-  if (at < 0.42) return COBALT;
-  if (at < 0.56) return SKY;
-  if (at < 0.68) return AZURE;
-  if (at < 0.73) return INK;
-  if (at < 0.78) return IVORY;
+  const column = Math.floor(qx / TULIP);
+  const x = Math.abs(fract(qx / TULIP) - 0.5);
+  const up = (fract(qy / 1.3 + 0.5) - 0.5) * (column % 2 ? 1 : -1);
+  // The flower: three points above, a round cup below. `d` is how deep inside it the thread is.
+  const crown = 0.2 + 0.24 * tri(x / 0.27) - x * 0.1;
+  const cup = -0.13 + 1.7 * x * x;
+  const d = Math.min(crown - up, up - cup, (0.42 - x) * 1.1);
+  if (d > 0.115) return x < 0.075 && up < 0.2 ? IVORY : SKY;
+  if (d > 0.075) return AZURE;
+  if (d > 0.04) return INK;
+  if (d > -0.02) return IVORY;
+  // The stem and a pair of leaves rising from its foot.
+  if (up < 0 && up > -0.48 && x < 0.035) return IVORY;
+  const leaf = up + 0.44 - x * 0.85;
+  if (x < 0.41 && leaf > 0 && leaf < 0.115) return leaf < 0.045 ? IVORY : SKY;
   return COBALT;
 }
 
-// Across, a whole number of zigzags fits the repeat.
-const ZIGZAG = 0.92;
-const ZIGZAGS = 20;
-const perPixel = (ZIGZAGS * ZIGZAG) / W;
-
 /**
- * `core` pixels of woven cloth holding `rows` repeats of the zigzag, centred in `height`; with `fringe`
+ * `core` pixels of woven cloth holding `rows` rows of tulips, centred in `height`; with `fringe`
  * the threads run on loose above and below it, without it the cloth fills the height and wraps.
  */
 async function weave(file, { height: H, core: CORE, rows, fringe }) {
@@ -74,7 +80,7 @@ async function weave(file, { height: H, core: CORE, rows, fringe }) {
     const loose = (seed) => (1 + (noise(id, 6, seed) * 0.55 + hash(id + seed * 0.37) ** 2 * 0.45) * 15) * SCALE;
     const top = fringe ? (H - CORE) / 2 - loose(29) : 0;
     const bottom = fringe ? (H + CORE) / 2 + loose(41) : H;
-    const bleed = (own - 0.5) * 0.07 + (bunch - 0.5) * 0.34;
+    const bleed = (own - 0.5) * 0.07 + (bunch - 0.5) * 0.2;
     const qx = (id + 0.5) * THREAD * perPixel;
     const shade = 0.86 + 0.14 * Math.sin((id / THREADS) * Math.PI * 2 * 5 + 1.3) * (0.6 + 0.4 * bunch);
     const x0 = Math.round(id * THREAD);
