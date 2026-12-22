@@ -1,0 +1,162 @@
+---
+/**
+ * The page Telegram opens as Instant View: the same facts as the home page, as a plain article, for
+ * Telegram drops all design. scripts/instant-view.txt is its template. Search engines are sent home.
+ * Pictures are JPEG, the format the Instant View docs name.
+ */
+import { getImage } from "astro:assets";
+import { about, community, contacts, figures, jobs, period, profile, projects, readAt, readOn } from "../data/site";
+
+const site = Astro.site ?? new URL("https://xattab.uz");
+const home = new URL("/", site).href;
+const cover = new URL("/og.jpg?v=4", site).href;
+const products = await Promise.all(
+  [...projects, community].map(async (project) => ({
+    ...project,
+    shot: await getImage({ src: project.desktop, width: 1440, format: "jpg", quality: 85 }),
+    numbers: figures(project.name),
+  })),
+);
+const live = products.slice(0, projects.length);
+const [group] = products.slice(projects.length);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{profile.name}</title>
+    <meta name="description" content={`${profile.short}.`} />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href={home} />
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="xattab" />
+    <meta property="og:title" content={profile.name} />
+    <meta property="og:description" content={`${profile.short}.`} />
+    <meta property="og:url" content={new URL("/instant/", site).href} />
+    <meta property="og:image" content={cover} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="article:published_time" content={readAt} />
+  </head>
+  <body>
+    <article>
+      <h1>{profile.name}</h1>
+      <p class="subtitle">{profile.short}</p>
+      <figure class="cover"><img src={cover} width="1200" height="630" alt={profile.name} /></figure>
+
+      <div class="body">
+        {about.text.map((text) => <p>{text}</p>)}
+
+        <h2>Experience</h2>
+        {
+          jobs.map((job) => (
+            <>
+              <h3>{job.company}</h3>
+              <p>
+                <em>
+                  {job.role}. {period(job)}
+                </em>
+              </p>
+              <p>{job.text}</p>
+            </>
+          ))
+        }
+
+        <h2>Live now</h2>
+        {
+          [...live, group].map((product) => (
+            <>
+              <h3>{product.name}</h3>
+              <figure>
+                <img
+                  src={new URL(product.shot.src, site).href}
+                  width={product.shot.attributes.width}
+                  height={product.shot.attributes.height}
+                  alt={`The ${product.name} website`}
+                />
+                <figcaption>{product.kind}</figcaption>
+              </figure>
+              <p>{product.text}</p>
+              <ul>
+                {product.numbers?.map(({ value, what }) => (
+                  <li>
+                    <strong>{value.toLocaleString("en-US")}</strong> {what}
+                  </li>
+                ))}
+                {product.facts.map(([term, value]) => (
+                  <li>
+                    {term}: {value}
+                  </li>
+                ))}
+              </ul>
+              <p>
+                {product.links.map((link, i) => (
+                  <>
+                    {i > 0 && " | "}
+                    <a href={link.url}>{link.label}</a>
+                  </>
+                ))}
+              </p>
+            </>
+          ))
+        }
+
+        <h2>Write to me</h2>
+        <ul>
+          {
+            contacts.map((contact) => (
+              <li>
+                {contact.name}: <a href={contact.url}>{contact.handle}</a>
+              </li>
+            ))
+          }
+        </ul>
+        <p><a href={home}>Open the full site</a></p>
+        <footer>Figures are read from the production databases, last on {readOn}.</footer>
+      </div>
+    </article>
+  </body>
+</html>
+
+<style>
+  body {
+    margin: 0;
+    background: #fff;
+    color: #0a1033;
+    font: 18px / 1.6 system-ui, sans-serif;
+  }
+  article {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 32px 20px 64px;
+  }
+  h1,
+  h2,
+  h3 {
+    line-height: 1.15;
+  }
+  h2 {
+    margin-top: 2em;
+  }
+  figure {
+    margin: 24px 0;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+  }
+  figcaption,
+  footer,
+  .subtitle {
+    color: #5b6178;
+  }
+  a {
+    color: #1d4fd8;
+  }
+</style>
