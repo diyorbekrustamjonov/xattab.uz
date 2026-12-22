@@ -482,7 +482,7 @@ h2 {
   width: 100vw;
   height: 96px;
   margin: calc(var(--gap) * -0.5) 0 calc(var(--gap) * 0.5) calc(50% - 50vw);
-  background: url("/woven-band.webp") 0 50% / auto 96px repeat-x;
+  background: url("/woven-band.webp?v=2") 0 50% / auto 96px repeat-x;
   content: "";
 }
 
@@ -1308,7 +1308,7 @@ main {
   width: max-content;
   max-width: 100%;
   margin: 0 0 clamp(28px, 4vw, 56px);
-  background: url("/woven-tile.webp") 0 0 / auto 0.9em repeat;
+  background: url("/woven-tile.webp?v=2") 0 0 / auto 0.9em repeat;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

@@ -37,34 +37,31 @@ const smooth = (a, b, x) => {
   return t * t * (3 - 2 * t);
 };
 
-/* The almonds of the cloth, ringed in ivory and ink, with ram's horns between (as in src/cloth/shader.ts). */
+/*
+ * Zigzags running across the cloth, one repeat 1.3 high: ivory, sky and azure lightning edged in ink.
+ * Only open lines, on purpose: rings around a centre in these colours read as an eye bead (ko'zmunchoq).
+ */
 function ikat(qx, qy) {
-  const cx = qx / 0.92;
-  const cy = qy / 1.3 + (((Math.floor(cx + 0.5) % 2) + 2) % 2) * 0.5;
-  const fx = (fract(cx + 0.5) - 0.5) * 0.92;
-  const fy = (fract(cy + 0.5) - 0.5) * 1.3;
-  const z = 0.035 * tri(qy * 5);
-  const d = Math.hypot(fx * 1.45, fy * 0.86) + z + 0.05 * smooth(0, 0.5, Math.abs(fy));
-  const horn = Math.abs(Math.hypot(Math.abs(fx) - 0.44, (Math.abs(fy) - 0.325) * 0.72) - 0.13) + z * 0.5;
-  let k = COBALT;
-  if (horn < 0.052) k = IVORY;
-  if (horn < 0.024) k = INK;
-  if (d < 0.5) k = IVORY;
-  if (d < 0.455) k = INK;
-  if (d < 0.37) k = AZURE;
-  if (d < 0.3) k = IVORY;
-  if (d < 0.262) k = SKY;
-  if (d < 0.165) k = COBALT;
-  if (d < 0.065) k = IVORY;
-  return k;
+  const rise = 0.52 * tri(qx / ZIGZAG) + 0.02 * tri(qy * 5);
+  const at = fract((qy + rise) / 1.3);
+  if (at < 0.05) return INK;
+  if (at < 0.2) return IVORY;
+  if (at < 0.25) return INK;
+  if (at < 0.42) return COBALT;
+  if (at < 0.56) return SKY;
+  if (at < 0.68) return AZURE;
+  if (at < 0.73) return INK;
+  if (at < 0.78) return IVORY;
+  return COBALT;
 }
 
-// Across, a whole number of pairs of almonds fits the repeat.
-const PAIRS = 10;
-const perPixel = (PAIRS * 2 * 0.92) / W;
+// Across, a whole number of zigzags fits the repeat.
+const ZIGZAG = 0.92;
+const ZIGZAGS = 20;
+const perPixel = (ZIGZAGS * ZIGZAG) / W;
 
 /**
- * `core` pixels of woven cloth holding `rows` rows of almonds, centred in `height`; with `fringe`
+ * `core` pixels of woven cloth holding `rows` repeats of the zigzag, centred in `height`; with `fringe`
  * the threads run on loose above and below it, without it the cloth fills the height and wraps.
  */
 async function weave(file, { height: H, core: CORE, rows, fringe }) {
