@@ -25,35 +25,33 @@
         height: 630px;
         margin: 0;
         overflow: hidden;
-        background: radial-gradient(circle at 74% 45%, #1238b8, #071a66 45%, #030617 85%);
+        background: #030617;
         color: #fff;
         font-family: Inter, sans-serif;
       }
-      /* The tiles of the About card, behind the portrait and lost in the blue towards the name. */
-      .tiles {
+      /* The cloth is drawn by Codex; the portrait and the letters are the real ones of the site. */
+      .cloth {
         position: absolute;
-        inset: 0 0 0 auto;
-        width: 640px;
-        background: url("../src/assets/naqsh.webp") 50% 0 / cover;
-        opacity: 0.75;
-        mask-image: linear-gradient(90deg, transparent, #000 45%);
+        inset: 0;
       }
       .face {
         position: absolute;
-        right: -20px;
-        bottom: -70px;
-        width: 660px;
-        filter: contrast(1.05) drop-shadow(0 0 50px rgb(2 6 40 / 0.9));
+        right: -40px;
+        bottom: -90px;
+        width: 690px;
+        filter: contrast(1.05);
+        mask-image:
+          linear-gradient(#000 80%, transparent 99%), linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+        mask-composite: intersect;
       }
       .shade {
         position: absolute;
         inset: 0;
-        background:
-          linear-gradient(90deg, rgb(3 6 23 / 0.75), transparent 58%), linear-gradient(transparent 72%, rgb(3 6 23 / 0.8));
+        background: linear-gradient(90deg, rgb(3 6 23 / 0.8), rgb(3 6 23 / 0.45) 50%, transparent 80%);
       }
       .mark {
         position: absolute;
-        top: 48px;
+        top: 34px;
         left: 56px;
         display: flex;
         align-items: center;
@@ -67,10 +65,10 @@
       }
       h1 {
         position: absolute;
-        top: 158px;
+        top: 188px;
         left: 56px;
         margin: 0;
-        font: 400 178px / 0.87 Anton, sans-serif;
+        font: 400 176px / 0.87 Anton, sans-serif;
         text-transform: uppercase;
       }
       h1 span {
@@ -82,25 +80,15 @@
         background: linear-gradient(90deg, #fff 20%, #9fd0ff);
         background-clip: text;
         color: transparent;
-        font-size: 114.5px;
-      }
-      p {
-        position: absolute;
-        bottom: 56px;
-        left: 56px;
-        margin: 0;
-        font-size: 40px;
-        font-weight: 600;
-        letter-spacing: -0.02em;
+        font-size: 113.5px;
       }
     </style>
   </head>
   <body>
-    <div class="tiles"></div>
-    <img class="face" src="../src/assets/portrait-cut.webp" alt="" />
+    <img class="cloth" src="og-ikat.webp" alt="" />
     <div class="shade"></div>
+    <img class="face" src="../src/assets/portrait-cut.webp" alt="" />
     <div class="mark"><img src="../public/ikat-mark.svg" alt="" />xattab</div>
     <h1><span>Diyorbek</span><span>Rustamjonov</span></h1>
-    <p>Product engineer in Tashkent</p>
   </body>
 </html>
