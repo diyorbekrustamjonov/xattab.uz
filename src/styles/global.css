@@ -111,11 +111,9 @@ h2 {
 }
 
 .nav[data-light] {
-  background: rgb(255 255 255 / 0.88);
+  background: #fff;
   box-shadow: 0 1px 0 var(--rule);
   color: var(--ink);
-  backdrop-filter: blur(14px) saturate(1.6);
-  -webkit-backdrop-filter: blur(14px) saturate(1.6);
 }
 
 .nav nav[data-light] {
@@ -149,20 +147,18 @@ h2 {
 .mark::before {
   width: 26px;
   height: 26px;
-  background: url("/ikat-mark.svg") center / contain no-repeat;
+  background: url("/ikat-mark.svg?v=2") center / contain no-repeat;
   content: "";
 }
 
-/* The sections as one glass pill; the one in view is filled. */
+/* The sections as one pill; the one in view is filled. */
 .nav nav {
   display: flex;
   gap: 2px;
   padding: 4px;
   border: 1px solid rgb(255 255 255 / 0.14);
   border-radius: 999px;
-  background: rgb(255 255 255 / 0.07);
-  backdrop-filter: blur(16px) saturate(1.4);
-  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  background: rgb(10 16 51 / 0.72);
   font-size: 14px;
   font-weight: 550;
 }
@@ -454,35 +450,18 @@ h2 {
   outline-color: var(--ink);
 }
 
-/* The page ends in loose threads where it meets the cloth. */
-.woven .page::before,
-.woven .page::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 calc(100% - 4px);
-  height: 64px;
-  background: url("/fringe.svg") repeat-x;
-  pointer-events: none;
-}
-
-.woven .page::after {
-  inset: calc(100% - 4px) 0 auto;
-  scale: 1 -1;
-}
-
 .page section {
   padding-top: var(--gap);
   scroll-margin-top: 24px;
 }
 
-/* Between sections, a ribbon of the same cloth, edge to edge, its threads loose at both sides.
-   scripts/weave-band.mjs weaves it. */
+/* Between sections, a ribbon of the majolica of About, edge to edge, a row of its stars in the middle. */
 .page section + section::before {
   display: block;
   width: 100vw;
-  height: 96px;
+  height: 104px;
   margin: calc(var(--gap) * -0.5) 0 calc(var(--gap) * 0.5) calc(50% - 50vw);
-  background: url("/woven-band.webp") 0 50% / auto 96px repeat-x;
+  background: var(--majolica) 50% 14.5% / 344px auto repeat-x;
   content: "";
 }
 
@@ -537,7 +516,7 @@ main {
   letter-spacing: 0.14em;
   line-height: 18px;
   padding-left: 28px;
-  background: url("/ikat-mark.svg") 0 50% / 18px no-repeat;
+  background: url("/ikat-mark.svg?v=2") 0 50% / 18px no-repeat;
   content: counter(head, decimal-leading-zero);
 }
 
@@ -586,7 +565,7 @@ main {
 .jobs > li {
   padding-top: 26px;
   border: 0;
-  background: url("/ikat-line.svg") 0 0 / auto 12px repeat-x;
+  background: url("/ikat-line.svg?v=2") 0 0 / auto 12px repeat-x;
 }
 
 .jobs .when {
@@ -1246,7 +1225,7 @@ main {
 .about .made-title::before {
   width: 16px;
   height: 16px;
-  background: url("/ikat-mark.svg") center / contain no-repeat;
+  background: url("/ikat-mark.svg?v=2") center / contain no-repeat;
   content: "";
 }
 
@@ -1301,14 +1280,14 @@ main {
   width: 100%;
 }
 
-/* The farewell: Salom woven in ikat, the same cloth as the ribbons, drifting slowly along its
-   threads; under it the ways to write, and the name to sign off. */
+/* The farewell: Salom filled with the majolica of the ribbons, drifting slowly across; under it the
+   ways to write, and the name to sign off. */
 .contact .hello {
   position: relative;
   width: max-content;
   max-width: 100%;
   margin: 0 0 clamp(28px, 4vw, 56px);
-  background: url("/woven-tile.webp") 0 0 / auto 0.9em repeat;
+  background: var(--majolica) 0 0 / 1.1em auto repeat;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -1331,7 +1310,7 @@ main {
 
 @keyframes drift {
   to {
-    background-position-x: -1196px;
+    background-position-x: -3.3em;
   }
 }
 
@@ -1372,9 +1351,7 @@ main {
   padding: 14px 44px 14px 14px;
   border: 1px solid rgb(255 255 255 / 0.14);
   border-radius: 18px;
-  background: rgb(255 255 255 / 0.06);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgb(10 16 51 / 0.72);
   font-size: 16px;
   font-weight: 600;
   overflow-wrap: anywhere;
@@ -1513,27 +1490,12 @@ main {
     width: 24px;
     height: 24px;
   }
-  /* The blur sits on a layer of its own: on the header itself it would hold the fixed bar inside. */
-  .nav[data-light] {
-    background: none;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-  .nav[data-light]::before {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: rgb(255 255 255 / 0.88);
-    backdrop-filter: blur(14px) saturate(1.6);
-    -webkit-backdrop-filter: blur(14px) saturate(1.6);
-    content: "";
-  }
   .nav nav {
     position: fixed;
     right: 16px;
     bottom: max(14px, env(safe-area-inset-bottom));
     left: 16px;
-    background: rgb(10 16 51 / 0.72);
+    background: #0a1033;
     box-shadow: 0 12px 32px rgb(2 6 30 / 0.28);
     transition:
       translate 320ms var(--ease),
@@ -1541,7 +1503,7 @@ main {
       visibility 0s;
   }
   .nav nav[data-light] {
-    background: rgb(255 255 255 / 0.86);
+    background: #fff;
   }
   .nav nav a {
     flex: 1 1 auto;
@@ -1563,7 +1525,7 @@ main {
   .head h2::before {
     width: auto;
     background:
-      url("/ikat-mark.svg") 0 50% / 18px no-repeat,
+      url("/ikat-mark.svg?v=2") 0 50% / 18px no-repeat,
       linear-gradient(#d5dceb, #d5dceb) 68px 50% / 100% 1px no-repeat;
   }
 

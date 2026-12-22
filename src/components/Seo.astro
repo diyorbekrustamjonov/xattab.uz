@@ -11,7 +11,7 @@ import { anchor, contacts, jobs, profile, projects, readAt } from "../data/site"
 const site = Astro.site ?? new URL("https://xattab.uz");
 const url = (path: string) => new URL(path, site).href;
 /** Drawn from scripts/og.html. Messengers keep a picture by its address: a new one gets a new number. */
-const og = url("/og.jpg?v=3");
+const og = url("/og.jpg?v=4");
 /** What a messenger prints over the picture: short, the picture already says the rest. */
 const shared = { title: profile.name, description: `${profile.short}.` };
 const face = await getImage({ src: portrait, width: 600, format: "jpg" });
@@ -122,9 +122,9 @@ const graph = {
 <link rel="canonical" href={url("/")} />
 <link rel="sitemap" href="/sitemap.xml" />
 
-<link rel="icon" href="/favicon.ico" sizes="48x48" />
-<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
 <link rel="manifest" href="/site.webmanifest" />
 <meta name="theme-color" content="#020409" />
 
