@@ -455,13 +455,13 @@ h2 {
   scroll-margin-top: 24px;
 }
 
-/* Between sections, a ribbon of tulips, edge to edge. */
+/* Between sections, a ribbon of the majolica of About, edge to edge, a row of its stars in the middle. */
 .page section + section::before {
   display: block;
   width: 100vw;
-  height: 72px;
+  height: 104px;
   margin: calc(var(--gap) * -0.5) 0 calc(var(--gap) * 0.5) calc(50% - 50vw);
-  background: url("/tulip-band.svg") 50% 0 / auto 72px repeat-x;
+  background: var(--majolica) 50% 14.5% / 344px auto repeat-x;
   content: "";
 }
 
@@ -1280,14 +1280,14 @@ main {
   width: 100%;
 }
 
-/* The farewell: Salom filled with the tulips of the ribbons, drifting slowly across; under it the
+/* The farewell: Salom filled with the majolica of the ribbons, drifting slowly across; under it the
    ways to write, and the name to sign off. */
 .contact .hello {
   position: relative;
   width: max-content;
   max-width: 100%;
   margin: 0 0 clamp(28px, 4vw, 56px);
-  background: url("/tulip-tile.svg") 0 0 / 0.4em auto repeat;
+  background: var(--majolica) 0 0 / 1.1em auto repeat;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -1310,7 +1310,7 @@ main {
 
 @keyframes drift {
   to {
-    background-position-x: -3.2em;
+    background-position-x: -3.3em;
   }
 }
 

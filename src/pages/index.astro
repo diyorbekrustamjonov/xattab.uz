@@ -3,7 +3,8 @@ import "@fontsource-variable/inter";
 import "@fontsource-variable/space-grotesk";
 import "@fontsource/anton/latin.css";
 import "../styles/global.css";
-import { Image } from "astro:assets";
+import { getImage, Image } from "astro:assets";
+import majolica from "../assets/naqsh.webp";
 import portrait from "../assets/portrait-cut.webp";
 import Case from "../components/Case.astro";
 import ContactIcon from "../components/ContactIcon.astro";
@@ -14,6 +15,9 @@ import Seo from "../components/Seo.astro";
 import TelegramMark from "../components/TelegramMark.astro";
 import { about, anchor, community, contacts, jobs, period, profile, projects, span } from "../data/site";
 
+// The same file the card of About loads. Linked from the CSS, the original would be missing from the
+// build: Astro drops the originals of pictures it resizes.
+const tile = await getImage({ src: majolica, width: 960 });
 const [telegram, ...others] = contacts;
 const project = (name: string) => {
   const found = projects.find((p) => p.name === name);
@@ -44,7 +48,7 @@ for (const name of jobs.flatMap((job) => job.work ?? [])) project(name);
       </nav>
     </header>
 
-    <main>
+    <main style={`--majolica: url("${tile.src}")`}>
       <section id="top" class="opening">
         <div class="beat first" data-on>
           <Image
